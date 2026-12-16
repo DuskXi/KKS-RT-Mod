@@ -37,7 +37,15 @@ main() before torch is imported; --gpu-class for its advice on sharing the GPU w
 """
 from __future__ import annotations
 
-import os, sys; sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import kks_paths  # 2026-12-16: the machine's own paths (tools/kks_paths.py)
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+# 2026-12-16: the same file runs in the repository (tools/liquid_neural, the machine's paths from tools/kks_paths.py) and in the
+# KKS_RTMPM release archive (sidecar/, the package in ../rtmpm and the rules in ./rules beside it, no kks_paths)
+try:
+    sys.path.append(os.path.join(HERE, '..'))
+    import kks_paths
+except ImportError:
+    kks_paths = None
 import argparse
 import math
 import os
@@ -48,7 +56,10 @@ import time
 
 import numpy as np
 
-PKG = kks_paths.sibling(r'rtmpm_fix\release\pkg\rtmpm_v02_semen')
+PACKED = os.path.isfile(os.path.join(HERE, '..', 'rtmpm', 'pyproject.toml'))  # inside the KKS_RTMPM archive
+PKG = os.path.normpath(os.path.join(HERE, '..', 'rtmpm')) if PACKED or kks_paths is None else kks_paths.sibling(r'rtmpm_fix\release\pkg\rtmpm_v02_semen')
+RULES = os.path.join(HERE, 'rules') if os.path.isdir(os.path.join(HERE, 'rules')) else \
+    os.path.join(os.path.dirname(os.path.dirname(HERE)), 'rules', 'kksrt-default')
 G = 9.81
 REQ_MAGIC, RESP_MAGIC = 0x5154524B, 0x5254524B  # 'KRTQ', 'KRTR'
 # (rtmpm_sidecar.py: the same messages)
@@ -853,7 +864,7 @@ def main():
                     'exchange\'s windows x this)')
     ap.add_argument('--batch', type=int, default=8, help='windows an exchange in the rehearsal (the game: 125 ms = 8)')
     ap.add_argument('--liquid', default='rules:semen', help='rules:<name>: the game\'s own liquid, every physical value from the rules (the default); or a liquid of the package: semen_nv, semen, semen_thin, ...')
-    ap.add_argument('--rules', default=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'rules', 'kksrt-default'))
+    ap.add_argument('--rules', default=RULES)
     ap.add_argument('--wall', default='skin', help='the wetting profile of the walls (wetting.yaml): its receding contact angle gives the adhesion')
     ap.add_argument('--friction', type=float, default=1e6, help='the walls\' friction (1e6: no slip, skin - the package\'s default)')
     ap.add_argument('--gravity', type=float, default=9.81, help='as the game sends it (a request with another value is logged)')
