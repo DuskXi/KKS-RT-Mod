@@ -1,0 +1,15 @@
+# 近景皮肤细颗粒（续）：反射 / 间接光 / 第 4 盏以后的灯都排除后，拆剩下的：主光可见性（3）、灯 1–3 可见性（17）；
+# 皮肤调试视图 1（皮下散射的光）、5（桃子绒毛）。毛孔在 G: 上是关的
+name=skin_grain2
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_bnip01_L@0.25@-20@5
+debugshot=bnip01_L_-20
+debugviews=3,17
+sweep=Skin|Debug view|1|5

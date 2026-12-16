@@ -1,0 +1,32 @@
+# 皮肤线（2026-11-04，阴毛贴图做成有体积的立体毛发）：立体阴毛（[Skin] Pubic hair strands）关 / 开，同一机位、同一组类型。
+# 游戏自带：2 三角形、7 大盾形、9 细长、13 剃痕；mod：MHDT 5、uh05。正面斜上方 + 侧面抬高 22°（越过大腿看体积）+ 脚那头低角度。全裸（H 模块），平躺，夜里屋内灯。
+
+name=skin_pubic_strands_off
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=3
+shots=bodyonly
+settle=8
+pershot=1
+holdeye=1
+pose=aibu/1/kha_f_01
+set=Skin|Debug view|0 ; Skin|Pubic hair strands|false
+bodyviews=cf_j_kokan@0.3@-40@45|cf_j_kokan@0.3@-90@22|cf_j_kokan@0.35@180@15
+sweep=Chara|Underhair type|2|7|9|13|MHDT 5|uh05
+
+name=skin_pubic_strands_on
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=3
+shots=bodyonly
+settle=8
+pershot=1
+holdeye=1
+pose=aibu/1/kha_f_01
+set=Skin|Debug view|0 ; Skin|Pubic hair strands|true
+bodyviews=cf_j_kokan@0.3@-40@45|cf_j_kokan@0.3@-90@22|cf_j_kokan@0.35@180@15
+sweep=Chara|Underhair type|2|7|9|13|MHDT 5|uh05

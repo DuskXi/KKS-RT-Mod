@@ -1,0 +1,67 @@
+# 皮肤线（2026-11-03）：实机测试的乳交射精。实机测试用的是 パイズリ+咥え（houshi 15，LoveMachine 日志：Idle → WLoop → OLoop →
+# M_OUT_Start → M_OUT_Loop → OUT_A），houshi 的结束动作也叫 M_OUT_Start，所以用"H liquids test finish"走游戏自己的结束动作和发射时机
+# （实机测试射出点 y 0.45、几乎竖直向上；skin_semen_houshi11_sil_nude 停在待机姿势，射出点 y 0.32、斜向前，大半落到地上，不算数）。
+# 机位：她跪着前倾，正上方会被头挡住（houshi11 那次 0@55 只拍到头顶，90 在墙外），这里从正前方偏上 30° 和左前方看胸口。
+# 机位（2026-11-03 更正）：之前说"正面是 180 度"是错的。bot 0.6.54 之前在帧中读骨骼，跪姿的胸口读成站立高度（1.216 m，实际 0.375 m），
+# 0 度和 180 度都只拍到头发。帧末读骨骼后胸口朝向和根节点前方是 0 度，但她前倾时长发垂在胸前，正面也被头发挡住。
+# 看皮肤上的精液改用 skin_feedback2 的开脚正常位体外射精（小腹）。
+# 全裸 + 正常画面看形状；全裸 + 液体高亮看落点；日常衣服看衣服上的效果。
+
+name=skin_semen_houshi15_finish_sil_nude
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=1
+shots=bodyonly
+settle=6
+pershot=1
+holdeye=1
+pose=houshi/15
+malesilhouette=0.69
+set=Liquid|Statistics every (s)|0.5 ; Skin|Debug view|0 ; Liquid|Hidden characters let the liquid through|true
+sweepburst=1
+burstonly=1
+burstsize=1920x1080
+bursttimes=0.5-3/0.25,4,6,10
+bodyviews=cf_j_spine03@0.7@180@30|cf_j_spine03@0.6@135@25
+sweep=Skin|H liquids test finish|true
+
+name=skin_semen_houshi15_finish_sil_nude_hl
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=1
+shots=bodyonly
+settle=6
+pershot=1
+holdeye=1
+pose=houshi/15
+malesilhouette=0.69
+set=Liquid|Statistics every (s)|0.5 ; Skin|Debug view|15 ; Liquid|Hidden characters let the liquid through|true
+sweepburst=1
+burstonly=1
+burstsize=1920x1080
+bursttimes=0.5-3/0.25,4,6,10
+bodyviews=cf_j_spine03@0.7@180@30
+sweep=Skin|H liquids test finish|true
+
+name=skin_semen_houshi15_finish_sil_plain
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=0
+timezone=1
+shots=bodyonly
+settle=6
+pershot=1
+holdeye=1
+pose=houshi/15
+malesilhouette=0.69
+set=Liquid|Statistics every (s)|0.5 ; Skin|Debug view|0 ; Liquid|Hidden characters let the liquid through|true
+sweepburst=1
+burstonly=1
+burstsize=1920x1080
+bursttimes=0.5-3/0.25,4,6,10
+bodyviews=cf_j_spine03@0.7@180@30
+sweep=Skin|H liquids test finish|true

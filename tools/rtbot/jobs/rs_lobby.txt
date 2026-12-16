@@ -1,0 +1,16 @@
+# 大厅墙和天花板偏暗：混合 ReSTIR 开 / 关，对照去光泽的参考
+name=rs_lobby
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=12
+staybefore=12
+pershot=40
+set=Eye adaptation|Eye adaptation (as in games)|false ; Air|Light in the air (ray traced)|false ; Debug|Reference: leave out|1
+sweep=Indirect light|Reuse samples (ReSTIR GI)|false ; Debug|Reference path tracing|true

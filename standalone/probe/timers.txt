@@ -1,0 +1,82 @@
+# KKSR Probe load timing (Timers.cs): one Type::Method a line (every overload of that name); *OnReload = every KKAPI
+# character controller's OnReload. Copied beside KKSR.Probe.dll by build_host.ps1.
+# cards and characters
+ChaFileControl::LoadCharaFile !callers
+ChaFileControl::LoadFileLimited
+ChaControl::Load !callers
+ChaControl::Reload
+ChaControl::ChangeCoordinateTypeAndReload
+ChaControl::ChangeClothes !callers
+ChaControl::InitializeExpression
+*OnReload
+# the game's asset loading
+CommonLib::LoadAsset
+AssetBundleManager::LoadAssetBundle
+AssetBundleManager::LoadAsset
+AssetBundleManager::LoadAllAsset
+UnityEngine.AssetBundle::LoadFromFile !callers
+UnityEngine.AssetBundle::LoadFromFileAsync !callers
+UnityEngine.AssetBundle::LoadFromMemory !callers
+UnityEngine.AssetBundle::LoadFromMemoryAsync !callers
+UnityEngine.AssetBundle::LoadFromStream !callers
+UnityEngine.AssetBundle::LoadAsset
+UnityEngine.AssetBundle::LoadAssetAsync
+UnityEngine.AssetBundle::LoadAllAssets
+UnityEngine.AssetBundleCreateRequest::get_assetBundle
+UnityEngine.AssetBundleRequest::get_asset
+UnityEngine.AssetBundle::Unload
+# Sideloader (through XUnity.ResourceRedirector's hooks)
+Sideloader.Sideloader::RedirectHook
+Sideloader.Sideloader::AssetBundleLoadingHook
+# Material Editor
+KK_Plugins.MaterialEditor.MaterialEditorCharaController::SetTextureWithProperty
+KK_Plugins.MaterialEditor.MaterialEditorCharaController::SetMaterialTexture
+KK_Plugins.MaterialEditor.MaterialEditorCharaController::LoadCoordinateExtSaveData
+# 2026-11-18 (WP9 9E, the BC7 cache): a card texture's decode, render texture and the bridge's encode; the normal maps' conversion
+KK_Plugins.TextureContainerManager::TextureFromBytes
+MaterialEditorAPI.MaterialEditorPluginBase::ConvertNormalMap
+KK_Plugins.MaterialEditor.MaterialEditorPlugin::ConvertNormalMap
+# Unity calls the survey found slow
+UnityEngine.ImageConversion::LoadImage
+UnityEngine.Texture2D::ReadPixels !callers
+UnityEngine.Resources::UnloadUnusedAssets !callers
+System.GC::Collect !callers
+# scenes
+Manager.Scene::LoadReserve
+BaseMap::Change
+# the main game's way onto a map (WP9 T3, 11-18): what of ActionScene.Start is worth leaving out (coroutines and UniTasks:
+# only the part run in the call)
+Manager.Game::Load !callers
+ActionScene+<Start>d__162::MoveNext
+ActionScene::PlayerCreate
+CommonLib::GetAssetBundleNameListFromPath !callers
+ActionGame.Cycle::Initialize
+ActionGame.Cycle::Change
+ActionScene::NPCLoadAll
+BaseMap::ChangeAsync
+ActionMap::Reserve
+ActionGame.ActionControl::Init
+ParamUI::Init
+# Studio (WP8 8m; types missing in the main game are listed as not found there)
+Studio.SceneInfo::Load
+Studio.AddObjectFemale::Load
+Studio.AddObjectFemale::Add
+Studio.AddObjectMale::Load
+Studio.AddObjectMale::Add
+Studio.AddObjectItem::Load
+Studio.AddObjectLight::Load
+Studio.AddObjectFolder::Load
+Studio.Studio::InitScene
+# WP9 9F (11-18): the workspace's tree and the UI's rebuilds while a scene loads (WP8 8m left about 20 s unexplained)
+Studio.TreeNodeCtrl::AddNode
+Studio.TreeNodeCtrl::SetParent
+Studio.TreeNodeCtrl::RefreshHierachy
+Studio.TreeNodeCtrl::RefreshVisibleLoop
+UnityEngine.UI.CanvasUpdateRegistry::PerformUpdate
+UnityEngine.Canvas::ForceUpdateCanvases
+Studio.OCIItem::SetupPatternTex
+Studio.ItemCtrl::Load
+# 2026-12-12 (WP9 9E): the first frames after a load
+KKSRTBridge.Leftovers::ProbePixels
+KKSRTBridge.RtBridgePlugin::OnMainCameraPreCull
+KKSRTBridge.RtBridgePlugin::UpdateScene

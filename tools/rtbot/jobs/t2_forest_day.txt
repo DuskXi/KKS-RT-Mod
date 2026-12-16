@@ -1,0 +1,15 @@
+# OMM 计时（0.9.78）：自然公园（森林，最卡的图）白天，同一机位 OMM 开 / 关 / 开各采样 8 秒
+name=t2_forest_day
+mode=action
+map=5
+mapmatch=
+door=0
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=8
+pershot=3
+timing=8
+timingsweep=Performance|Opacity micromaps|true|false|true

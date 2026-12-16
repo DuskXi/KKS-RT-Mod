@@ -1,0 +1,30 @@
+# 水面：给"看不出是水"的水面打标签
+#
+# 专门的水着色器（Lux Water、CalmWater、StylizedWater……）和只扭曲背后画面的水面，桥按着色器声明的属性认（managed/Materials/WaterLook.cs），
+# 不用写规则。这里只管着色器上看不出来的：一张半透明贴图画的水（浴缸、温泉、泳池 mod 常见）。
+#
+#   tags: [water]      是水：表面水平、能透光时，换成光追水面（保留作者的颜色和贴图）
+#   tags: [not-water]  不是水：不管着色器是什么，都不当水面画
+#
+# 名字只看材质和贴图（作者自己起的），不看物件名。自己的规则包里照样写一组，就能补上认不出来的、或者排除认错的。
+kksrt: rules/1
+groups:
+  - id: water
+    label: 水面（按材质和贴图的名字）
+    doc: >-
+      See-through level surfaces painted as water, whose shader does not say so. Only a tag: the surface must also be level and let
+      something through (RtBridgePlugin.Water.cs), so a water bottle or a watermelon of the same name is left alone.
+    applies: map
+    select: first
+    names: [material, texture]
+    rules:
+      - id: water.by-name
+        label: water by its material's or texture's name
+        doc: 材质或贴图名里有"水"的词（罗马字、英文）
+        when: { names: [water, mizu, suimen, minamo, yuminamo, ocean, seawater, poolwater], queue: "> 2500" }
+        tags: [water]
+      - id: water.by-name-cjk
+        label: water by its material's or texture's name (Japanese, Chinese)
+        doc: 材质或贴图名里有"水面""海面"等
+        when: { names: { contains: [水面, 海面, 湖面, 水体, お湯, 湯面] }, queue: "> 2500" }
+        tags: [water]

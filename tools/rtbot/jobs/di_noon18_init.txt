@@ -1,0 +1,13 @@
+# 0.10.53 DI 偏亮拆分 2：不借邻居、只用本帧（只剩初始候选）对 DI 关（旧做法）对参考；理论上前两者应一样
+name=di_noon18_init
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=25
+holdeye=1
+outfit=1
+timezone=1
+map=18
+sweep=Indirect light|Reuse light samples (ReSTIR DI)|false ; Debug|Reference path tracing|true
+set=Indirect light|Reuse light samples: neighbours|0 ; Indirect light|Reuse light samples: frames kept|1

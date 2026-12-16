@@ -1,0 +1,15 @@
+# 正午日式房间地板木头比参考饱和得多（0.10.35 线性 R/B 1.55 对 1.17；之后 10.7 对 5.9）、偏亮：同一曝光拆各路光
+# 参考 / 关探针 / 关反射 / 关样本复用 / 关发光面照明，默认镜头的调试视图 1 间接光、4 反射、14 漫反射颜色
+name=rf_noon_floor
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=30
+holdeye=1
+outfit=1
+timezone=1
+map=18
+debugshot=default
+debugviews=1,4,14
+sweep=Debug|Reference path tracing|true ; Indirect light|Probe volume (every bounce)|false ; Reflections|Ray-traced reflections|false ; Indirect light|Reuse samples (ReSTIR GI)|false ; Indirect light|Glowing surfaces as lights|false

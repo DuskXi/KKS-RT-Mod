@@ -1,0 +1,16 @@
+# 0.10.49 人物白天斑驳：剩下的是随时间变的采样噪声（同一次运行两张照片的斑块不相关）。每纹素发光面候选点数 8（默认）对 2 / 16 / 32：
+# 噪声随候选数明显变 = 候选挑选的方差为主；不变 = 阴影光线 / 抽到哪一点的方差为主。最后打开面板截屏（0.10.49 面板宽度）
+name=bl_swim_noon18_cand
+mode=freeh
+outfit=1
+timezone=1
+map=18
+shots=default
+settle=10
+pershot=10
+holdeye=1
+debugshot=default
+debugviews=18
+panel=1
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+sweep=Indirect light|Glow samples per texel|2|16|32

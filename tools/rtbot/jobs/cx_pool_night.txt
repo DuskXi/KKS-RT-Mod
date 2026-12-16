@@ -1,0 +1,16 @@
+# 0.9.99 泳池焦散验证
+name=cx_pool_night
+mode=action
+map=0
+mapmatch=HotelOutside
+spawn=-53.95,0,-74.61
+cycle=Night
+place=water
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=8
+pershot=4
+views=pool:-53.95,3.4,-91.61>-55.0,-1.0,-87.0|edge:-58,2.2,-90>-54,-1.2,-84|deep:-50,1.8,-92>-56,-1.4,-88
+

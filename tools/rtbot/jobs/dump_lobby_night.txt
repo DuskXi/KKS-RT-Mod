@@ -1,0 +1,14 @@
+# 大厅夜里：材质导出 + 发光材质普查（餐厅招牌 / 橱窗在参考里为什么是黑的）
+name=dump_lobby_night
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Night
+shots=default
+portraits=
+settle=12
+staybefore=12
+pershot=6
+dumproom=1
+survey=1

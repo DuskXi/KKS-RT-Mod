@@ -1,0 +1,10 @@
+# 皮肤线 部位区分：默认 / 关皮肤反射（双层高光 + 部位光滑度）/ 调试视图 3（红指甲、绿嘴唇、蓝乳晕、白液体）
+name=skin_rg_swim_noon
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=8
+sweep=Skin|Two-lobe specular|false ; Skin|Debug view|3

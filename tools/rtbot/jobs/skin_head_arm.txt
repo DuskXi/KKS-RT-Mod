@@ -1,0 +1,14 @@
+# 皮肤线：头部和手臂的皮肤光影（基线 / 对照）：自由H 比基尼正午，脸部正面、左侧近景（0.3 m），颈、上臂、前臂特写；次表面散射关 / 开
+name=skin_head_arm
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=2
+holdeye=1
+faceviews=front|left
+facedist=0.3
+bodyviews=cf_s_neck@0.35@-30@10|cf_s_arm02_L@0.4@-60@15|cf_s_forearm01_L@0.4@-55@15
+sweep=Skin|Subsurface scattering|false|true

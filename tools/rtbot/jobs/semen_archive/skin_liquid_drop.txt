@@ -1,0 +1,19 @@
+# 皮肤线 / 液体线验证（2026-11-03 夜）：液体线的测试发射器在女角色腰部骨骼前方 35 cm、高 15 cm（世界坐标；自由 H 站姿，
+# 她面朝 -Z），朝她腹部斜着射 1 秒 30 mL 精液（规则包 semen，细粒子层 1.5 mm），1 m/s：模拟射在身上。
+# 看：落在身上还是穿过身体掉到地上、是否挂住、是否聚成液团、液面有没有颗粒、遮挡和明暗。
+# 镜头：腹部正面、左右斜 40 / 55 度（找液面的镜面高光）、腹部侧面（看液层厚度和下垂）、脚边地面（看有没有穿过身体掉到地上）。
+# 先拍一张没有液体的；打开发射器 3 秒后拍一张；之后每 3 秒一张（扫一个无关的统计间隔只为定时）
+# 2026-11-03 起水平 2 m/s：以前斜向下 1 m/s 的射流（35 cm 外）按物理会下落约 0.7 m、落在小腿和地上，打到肚子上是靠旧版发射器炸出来的速度。
+# 最后一张：皮肤调试视图 3（白色 = 湿：游戏的液体、汗珠，和液体模拟留在图集里的膜盖住皮肤起伏的比例），看流过的地方膜还在不在。
+name=skin_liquid_drop
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+set=Liquid|Test emitter|false ; Liquid|Test emitter bone|cf_j_spine01 ; Liquid|Test emitter space|WorldAxes ; Liquid|Test emitter offset|0 0.15 -0.35 ; Liquid|Test emitter direction|0 0 1 ; Liquid|Test emitter rate (litres per second)|0.03 ; Liquid|Test emitter speed (m per s)|2 ; Liquid|Test emitter spread (degrees)|0 ; Liquid|Test emitter liquid|semen ; Liquid|Test emitter duration (s)|1 ; Liquid|Verify|true ; Liquid|Statistics every (s)|1
+bodyviews=cf_j_spine01@0.6@20@10|cf_j_spine01@0.6@-40@10|cf_j_spine01@0.6@55@10|cf_j_spine01@0.45@80@0|cf_j_foot_L@1.0@20@40
+sweep=Liquid|Test emitter|true ; Liquid|Statistics every (s)|2|3|4|5 ; Skin|Debug view|3

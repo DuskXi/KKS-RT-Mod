@@ -1,0 +1,17 @@
+# 精液光学的 A/B 对照规则包（皮肤线，2026-11-04）：只在试验时装进 RT2 的 BepInEx\config\kks.rtbridge.materials\semen-optics\，
+# 跑完拆掉。不进默认规则包，不随插件安装。
+
+kksrt: rules/1
+
+pack:
+  id: kksrt.skin.semen-optics
+  name: 精液光学 A/B（试验）
+  version: 0.1.0
+  priority: 10
+  naming: gltf
+  authors: [KKS RT Bridge skin line]
+  description: >-
+    Semen optics variants (the liquid types semen.optic.*): the same rheology as semen, only the scattering differs. Test only.
+
+include:
+  - optics.yaml

@@ -1,0 +1,17 @@
+# 0.6.40 稳住眼睛（holdeye=1）：曝光每轮一致；混合 / 参考（参考多累积）
+name=hz_lobby
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=12
+staybefore=12
+pershot=60
+set=Air|Light in the air (ray traced)|false
+sweep=Debug|Reference path tracing|true
+holdeye=1

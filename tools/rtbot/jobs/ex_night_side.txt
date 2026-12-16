@@ -1,0 +1,16 @@
+# 民宿侧面障子夜景（侧窗灯是否透出来）
+name=ex_night_side
+mode=action
+map=1
+mapmatch=MinsyukuOutside
+spawn=1.61,0,-62.27
+door=19|18
+cycle=Night
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=group
+groupviews=front
+portraits=
+settle=8
+pershot=3
+views=side:-5,1.6,-69>-1.4,1.2,-70.3|side2:-4,1.8,-73>-1.4,1.2,-70

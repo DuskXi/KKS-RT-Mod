@@ -1,0 +1,13 @@
+# 躯干皮肤上的白色细颗粒（outline_crease 近景，renders\20261102_123733）：拆来源：反射（4）、间接光（1）、第 4 盏以后的灯（18）
+name=skin_grain
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_bnip01_L@0.25@-20@5
+debugshot=*
+debugviews=4,1,18

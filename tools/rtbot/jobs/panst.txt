@@ -1,0 +1,23 @@
+# 阶段二衣服：恋活原版连裤袜（cf_m_panst_02，Shader Forge/main_opaque，贴图半透明比例 0.81）在卡片原样下（统一着色关）和
+# 现在的样子。cloth_out2 里三人之一穿着它（飞霄第 4 号自由H 下没有）：祀第 4 号、黍第 3 号，自由H 正午；全身
+name=panst_m
+mode=freeh
+heroine=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png
+outfit=4
+timezone=1
+shots=default
+settle=10
+pershot=3
+bodyviews=cf_j_hips@1.5@20@5
+sweep=Unified shading|Enabled|false
+
+name=panst_s
+mode=freeh
+heroine=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png
+outfit=3
+timezone=1
+shots=default
+settle=10
+pershot=3
+bodyviews=cf_j_hips@1.5@20@5
+sweep=Unified shading|Enabled|false

@@ -1,0 +1,24 @@
+# 皮肤线：不同肤色在统一光照、次表面散射下（深肤色、小麦色、非人肤色：散射的红光、透光、静脉按扩散比例在这些卡上是否合理）：
+# 民宿外景白天，六人面向太阳；白皙对照 Vulpisfoglia，深肤色 Ajna（Indivisible）、尼托克丽丝（FATE），小麦色 Tan2B，
+# 偏绿的赞佳、偏蓝的芭朵斯（七龙珠）。卡面肤色主色按卡库扫描（2026-11-02，1924 张）挑的。泳装（3）；散射关 / 开
+name=skin_tone_group
+mode=action
+map=1
+mapmatch=MinsyukuOutside
+spawn=1.61,0,-62.27
+door=19|18
+cycle=Daytime
+member=%CARDS%\2026-10新增\Vulpisfoglia.png|3
+member=%CARDS%\常规游戏\Indivisible\Indivisible -Ajna.png|3
+member=%CARDS%\赌牌游戏\FATE\FATE - 尼托克丽丝.png|3
+member=%CARDS%\2026-10新增\GaryuX 2B\Tan2B_by_GaryuX.png|3
+member=%CARDS%\源于漫画\七龙珠\七龙珠 - 赞佳.png|3
+member=%CARDS%\源于漫画\七龙珠\七龙珠 - 芭朵斯.png|3
+shots=group
+portraits=0
+settle=8
+pershot=5
+facelight=0
+faceviews=front|left
+holdeye=1
+sweep=Skin|Subsurface scattering|false|true

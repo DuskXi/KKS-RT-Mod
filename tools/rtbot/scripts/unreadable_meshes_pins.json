@@ -1,0 +1,10 @@
+{
+ "Performance|Vertical sync": "Off",
+ "Debug|Reference path tracing": "false",
+ "Unified lighting|Exposure": "0.6",
+ "Unified lighting|Film curve": "AgX",
+ "Eye adaptation|Eye adaptation (as in games)": "true",
+ "Glare|Glare round bright light": "true",
+ "Air|Light in the air (ray traced)": "true",
+ "Look|Grade": "true"
+}

@@ -1,0 +1,13 @@
+# 0.10.32 探针从第三次反弹起的开销（森林）：开 / 关
+name=tm32_forest
+mode=action
+map=5
+mapmatch=
+door=0
+cycle=Daytime
+shots=default
+portraits=
+settle=8
+pershot=3
+timing=8
+timingsweep=Indirect light|Probes from the third bounce|true|false|true|false

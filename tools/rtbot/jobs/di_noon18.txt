@@ -1,0 +1,12 @@
+# 0.10.53 ReSTIR DI：正午日式房间（纸门是发光面，照在人物身上），DI 开 / 关 / 参考，同一曝光
+name=di_noon18
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=30
+holdeye=1
+outfit=1
+timezone=1
+map=18
+sweep=Indirect light|Reuse light samples (ReSTIR DI)|false ; Debug|Reference path tracing|true

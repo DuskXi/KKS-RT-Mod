@@ -1,0 +1,20 @@
+# 诊断：泳池正面拱廊变黑（0.9.35 起），正面机位调试视图 + 材质导出
+name=98_pool_front_debug
+mode=action
+map=0
+mapmatch=HotelOutside
+spawn=-53.95,0,-74.61
+cycle=Daytime
+place=water
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+member=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png|4
+member=%CARDS%\飛霄v1.1(patreon).png|4
+member=%CARDS%\2026-10新增\Vulpisfoglia.png|4
+member=%CARDS%\2026-10新增\Koikatu_F_20260222124051149_安洁莉娜.png|4
+shots=group
+settle=8
+pershot=3
+debugshot=front
+dumproom=1
+diagnose=1

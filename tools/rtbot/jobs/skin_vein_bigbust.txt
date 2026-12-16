@@ -1,0 +1,27 @@
+# 皮肤线：大胸角色的静脉粗细（拉伸收细）：庄方宜（她的 1 号服装挡住胸口，必须脱衣）、忍冬（比基尼），静脉强度 1 / 2
+name=skin_vein_bigbust_zfy
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\庄方宜\庄方宜01[F].png
+outfit=1
+nude=1
+timezone=1
+shots=default
+settle=10
+pershot=2
+holdeye=1
+bodyviews=cf_s_spine03@0.6@0@5|cf_s_bust02_L@0.45@-15@10
+set=Skin|Visible veins|true
+sweep=Skin|Vein strength|1|2
+
+name=skin_vein_bigbust_vulp
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=2
+holdeye=1
+bodyviews=cf_s_spine03@0.6@0@5
+set=Skin|Visible veins|true
+sweep=Skin|Vein strength|1|2

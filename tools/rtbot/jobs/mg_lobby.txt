@@ -1,0 +1,15 @@
+# 合并 material-system 后：与 g34_* 的混合画面（0.10.34，合并前）逐像素对照
+name=mg_lobby
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=12
+staybefore=12
+pershot=40
+set=Eye adaptation|Eye adaptation (as in games)|false ; Air|Light in the air (ray traced)|false

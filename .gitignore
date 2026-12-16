@@ -1,0 +1,47 @@
+# 渲染输出（几十 GB 的 4K 截图）
+/renders/
+
+# 构建产物（build.ps1 / build_shaders.ps1 / build_bot.ps1 重新生成）
+/bin/
+/obj/
+/native/gen/
+
+# Unity 工程的缓存和本机文件
+/unity/KKSUnified/Library/
+/unity/KKSUnified/Logs/
+/unity/KKSUnified/Temp/
+/unity/KKSUnified/obj/
+/unity/KKSUnified/UserSettings/
+/unity/KKSUnified/*.csproj
+/unity/KKSUnified/*.sln
+
+# 改动前的手动备份（*.bak_0972 等，含 Unity 给它们生成的 .meta）
+*.bak
+*.bak_*
+
+# 编辑器 / 系统
+.vs/
+*.user
+Thumbs.db
+
+# 第三方参考源码（自带 git）：https://github.com/xukmi/KKShadersPlus.git @ d345dae
+# 我们改过的着色器已复制进 unity/KKSUnified/Assets/KKSUnified（附 LICENSE_KKShadersPlus.txt）
+/unity/vendor/
+
+# 第三方头文件（DirectX-Headers 1.619.1，MIT，只编译时用；下载包在 third_party/dl_dxheaders）
+/third_party/*
+# 0.11: YamlDotNet 18.1.0 (MIT) is shipped with the plugin: kept in the repository
+!/third_party/YamlDotNet/
+
+# 2026-11-01: a checkout's own test copy (build.ps1, build_shaders.ps1, run_jobs.ps1, build_bot.ps1)
+local.game.txt
+__pycache__/
+
+# the web controller's page (webui\): its npm packages and its build (build.ps1 runs pnpm build and copies dist\)
+/webui/node_modules/
+/webui/dist/
+
+# 2026-12-16: this checkout's own paths (tools/kks_paths.py; the example is local.paths.example.json)
+local.paths.json
+/.kks_state/
+/.claude/

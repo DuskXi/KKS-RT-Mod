@@ -1,0 +1,165 @@
+# 液体类型（液体线：桥的 GPU 粒子液体，docs/liquid/设计.md）。
+#
+# 每种液体按物理量描述，模拟只认这些量，不认用途：密度、黏度（viscosity：牛顿流体的，或剪切变稀液体静止时的；剪切变稀的
+# 另写 shearThinning: { model: cross, viscosityInfinite, time, exponent }）、表面张力、折射率、光学（吸收 / 约化散射，每毫米，
+# 线性 RGB）、film（进湿度图集的 clear 清液膜还是 turbid 浑浊膜）。basis：主要数值（密度、黏度、表面张力）是实测还是估计。
+# 名字是给发射器和其它线引用的（LiquidApi.FindLiquidType("water")）；water 必须有，它是 0 号（找不到名字时用它）。
+# 数值后面注“实测”的是文献测量值（20 °C），“估计”的是按同类物质估的；出处写在 doc。
+#
+# 一个粒子的表面张力和附着按 γ / (ρ d²) 换算成加速度（d：粒子间距），所以改间距不用改这里。
+# spacing（可选，mm）：这种液体要的粒子间距；2.5 及以下进细粒子层（几毫升的糖浆、乳液，和场景的 5 mm 分开算，设计 §16），不写用场景的。
+# debugColor：只用于调试，不是液体的颜色。调试点按液体上色、皮肤调试视图 15“液体”的高亮都用它，所以各液体要好区分：
+# 这里水蓝、牛奶白、油绿、糖浆红、乳液棕；body-fluids.yaml 的精液品红、稀精液紫、尿黄、潮吹青（皮肤线）。
+
+kksrt: rules/1.2
+
+profiles:
+  liquids:
+    water:
+      label: 水（自来水）
+      basis: measured
+      density: 998.2           # 实测（20 °C）
+      viscosity: 0.001002      # 实测（20 °C）
+      surfaceTension: 0.0728   # 实测（20 °C，对空气）
+      ior: 1.333               # 实测
+      # 纯水的吸收：红 0.34 /m、绿 0.057 /m、蓝 0.009 /m（实测，按 650 / 550 / 450 nm 取作 RGB，取法是估计）
+      absorption: [0.00034, 0.000057, 0.0000092]
+      scattering: [0, 0, 0]
+      film: clear
+      evaporation: 0.05        # 估计：室内静止空气里的薄水膜，µm/s
+      # 水痕按水里溶解的东西算，不按纯水（2026-12-14）。自来水：溶解性总固体约 100 mg/L（日本自来水软，硬度约 50 mg/L；
+      # 各地 30–300 mg/L），按盐类密度约 2.2 g/mL 换算成体积分数。一层 100 µm 的水膜干后只留约 4.5 nm：一次看不出，反复才成水垢
+      solids: 0.000045         # 估计（典型值换算；溶解性总固体本身是实测量）
+      debugColor: [0.1, 0.3, 1.0]     # 蓝
+      doc: Pure water at 20 C. Density, viscosity, surface tension and index of refraction measured; absorption per channel from the measured spectrum.
+
+    milk:
+      label: 牛奶（全脂）
+      basis: measured
+      density: 1030            # 实测
+      viscosity: 0.002         # 实测（20 °C 约 2 mPa·s）
+      surfaceTension: 0.046    # 实测（约 45–50 mN/m）
+      ior: 1.35                # 估计（Jensen 2001 取 1.3）
+      # Jensen, Marschner, Levoy, Hanrahan 2001 的全脂牛奶（实测，每毫米）
+      absorption: [0.0011, 0.0024, 0.014]
+      scattering: [2.55, 3.21, 3.77]
+      film: turbid
+      evaporation: 0.04        # 估计
+      solids: 0.10             # 估计：全脂牛奶干物质约 12.7%（质量，实测），按固形物密度约 1.3 g/mL 换算成体积分数
+      debugColor: [1.0, 1.0, 1.0]     # 白
+      doc: Whole milk. Scattering and absorption measured by Jensen et al. 2001; the rest measured values of dairy milk at 20 C.
+
+    oil:
+      label: 植物油（橄榄油）
+      basis: measured
+      density: 911             # 实测
+      viscosity: 0.084         # 实测（20 °C）
+      surfaceTension: 0.032    # 实测
+      ior: 1.47                # 实测
+      absorption: [0.002, 0.004, 0.03] # 估计（偏黄）
+      scattering: [0, 0, 0]
+      film: clear
+      evaporation: 0           # 不挥发
+      solids: 1                # 全部不挥发
+      debugColor: [0.25, 1.0, 0.15]   # 绿
+      doc: Olive oil at 20 C (measured density, viscosity, surface tension, index); its yellow tint estimated.
+
+    syrup:
+      label: 糖浆（高黏，牛顿流体）
+      basis: estimated
+      density: 1420           # 实测（蜂蜜）
+      viscosity: 10           # 估计：蜂蜜 20 °C 约 2–20 Pa·s（实测范围），取中间
+      surfaceTension: 0.05    # 估计
+      ior: 1.49               # 实测（蜂蜜）
+      absorption: [0.01, 0.05, 0.3] # 估计（琥珀色）
+      scattering: [0, 0, 0]
+      film: clear
+      evaporation: 0.005      # 估计
+      solids: 0.73            # 估计：蜂蜜含糖约 82%（质量，实测），糖密度约 1.59 g/mL，按体积约 0.73
+      spacing: 1.5            # mm: the fine layer (small amounts; docs/liquid, the design, section 16)
+      debugColor: [1.0, 0.1, 0.05]    # 红
+      doc: A thick Newtonian liquid like honey (density and index measured for honey; viscosity within its measured range).
+
+    lotion:
+      label: 乳液（剪切变稀）
+      basis: estimated
+      density: 1000           # 估计
+      viscosity: 20           # 估计：静止时几乎不流（挂得住）
+      shearThinning:
+        model: cross
+        viscosityInfinite: 0.05 # 估计：抹开时很稀
+        time: 1.0               # 估计：剪切率约 1 /s 起开始变稀
+        exponent: 0.7           # 估计
+      surfaceTension: 0.035   # 估计
+      ior: 1.4                # 估计
+      absorption: [0.0005, 0.0006, 0.0008] # 估计
+      scattering: [5.0, 5.2, 5.4]          # 估计（白色乳状）
+      film: turbid
+      evaporation: 0.02       # 估计
+      solids: 0.25            # 估计：常见化妆品乳液不挥发部分 20–30%
+      spacing: 1.5            # mm: the fine layer (small amounts; docs/liquid, the design, section 16)
+      debugColor: [0.65, 0.4, 0.2]    # 棕
+      doc: A shear-thinning cream (Cross model). Estimated from typical cosmetic emulsions; to be checked against measured rheology.
+
+    # ---- 水按来源（2026-12-14：水痕按水里的离子，不是纯水）。物性除注明外同 20 °C 的水；差别主要在溶解固体。
+    # 体积分数 = 溶解固体（g/L）÷ 盐类密度（约 2.2 g/mL，估计）÷ 1000。
+
+    water.sea:
+      label: 海水
+      basis: measured
+      density: 1024.8          # 实测（盐度 35，20 °C）
+      viscosity: 0.00108       # 实测（盐度 35，20 °C）
+      surfaceTension: 0.0735   # 实测（盐度 35，20 °C）
+      ior: 1.339               # 实测（盐度 35，589 nm）
+      absorption: [0.00034, 0.000057, 0.0000092]   # 同纯水（清澈外海；近岸的叶绿素、悬浮物没有计）
+      scattering: [0, 0, 0]
+      film: clear
+      evaporation: 0.05        # 估计：同水
+      solids: 0.016            # 实测盐度 35 g/kg（约 35.9 g/L）÷ 2.2 g/mL（估计）：100 µm 的水膜干后留约 1.6 µm 的盐
+      debugColor: [0.0, 0.5, 0.7]
+      doc: Sea water of salinity 35 at 20 C (density, viscosity, surface tension, index measured); what a film leaves is its salt.
+
+    water.pool:
+      label: 泳池水
+      basis: estimated
+      density: 999.0           # 估计
+      viscosity: 0.001002      # 同水
+      surfaceTension: 0.072    # 估计：略低于纯水（有机物）
+      ior: 1.333               # 同水
+      absorption: [0.00034, 0.000057, 0.0000092]
+      scattering: [0, 0, 0]
+      film: clear
+      evaporation: 0.05        # 估计：同水
+      solids: 0.00068          # 估计：加氯泳池溶解性总固体常见 1000–2000 mg/L，取 1500 mg/L（盐氯池 3000–5000 mg/L，没有另列）
+      debugColor: [0.2, 0.7, 0.9]
+      doc: Chlorinated pool water; dissolved solids typical of maintained pools (1.5 g/L, estimated).
+
+    water.onsen:
+      label: 温泉水
+      basis: estimated
+      density: 999.0           # 估计（按 20 °C；入浴温度 40 °C 时约 992）
+      viscosity: 0.001002      # 同水（40 °C 时约 0.00065，没有按温度区分）
+      surfaceTension: 0.0728   # 同水
+      ior: 1.333               # 同水
+      absorption: [0.00034, 0.000057, 0.0000092]
+      scattering: [0, 0, 0]    # 清澈的单纯泉；浑浊的硫磺泉没有另列
+      film: clear
+      evaporation: 0.05        # 估计：同水
+      solids: 0.00045          # 估计：取 1 g/L（日本《温泉法》的疗养泉下限 1 g/kg；单纯泉更低，氯化物泉可到十几 g/kg）
+      debugColor: [0.4, 0.8, 0.8]
+      doc: Hot-spring water at the mineral content that defines a medicinal spring in Japan (1 g/kg); simple springs have less.
+
+    sweat:
+      label: 汗
+      basis: estimated
+      density: 1004            # 估计：稀盐溶液
+      viscosity: 0.00100       # 估计：同水
+      surfaceTension: 0.070    # 估计：略低于水（皮脂、乳酸）
+      ior: 1.334               # 估计
+      absorption: [0.00034, 0.000057, 0.0000092]
+      scattering: [0, 0, 0]
+      film: clear
+      evaporation: 0.05        # 估计：同水
+      solids: 0.004            # 估计：汗的溶质约 5–10 g/L（氯化钠 2–4 g/L 实测，加乳酸、尿素、钾），取 8 g/L ÷ 约 2 g/mL
+      debugColor: [0.8, 0.8, 0.3]
+      doc: Eccrine sweat; solutes about 8 g/L (sodium chloride measured 2-4 g/L, with lactate, urea and potassium), estimated.

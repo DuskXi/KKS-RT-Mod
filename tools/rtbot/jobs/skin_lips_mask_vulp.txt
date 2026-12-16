@@ -1,0 +1,12 @@
+# 皮肤线：同 skin_lips_mask，Vulpisfoglia（有口红叠加层，嘴唇光泽 0.99）作对照
+name=skin_lips_mask_vulp
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_neck@0.3@-15@-5|cf_J_ChinLow@0.3@-15@-15
+sweep=Skin|Debug view|0|3|10

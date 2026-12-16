@@ -1,0 +1,10 @@
+# 皮肤线：夜间灯光下阴影边缘的橙色宽带从哪来：自由H 夜，泳装，正面；扫 皮肤调试 1（散射光）/ 4（透光）/ 散射关 / 透光关
+name=skin_or_swim_night
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+sweep=Skin|Debug view|1 ; Skin|Debug view|4 ; Skin|Subsurface scattering|false ; Skin|Light through thin skin|false

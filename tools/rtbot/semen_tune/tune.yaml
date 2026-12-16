@@ -1,0 +1,138 @@
+# 精液参数的经验调试（皮肤线，2026-11-04）。凝块的弹性模量没人测过，现实对照也找不到，
+# 按普遍经验在 KKS 里用高速摄影 + 调参数 + 宏观感受是否奇怪来调。这些是试验用的变体，只装在 RT2，不进默认规则包；
+# 除流变外与 semen（rules/kksrt-default/body-fluids.yaml）相同。调定后写回 semen，注明是经验调试的值。
+
+kksrt: rules/1.2
+
+profiles:
+  liquids:
+    semen.tune.g5:
+      label: 精液调试 g5
+      basis: estimated
+      spacing: 1.5
+      density: 1020
+      viscosity: 0.5
+      yieldStress: 0
+      shearThinning:
+        model: cross
+        viscosityInfinite: 0.05
+        time: 0.1
+        exponent: 0.8
+      elasticity:
+        shearModulus: 5
+        relaxationTime: 100
+        breakingStress: 4
+      surfaceTension: 0.060
+      ior: 1.344
+      absorption: [0.00034, 0.00006, 0.00076]
+      scattering: [0.51, 0.60, 0.73]
+      anisotropy: [0.73, 0.74, 0.73]
+      film: turbid
+      evaporation: 0.08
+      solids: 0.055
+      debugColor: [1.0, 0.1, 0.9]
+      doc: Semen tuning variant (G 5 Pa, breaking 4 Pa, 100 s, viscous 0.5 Pa s, no yield); otherwise as semen.
+    semen.tune.g20:
+      label: 精液调试 g20
+      basis: estimated
+      spacing: 1.5
+      density: 1020
+      viscosity: 0.5
+      yieldStress: 0
+      shearThinning:
+        model: cross
+        viscosityInfinite: 0.05
+        time: 0.1
+        exponent: 0.8
+      elasticity:
+        shearModulus: 20
+        relaxationTime: 100
+        breakingStress: 4
+      surfaceTension: 0.060
+      ior: 1.344
+      absorption: [0.00034, 0.00006, 0.00076]
+      scattering: [0.51, 0.60, 0.73]
+      anisotropy: [0.73, 0.74, 0.73]
+      film: turbid
+      evaporation: 0.08
+      solids: 0.055
+      debugColor: [1.0, 0.1, 0.9]
+      doc: Semen tuning variant (G 20 Pa (the estimate), breaking 4 Pa, 100 s, viscous 0.5 Pa s, no yield); otherwise as semen.
+    semen.tune.g50:
+      label: 精液调试 g50
+      basis: estimated
+      spacing: 1.5
+      density: 1020
+      viscosity: 0.5
+      yieldStress: 0
+      shearThinning:
+        model: cross
+        viscosityInfinite: 0.05
+        time: 0.1
+        exponent: 0.8
+      elasticity:
+        shearModulus: 50
+        relaxationTime: 100
+        breakingStress: 4
+      surfaceTension: 0.060
+      ior: 1.344
+      absorption: [0.00034, 0.00006, 0.00076]
+      scattering: [0.51, 0.60, 0.73]
+      anisotropy: [0.73, 0.74, 0.73]
+      film: turbid
+      evaporation: 0.08
+      solids: 0.055
+      debugColor: [1.0, 0.1, 0.9]
+      doc: Semen tuning variant (G 50 Pa, breaking 4 Pa, 100 s, viscous 0.5 Pa s, no yield); otherwise as semen.
+    semen.tune.g20b15:
+      label: 精液调试 g20b15
+      basis: estimated
+      spacing: 1.5
+      density: 1020
+      viscosity: 0.5
+      yieldStress: 0
+      shearThinning:
+        model: cross
+        viscosityInfinite: 0.05
+        time: 0.1
+        exponent: 0.8
+      elasticity:
+        shearModulus: 20
+        relaxationTime: 100
+        breakingStress: 15
+      surfaceTension: 0.060
+      ior: 1.344
+      absorption: [0.00034, 0.00006, 0.00076]
+      scattering: [0.51, 0.60, 0.73]
+      anisotropy: [0.73, 0.74, 0.73]
+      film: turbid
+      evaporation: 0.08
+      solids: 0.055
+      debugColor: [1.0, 0.1, 0.9]
+      doc: Semen tuning variant (G 20 Pa, breaking 15 Pa, 100 s, viscous 0.5 Pa s, no yield); otherwise as semen.
+    semen.tune.g20y:
+      label: 精液调试 g20y
+      basis: estimated
+      spacing: 1.5
+      density: 1020
+      viscosity: 30
+      yieldStress: 3.9
+      shearThinning:
+        model: cross
+        viscosityInfinite: 0.05
+        time: 20
+        exponent: 0.8
+      elasticity:
+        shearModulus: 20
+        relaxationTime: 100
+        breakingStress: 4
+      surfaceTension: 0.060
+      ior: 1.344
+      absorption: [0.00034, 0.00006, 0.00076]
+      scattering: [0.51, 0.60, 0.73]
+      anisotropy: [0.73, 0.74, 0.73]
+      film: turbid
+      evaporation: 0.08
+      solids: 0.055
+      debugColor: [1.0, 0.1, 0.9]
+      doc: Semen tuning variant (G 20 Pa, breaking 4 Pa, 100 s on top of the yield model (3.9 Pa, Cross 30 Pa s)); otherwise as semen.

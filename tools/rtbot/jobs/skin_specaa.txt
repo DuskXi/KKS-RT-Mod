@@ -1,0 +1,13 @@
+# 皮肤线：近景皮肤细颗粒（主线 skin_grain：各光照项都平滑，剩下的在高光里？）——几何高光抗锯齿关 / 开，普通画面。
+# 自由H 比基尼正午，Vulpisfoglia 胸口 0.25 m（同主线机位）、前臂 0.3 m
+name=skin_specaa
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_bnip01_L@0.25@-20@5|cf_s_forearm01_L@0.3@-55@15
+sweep=Skin|Specular antialiasing|false|true

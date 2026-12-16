@@ -1,0 +1,55 @@
+# 精液光学的 A/B（皮肤线，2026-11-04）。对比四张参考图，精液还是不够明显。
+# 人的凝块没有直接的光学测量：
+# - 现值 0.51 / 0.60 / 0.73 /mm 来自相机灰度反演，自己估的 68% 区间是 0.25–1.5 /mm；
+# - 豚鼠精囊凝胶和牛精液的间接实测偏低（0.1–0.3），见 kp/notes/semen_optics_measurements_2026-11-04.md。
+# 参考图里 3–4 mm 的液团是近乎不透明的暖白，需要区间上端、光谱更平的散射。
+# 这里两档只改散射和 g（总散射 σs = σs′/(1 − g) 保持在 2.5–3.5 /mm，背景在 1–2 mm 内就糊掉），流变与 semen 完全相同。
+
+kksrt: rules/1.2
+
+profiles:
+  liquids:
+    semen.optic.w12:
+      label: 精液光学 w12
+      basis: estimated
+      spacing: 1.5
+      density: 1020
+      viscosity: 30
+      yieldStress: 3.9
+      shearThinning:
+        model: cross
+        viscosityInfinite: 0.05
+        time: 20
+        exponent: 0.8
+      surfaceTension: 0.060
+      ior: 1.344
+      absorption: [0.00034, 0.00006, 0.00076]
+      scattering: [1.10, 1.20, 1.32]     # 估计区间上端（0.25–1.5 /mm），光谱斜率 b = 0.5（更白，不偏蓝）
+      anisotropy: [0.55, 0.55, 0.55]     # σs ≈ 2.4 / 2.7 / 2.9 /mm
+      film: turbid
+      evaporation: 0.08
+      solids: 0.055
+      debugColor: [1.0, 0.1, 0.9]
+      doc: Semen optics variant w12 (reduced scattering 1.2 /mm at 550 nm, slope 0.5, g 0.55); otherwise as semen. Test only.
+    semen.optic.w20:
+      label: 精液光学 w20
+      basis: estimated
+      spacing: 1.5
+      density: 1020
+      viscosity: 30
+      yieldStress: 3.9
+      shearThinning:
+        model: cross
+        viscosityInfinite: 0.05
+        time: 20
+        exponent: 0.8
+      surfaceTension: 0.060
+      ior: 1.344
+      absorption: [0.00034, 0.00006, 0.00076]
+      scattering: [1.84, 2.00, 2.21]     # 估计区间之外的上限对照（约 1.3 倍上端），b = 0.5
+      anisotropy: [0.40, 0.40, 0.40]     # σs ≈ 3.1 / 3.3 / 3.7 /mm
+      film: turbid
+      evaporation: 0.08
+      solids: 0.055
+      debugColor: [1.0, 0.1, 0.9]
+      doc: Semen optics variant w20 (reduced scattering 2.0 /mm at 550 nm, slope 0.5, g 0.40), an upper bracket; otherwise as semen. Test only.

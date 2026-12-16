@@ -1,0 +1,21 @@
+# 皮肤线复现（2026-11-03）：直接触发游戏自己的射精（射精是事件，直接调用，不用驱动 H 过程）。
+# pose=sonyu/1（開脚正常位 khs_f_n00，待机动作），开关 Skin|H liquids test semen：男方第一个 Obi 发射口 Play(-1, 她的体型)，
+# 由 BodyFluids 接管给液体模拟（3 股，按游戏的量，上限 30 mL）。皮肤调试视图 15 液体高亮；看精液落在哪、挂不挂得住。
+# 日志看 'an emitter started'（射出点、到她网格的距离）和统计行里新贴面的落点分项（她的身体和脸 / 头发衣物 / 房间）。
+name=skin_semen_game_sonyu1
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=bodyonly
+settle=6
+pershot=1
+holdeye=1
+pose=sonyu/1
+set=Liquid|Statistics every (s)|0.5 ; Skin|Debug view|15
+sweepburst=1
+burstonly=1
+burstsize=1920x1080
+bursttimes=0-1.5/0.1,2-4/0.5,6,10
+bodyviews=cf_j_spine01@0.9@90@15|cf_j_spine01@0.8@0@70
+sweep=Skin|H liquids test semen|true

@@ -1,0 +1,136 @@
+# 观感基准集（look bench）：固定的卡 × 场景 × 机位。scripts/look_bench.py 按它整组重拍（我们 + 原版对照），
+# 拼并排图（我们 | 原版 | 作者原图）、算指标（kksbot/look.py）、和目标区间与上一次比。说明：docs/bot/观感基准集.md。
+#
+# 改这个文件就是改基准：加机位、加卡、加场景见文档第 4 节。机位一旦定下不要随手改（改了和上一次就比不上了）；
+# 要换就起一个新名字，旧的留着或删掉。
+version: 1
+
+# 卡：card 相对 UserData/chara/female；outfit 默认 1（泳装，看得到皮肤）；看不到要检查的部位时再换并写明原因。
+# skin: false = 这套衣服盖住腹部和大腿，不量身体皮肤（否则量到的是布料）。
+# refs：作者原图，按机位对应（同类镜头放一起比）；face_box = 原图里脸颊皮肤的框（左、上、右、下，0-1），量脸部色相、b* 用。
+cards:
+  vulpis:
+    name: Vulpisfoglia
+    card: 2026-10新增/Vulpisfoglia.png
+    outfit: 1
+    refs:
+      face: {file: %HOME%/Downloads/pixiv/147037264_p0.png, face_box: [0.50, 0.37, 0.585, 0.48]}
+      half: {file: %HOME%/Downloads/pixiv/147037264_p8.png, face_box: [0.458, 0.264, 0.50, 0.29]}
+      wide: {file: %HOME%/Downloads/pixiv/147037264_p4.png, face_box: [0.505, 0.245, 0.545, 0.27]}
+  shu:
+    name: 黍
+    card: 2026-10新增/黍/黍_G整合包.png
+    # 头发和角是第 4 套（校内，作者原图里的衣服）的饰品：第 1 套泳装里她是秃头（11-12 实拍），第 0 套也是（观感线 look_cards.py）。
+    # 头发是要检查的部位，所以用 4。这套是长袍，腹部、大腿盖着：不量身体皮肤
+    outfit: 4
+    skin: false
+    refs:
+      face: {file: %HOME%/Downloads/pixiv/148896914_p0.png, face_box: [0.355, 0.605, 0.57, 0.69]}
+      half: {file: %HOME%/Downloads/pixiv/148896914_p1.png, face_box: [0.446, 0.423, 0.53, 0.472]}
+      wide: {file: %HOME%/Downloads/pixiv/148896914_p3.png, face_box: [0.461, 0.436, 0.559, 0.495]}
+  zhuang:
+    name: 庄方宜
+    card: 2026-10新增/庄方宜/庄方宜01.png
+    # 第 0-3、5、6 套都是同一身泳装、没有头发（11-12 逐套实拍），头发和角只在第 4 套（她自己的衣服）；
+    # 这套是浅绿紧身衣加黑丝袜：不量身体皮肤
+    outfit: 4
+    skin: false
+    refs: {}   # 还没有作者原图
+  angelina:
+    name: 安洁莉娜
+    card: 2026-10新增/Koikatu_F_20260222124051149_安洁莉娜.png
+    outfit: 1
+    refs: {}
+
+# 机位（主游戏）：bot 的 bodyviews=<骨骼>@<距离 m>@<绕身体的水平角>@<俯角>，相机对准骨骼、对焦在它上面，fov 30。
+# 以骨骼定位，换卡、换体型都对得上；原版（不加载桥）里 bot 照样按同样的骨骼摆相机。
+views:
+  face: {name: 脸部近景, bodyview: 'cf_J_Nose_tip@0.45@-20@5'}
+  half: {name: 半身, bodyview: 'cf_j_spine03@1.7@-30@8'}
+  wide: {name: 全身带环境, bodyview: 'cf_j_spine01@3.6@-30@4'}
+
+# Studio 场景只放非 H 的（穿着衣服、没有 H 动作）：官方场景里有裸体和 H 的（如 cs0006414），选新场景时先看一眼。
+# Studio 的脸、皮肤、主体遮罩量在画面里看得最清楚的角色上（眼睛在画面内、没隐藏、最大、最靠中间）；它不是画面主体时写
+# character: false，只量整图。skin: false（卡或场景上）= 衣服盖住腹部和大腿，不量身体皮肤。
+# 场景：kind main = 主游戏大世界（保留场景里换卡、换时段，不重载）；kind studio = Studio 场景文件（场景自己的角色和相机，
+# 没有作者原图）。targets = 用哪组目标区间（下面 references）。同一 map 的主游戏场景在一局里按顺序拍（白天 -> 夜晚）。
+scenes:
+  main_day:
+    name: 主游戏白天（民宿外街）
+    kind: main
+    map: 1
+    mapmatch: MinsyukuOutside
+    spawn: '1.61,0,-62.27'
+    door: '19|18'
+    cycle: Daytime
+    targets: daylight
+    cards: [vulpis, shu, zhuang, angelina]
+    views: [face, half, wide]
+  main_night:
+    name: 主游戏夜晚（民宿外街）
+    kind: main
+    map: 1
+    mapmatch: MinsyukuOutside
+    spawn: '1.61,0,-62.27'
+    door: '19|18'
+    cycle: Night
+    targets: lowkey
+    cards: [vulpis, shu]
+    views: [face, half, wide]
+  studio_porch:
+    name: Studio 门廊坐姿（官方 cs0000916）
+    kind: studio
+    scene: Official/koikatu_cs0000916.png
+    skin: false   # 场景自带的衣服（校服、睡衣）盖住腹部、大腿
+    targets: daylight
+  studio_school:
+    name: Studio 校门三人（官方 cs0001376）
+    kind: studio
+    scene: Official/koikatu_cs0001376.png
+    skin: false   # 场景自带的衣服（校服、睡衣）盖住腹部、大腿
+    targets: daylight
+  studio_room:
+    name: Studio 室内台灯三人（官方 cs0005956）
+    kind: studio
+    scene: Official/koikatu_cs0005956.png
+    skin: false   # 场景自带的衣服（校服、睡衣）盖住腹部、大腿
+    targets: lowkey
+  # 2026-11-13 两个检查（和原版并排看是不是没接管）：DLSS 线看到腰部 / 裙子上一大片亮粉光晕、地上粉点
+  # （Leftovers 'm_koi_stu_marukage10_00'，Shader Forge/main_item_studio_add，queue 4908）；长椅后那栋楼青色扁平窗框、黑墙
+  studio_pink:
+    name: Studio 粉色光晕检查（官方 cs0007330）
+    kind: studio
+    scene: Official/koikatu_cs0007330.png
+    skin: false
+    targets: daylight
+  studio_bench:
+    name: Studio 长椅后的楼（Timeline 1620047645628）
+    kind: studio
+    scene: Timeline/1620047645628.png
+    skin: false
+    targets: daylight
+
+# 目标区间的来源：每组取这些图逐张算出的指标的 20 %–80 % 分位（look_bench.py targets 重算，写进 look_bench_targets.json）。
+# lowkey = 壁纸视频里四段暗场景打亮主体的（v1 写实、v3 夜景、v4 室内、v5 夜景，各 8 帧）+ 作者的夜景 / 室内图；
+# daylight = 高调那段（v2）+ 作者的白天图。faces = 脸部色相、b*、L*、彩度的目标：作者原图的脸颊（两组共用）。
+# 主体−背景没有目标：参考图不是 bot 拍的，没有遮罩；和它最近的是“中心−四周”（壁纸对比里的“主体比四周亮”就是这样量的），
+# 但脸部近景里两者不是一回事。主体−背景只和上一次、和原版比。
+# 脸的目标是作者原图的样子（泛白、偏黄、光晕重），要和脸部局部图一起看，不是一味往里追。
+# 壁纸帧（Steam 创意工坊 431960 下 5 段视频，各均匀截 8 帧，1920 宽）不进仓库，放在 kp/reports/look_refs/wallpaper。
+references:
+  percentiles: [20, 80]
+  face_percentiles: [0, 100]   # 作者脸只有几张：取全部范围
+  lowkey:
+    - %NOTES%/reports/look_refs/wallpaper/v1/*.png
+    - %NOTES%/reports/look_refs/wallpaper/v3/*.png
+    - %NOTES%/reports/look_refs/wallpaper/v4/*.png
+    - %NOTES%/reports/look_refs/wallpaper/v5/*.png
+    - %HOME%/Downloads/pixiv/147037264_p4.png
+    - %HOME%/Downloads/pixiv/148896914_p3.png
+  daylight:
+    - %NOTES%/reports/look_refs/wallpaper/v2/*.png
+    - %HOME%/Downloads/pixiv/147037264_p0.png
+    - %HOME%/Downloads/pixiv/147037264_p8.png
+    - %HOME%/Downloads/pixiv/148896914_p0.png
+    - %HOME%/Downloads/pixiv/148896914_p1.png
+  faces: from_card_refs   # 所有卡 refs 里带 face_box 的图

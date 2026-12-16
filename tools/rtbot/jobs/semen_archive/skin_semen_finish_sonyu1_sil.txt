@@ -1,0 +1,21 @@
+# 皮肤线复现（2026-11-03）：游戏真正的外射动画（测试项 H liquids test finish：动作处理器播 M_OUT_Start，游戏的 ObiCtrl
+# 在动画 0.8 处自己射精，BodyFluids 接管），和实机测试同一条路。開脚正常位 khs_f_n00，男方是 alpha 0.69 的剪影（和实机测试一样，动画同步）。
+# 实机测试时精液一次都没落到她身上，日志算在 room 上；怀疑撞到的是外射时重建的男方网格（没带穿过标志）。皮肤调试视图 15 高亮。
+name=skin_semen_finish_sonyu1_sil
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=bodyonly
+settle=6
+pershot=1
+holdeye=1
+pose=sonyu/1
+malesilhouette=0.69
+set=Liquid|Statistics every (s)|0.5 ; Skin|Debug view|15
+sweepburst=1
+burstonly=1
+burstsize=1920x1080
+bursttimes=0-3/0.1,3.5-6/0.5,8,10
+bodyviews=cf_j_spine01@0.9@90@15|cf_j_spine01@0.8@0@70
+sweep=Skin|H liquids test finish|true

@@ -1,0 +1,18 @@
+# 0.10.55 光滑地面上发光面 / 第 4 盏以后的灯的高光是否画了两遍（光追反射看得到发光面，这一路的高光又加一次）：大厅夜里，
+# 调试视图 4（反射）、18（这一路画出来的）、19（这一路的高光），对照参考；同一曝光
+name=dbl_lobby_night
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Night
+shots=default
+portraits=
+settle=12
+staybefore=12
+pershot=30
+holdeye=1
+set=Air|Light in the air (ray traced)|false
+sweep=Debug|Reference path tracing|true
+debugshot=default
+debugviews=4,18,19

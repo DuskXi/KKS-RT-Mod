@@ -1,0 +1,14 @@
+# 皮肤线：近景胸口的细颗粒是不是卡面皮肤贴图本身（高光视图里这个机位没有灯的高光）：同主线 skin_grain 机位，之后的房间调试视图
+# 14（漫反射颜色 = 贴图）、1（间接光）
+name=skin_grain_albedo
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_bnip01_L@0.25@-20@5
+debugshot=bnip01_L_-20
+debugviews=14,1

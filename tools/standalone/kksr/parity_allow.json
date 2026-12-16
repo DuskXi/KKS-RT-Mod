@@ -1,0 +1,27 @@
+[
+ {
+  "pattern": "KKSU_Pubic(HairRT|Strands)\\]\\.mesh\\.hash$",
+  "reason": "the mod's pubic hair strands (managed/PubicHair.cs) are built on a worker from the body texture read when the build starts; that read races the body texture's compositing, so two runs of the game give different strands (found 2026-11-17, game vs game; reported to the main line)",
+  "date": "2026-11-17"
+ },
+ {
+  "pattern": "^globals\\.values\\._KKSU_LastTakeover\\.",
+  "reason": "a time stamp (the last material the mod took over): when, not what",
+  "date": "2026-11-17"
+ },
+ {
+  "pattern": "^globals\\.values\\._KKSU_Meter\\.",
+  "reason": "the mod's metering of the finished picture (a measurement of what L2 compares directly)",
+  "date": "2026-11-17"
+ },
+ {
+  "pattern": "^globals\\.values\\._KKSU_GI\\.(vector\\[1\\]|vectors\\[0\\]\\[1\\])$",
+  "reason": "GIReference: the room's average bounce read back from the rays each frame (stochastic; its effect is in the picture, compared by L2)",
+  "date": "2026-11-17"
+ },
+ {
+  "pattern": "^(plugins\\.(plugins\\[kksr\\.host\\]|assemblies\\[KKSR\\.Host\\])|scripts\\.KKSR\\.Host)",
+  "reason": "the standalone renderer's own host plugin: present in instances only (its whole effect is the Init -> Title redirect and the skipped saves)",
+  "date": "2026-11-17"
+ }
+]

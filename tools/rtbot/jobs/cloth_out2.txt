@@ -1,0 +1,16 @@
+# 0.10.59 阶段二衣服：另外三张卡（祀 校内、黍 浴衣、飞霄 校内）在民宿外景白天，绕人一圈：薄纱判定（日志里每个透明变体材质的
+# see-through share）、布的纤维光泽、有没有真正半透明的薄纱 / 丝袜层
+name=cloth_out2
+mode=action
+map=1
+mapmatch=MinsyukuOutside
+spawn=1.61,0,-62.27
+door=19|18
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+member=%CARDS%\飛霄v1.1(patreon).png|4
+shots=group
+settle=8
+pershot=4
+staybefore=8

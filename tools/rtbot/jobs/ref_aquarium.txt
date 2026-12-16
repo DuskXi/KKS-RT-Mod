@@ -1,0 +1,16 @@
+# 水族馆门口夜景：混合 / 参考 / 发光面关（查为什么这么暗）
+name=ref_aquarium
+mode=action
+map=7
+mapmatch=AquariumOutside
+door=0
+cycle=Night
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=group
+portraits=
+settle=8
+staybefore=8
+groupviews=front
+pershot=40
+sweep=Debug|Reference path tracing|true ; Indirect light|Glowing surfaces as lights|false

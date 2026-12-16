@@ -1,0 +1,129 @@
+# 次表面散射配置（皮肤线，阶段 2：SkinScattering.cs 的屏幕空间散射和光追透光）。skin.default 是皮肤；skin.lips、skin.mucosa
+# 是唇红和黏膜（2026-11-03 起在用：散射预通道按每个像素的组织占比混合三者，docs/skin/黏膜.md）。
+#
+# 材质用 kksrt.subsurfaceProfile: 名字 引用；radius 是红绿蓝三个通道的漫射平均自由程（毫米，Christensen-Burley 模型）。
+# absorption / scattering（可选）：实测的吸收、约化散射系数（每毫米），透光（薄处）按平板扩散用它们。
+
+kksrt: rules/1
+
+profiles:
+  subsurface:
+    skin.default:
+      label: 皮肤（通用）
+      # 屏幕空间散射的剖面：Christensen-Burley 的 d 按最小二乘拟合 d'Eon & Luebke 2007（GPU Gems 3 第 14 章）的六个高斯之和的
+      # 皮肤漫射剖面（来自 Donner & Jensen 2005 的三层皮肤模型），按半径内的累计能量：d = 0.458 / 0.105 / 0.068 mm，
+      # 一半能量在 0.71 / 0.17 / 0.13 mm 内、九成在 2.8 / 0.6 / 0.4 mm 内（两者几乎重合）；radius = d x s(A)（Burley 的
+      # 漫射平均自由程换算，A 为下面的 color）。之前用 skin1 的 1 / sqrt(3 σa (σa + σs')) = 3.67 / 1.37 / 0.68 mm（d 3.47 /
+      # 0.87 / 0.36），红光九成能量要 2 cm 以上，约宽 7.5 倍：近看扁平、模糊，鼻侧阴影泛橙（2026-11-02）
+      radius: [0.485, 0.165, 0.128]
+      color: [0.85, 0.55, 0.45]
+      ior: 1.4
+      # Jensen et al. 2001 实测皮肤 skin1（每毫米）：薄处透光（平板扩散）和静脉的颜色按它们，不按上面的剖面
+      absorption: [0.032, 0.17, 0.48]
+      scattering: [0.74, 0.88, 1.01]
+      # 2026-11-11 皮下组织的深层散射（身体像一层厚度为零的空壳，不像实心的肉；SkinDiffusion.shader）。上面的剖面只是
+      # 皮肤表层（红光九成在 2.8 mm 内）；光穿过真皮进入皮下脂肪（吸收少、散射强）后横向扩散一两厘米，再两次穿过带血的真皮
+      # 出来，所以偏红。剖面 = (1 − weight) × 表层 + weight × 深层，逐通道。参考图量到的规律：形体从亮到暗，明度平缓下降、
+      # 彩度保持、色相 45° → 21° 转红（kp/notes/skin_shade_grey_2026-11-11.md）。数值都是估计：
+      # 可见光穿透深度红约 2–3 mm、绿约 0.6–1 mm、蓝约 0.3–0.5 mm（实测量级），身体真皮约 1–2 mm，所以红光有相当一部分
+      # 到达皮下而绿、蓝很少；脂肪的约化散射约 1 /mm、红光吸收约 0.01–0.03 /mm（实测量级）→ 扩散长度几毫米
+      deep:
+        distance: [3.0, 2.0, 1.5]   # Burley d（mm），九成能量约在 6 d 内：18 / 12 / 9 mm
+        weight: [0.25, 0.10, 0.04]  # 回到表面的光里来自皮下的份额
+      # 2026-11-12 真皮的血（skinRegions 的 blood 按它加深或减淡：脸颊、鼻子、耳朵更红；颜色按黏膜充血同一个扩散近似，
+      # TissueFlush.cs）。皮肤漫反射光谱测得的真皮血容量约 0.5–2 %、血氧约 50–80 %（实测）；下面取中间（估计）
+      blood:
+        volume: 0.012
+        saturation: 0.65
+      # 2026-11-11 写实着色器专用（SkinColour.cs；真实皮肤数据只在写实着色器里应用，二次元 Plus 保持卡面颜色）：卡面肤色
+      # 保持明度和色相，彩度提到真实皮肤在该明度下的水平。数据 kp/notes/skin_colour_gamut_data_2026-11-11.md：女性不晒部位
+      # L* 65–68 时 C* 14.5–17（实测），色相均值 47–76°（实测，个体 28–83°）；彩度线 C* = 15.0 − 0.40 (L* − 68)（估计：
+      # L* 60–68 可靠约 ±1.5）。
+      # 2026-12-13（写实、拟真在有些光下像僵尸）：68 以上原来沿这条线外推，浅色卡（反射率 L* 约 79）只剩 C* 12.2，比任何
+      # 实测的人都淡（28 人前臂内侧的最小值 14.7；女性躯干 15–17），色相又照卡面偏黄（脸 69°），稍缺红的光里 a* 就掉到 0 以下。
+      # 没有人的皮肤比 68 更白：卡面多出来的明度当作整体更亮，颜色的比例（色度坐标）不变，即 C* 按 (L* + 16) 同比放大，90 处 18.9。
+      # 色相落在真人范围（hue，外加 fade）里的，再收进女性各部位均值的范围 hueSkin（实测：躯干和四肢 54–63°，脸 47–58°，颈 55°；
+      # 上臂内侧、前臂内侧 59–68°）：脸和身体同一个范围，颈部接缝不出色差，脸上更红的地方由部位血色给
+      realColour:
+        lightness: [55, 60, 68, 90]
+        chroma: [20.2, 18.2, 15.0, 18.9]
+        # 2026-12-14：写实、拟真的外观冻结期间沿用 12-13 之前的表（68 以上外推），也不收色相；
+        # [Skin] Realistic styles take the newer skin colour 打开后用上面的表和 hueSkin
+        lightnessRealistic: [55, 60, 68, 75]
+        chromaRealistic: [20.2, 18.2, 15.0, 12.2]
+        # 2026-12-15（真人色域的东亚一套，作为选项）：[Skin] Skin colour as real skin gamut = East Asian 时二次元用这张表。
+        # 数据同一份笔记：中国组均值 L* 62.3 / C* 18.8 / h 65°，韩国五部位合并 64.2 / 20.4 / 64°，韩国背部 64.8 / 21.3 / 68°，
+        # 日本女性面颊 65–68 / 19–21 / 58–67°（实测）。取 L* 64 处 C* 19.8，斜率 −0.23 /L*（东亚面部回归换算，估计）；
+        # 68 以上同上面的规则按 (L* + 16) 同比放大（外推，没有实测的人）。色相范围取各组均值 60–68°。
+        lightnessEastAsian: [55, 60, 68, 90]
+        chromaEastAsian: [21.9, 20.7, 18.9, 23.9]
+        hueSkinEastAsian: [60, 68]
+        hue: [45, 75]
+        hueSkin: [50, 60]
+        fade: 15
+        strength: 1
+      doc: Human skin. Screen-space profile - Christensen & Burley 2015 fitted to d'Eon & Luebke 2007 (Donner & Jensen 2005 three-layer skin); light through thin skin - Jensen et al. 2001 skin1 (measured coefficients).
+    # ---- 唇红和黏膜（2026-11-03，docs/skin/黏膜.md）：散射预通道按每个像素的组织占比把这两套和 skin.default 混合（SkinDiffusion）。
+    # 都相对上面的皮肤给：黏膜没有角质层和黑色素，约化散射约为皮肤的 0.4–0.7 倍（同一实验室离体实测 0.51 / 0.58 / 0.68，
+    # 640 / 550 / 460 nm；唇内侧活体 630 nm 约 1.0–1.3 每毫米），血容量约为皮肤的 3–10 倍（唇内侧活体约 1.8 %，血氧 85–90 %）。
+    # 按扩散近似（扩散长度 1 / sqrt(3 μa (μa + μs'))）：红光走得更远（血几乎不吸收红光，散射又少），绿、蓝被血吸收得更多、
+    # 走得更近，反照率更暗、更红（实测：唇红 L* 53 / a* 11 / b* 9，脸颊 62 / 7 / 13）。
+    # radius = d x s(A)，A 取下面的 color（和 skin.default 同一个换算），所以 d 正好是皮肤的那个倍数。估算，不是直接实测：
+    # 可见光波段没有唇红、前庭、舌头的直接光学数据，按口腔黏膜的实测推。
+    skin.lips:
+      label: 唇红
+      radius: [0.629, 0.191, 0.143]
+      color: [0.82, 0.40, 0.35]
+      ior: 1.4
+      doc: Lip vermilion. Parakeratinised (horny layer about 20 µm, measured), dense capillaries in tall papillae near the surface, between
+        skin and mucosa. d = 0.58 / 0.093 / 0.063 mm, 1.27 / 0.88 / 0.93 x skin's (the middle of 1.15-1.4 / 0.8-0.95 / 0.85-1.0, by the
+        diffusion approximation from measured mucosa scattering and blood volume). Albedo for s(A) - skin's x 0.97 / 0.73 / 0.77.
+      # 2026-11-11 充血（TissueFlush.cs，docs/skin/黏膜.md 第 9 节；数据 kp/notes/mucosa_hyperemia_data_2026-11-11.md）：
+      # 约化散射取皮肤和黏膜之间（估计：皮肤 skin1 x 0.75 / 0.80 / 0.85，黏膜是 x 0.51 / 0.58 / 0.68）
+      scattering: [0.555, 0.704, 0.858]
+      blood:
+        volume: 0.017            # 实测：下唇单光纤反射谱 1.7 ± 0.6 %（n 33）
+        saturation: 0.77         # 实测：同上，76.6 ± 8.6 %
+        arousedVolume: 0.021     # 估计：兴奋时唇的灌注和颜色没有实测；按面部潮红的定性描述只稍加深（x 1.25）
+        arousedSaturation: 0.80  # 估计：血流加快略偏动脉化（同外阴黏膜实测的氧分压升高方向）
+        rise: 60                 # 同外阴黏膜
+        fall: 5                  # 同外阴黏膜
+    skin.mucosa:
+      label: 黏膜（口腔内侧、舌、外阴前庭和小阴唇内侧）
+      radius: [0.789, 0.218, 0.160]
+      color: [0.73, 0.26, 0.24]
+      ior: 1.4
+      doc: Non-keratinised mucosa - no horny layer, no melanin, blood near the surface (labial mucosa epithelium 100-250 µm, vagina about
+        310 µm, measured). d = 0.66 / 0.082 / 0.058 mm, 1.45 / 0.78 / 0.85 x skin's (the middle of 1.35-1.6 / 0.65-0.9 / 0.75-0.95, by the
+        diffusion approximation from measured reduced scattering 0.5-0.7 x skin's and blood volume about 1.8 %). The tongue and the
+        genital mucosa take the oral values (no direct optical data for them).
+      # 2026-11-11 充血（TissueFlush.cs，docs/skin/黏膜.md 第 9 节；数据 kp/notes/mucosa_hyperemia_data_2026-11-11.md）。只作用于身体上的
+      # 黏膜（外阴前庭、小阴唇内侧），口腔不参与。外阴没有任何光谱实测，静息值借口腔和唇的
+      scattering: [0.377, 0.510, 0.687]  # 实测比例：离体黏膜为皮肤的 0.51 / 0.58 / 0.68（640 / 550 / 460 nm），乘皮肤 skin1
+      blood:
+        volume: 0.02             # 转用：唇内侧活体约 1.8 %、下唇 1.7 %（实测，口腔），外阴静息没有测量
+        saturation: 0.85         # 转用：唇内侧活体 85–90 %（实测，口腔）
+        arousedVolume: 0.05      # 估计（有实测约束）：阴蒂 MRI 总血量约 x 2.6、小阴唇平台期粗 2–3 倍（转引）；外阴灌注 +44 %（实测，只看片）
+        arousedSaturation: 0.93  # 估计（方向实测）：小阴唇表面氧分压 18 → 47 mmHg（实测，n 12），血流加快、动脉化，不是淤血变暗
+        rise: 60                 # 估计：触觉刺激下 1–2 分钟（只看片约 4 分钟）；游戏的兴奋槽本身已是逐渐升高的
+        fall: 5                  # 转引：高潮后小阴唇颜色 10–15 s 内褪去（游戏里兴奋槽回落几乎都在高潮时）；容积慢得多（5–10 分钟），颜色按快的
+    # ---- 乳晕和乳头（2026-11-12，docs/skin/私处与乳房.md）：不是散射剖面（预通道不用它，乳晕按皮肤散射），只给充血用
+    # （TissueFlush.cs，开关 [Skin] Breast and vulva arousal response）。兴奋时乳晕肿胀、皮下血流加快（转引），颜色变深。
+    # 按两层看：黑色素在表皮（乳晕的色素），血在真皮；表皮的透过率来回各乘一次，不随血变，所以颜色的比值只取真皮的偶极子
+    # （Jensen et al. 2001），卡面画的乳晕颜色（多深的色素都行）当作静息时的颜色乘这个比值。radius / color 照抄 skin.default（必填项）
+    skin.areola:
+      label: 乳晕和乳头（充血）
+      radius: [0.485, 0.165, 0.128]
+      color: [0.85, 0.55, 0.45]
+      ior: 1.4
+      doc: Nipple and areola - skin, pigmented in the epidermis; only its blood changes with arousal (the areola's swelling). Not a
+        scattering profile of its own. Blood volume and saturation are estimates (skin's diffuse reflectance spectroscopy gives a
+        dermal blood volume of about 0.5-2 % and a saturation of about 50-80 %, measured); the dermis's scattering is skin1's.
+      scattering: [0.74, 0.88, 1.01]  # 皮肤 skin1（实测，和 skin.default 的 scattering 同）
+      blood:
+        volume: 0.012            # 估计：皮肤漫反射光谱的真皮血量约 0.5–2 %（实测量级），乳晕取 1.2 %
+        saturation: 0.70         # 估计：皮肤血氧约 50–80 %（实测量级）
+        arousedVolume: 0.022     # 估计：乳晕肿胀（转引，没有血量实测），约 x 1.8
+        arousedSaturation: 0.80  # 估计：血流加快略偏动脉化（同外阴黏膜实测的方向）
+        rise: 60                 # 同外阴黏膜（代码里三种组织共用黏膜的时间常数）
+        fall: 5                  # 转引：高潮后乳晕很快消肿，常早于乳头勃起消退

@@ -1,0 +1,16 @@
+# 例子：从零写的第一个规则包（《写规则》第 1 节）。
+#
+# 装法：整个文件夹放进  BepInEx\config\kks.rtbridge.materials\my-first-pack\
+# 校验：KKSRT.Tool validate rules\kksrt-default docs\materials\examples\rules-first-pack
+#       （这个包引用了默认包的规则 id，要和默认包一起校验，不然会警告“找不到 map.raw-wood”）
+
+kksrt: rules/1
+
+pack:
+  id: my.first-pack
+  name: 我的第一个规则包
+  version: 0.1.0
+  authors: [我]
+
+include:
+  - floors.yaml

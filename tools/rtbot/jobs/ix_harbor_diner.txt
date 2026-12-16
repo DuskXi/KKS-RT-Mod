@@ -1,0 +1,14 @@
+# 码头食堂（海边饭店没光）：角色站在食堂地板中间，看屋内曝光与灯
+name=ix_harbor_diner
+mode=action
+map=3
+mapmatch=
+near=o_ks_m03_syoku00f
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=12
+pershot=3
+staybefore=12

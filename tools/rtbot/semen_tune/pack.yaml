@@ -1,0 +1,17 @@
+# 精液参数经验调试的规则包（皮肤线，2026-11-04）：只装进 RT2 的 BepInEx\config\kks.rtbridge.materials\semen-tune\，
+# 用 tools/rtbot/semen_tune.ps1 装、用、拆。不进默认规则包，不随插件安装。
+
+kksrt: rules/1
+
+pack:
+  id: kksrt.skin.semen-tune
+  name: 精液参数经验调试（试验）
+  version: 0.1.0
+  priority: 10
+  naming: gltf
+  authors: [KKS RT Bridge skin line]
+  description: >-
+    Semen tuning variants for the render bot's semen experiment (the liquid types semen.tune.*). Test only.
+
+include:
+  - tune.yaml

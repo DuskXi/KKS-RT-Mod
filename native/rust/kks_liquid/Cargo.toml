@@ -1,0 +1,24 @@
+[package]
+name = "kks_liquid"
+description = "KKS RT Bridge, the liquid line: the host of the GPU particle liquid (docs/liquid)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+build = "build.rs"
+
+[lib]
+# staticlib: linked into KKS_RTBridgeNative.dll; rlib: the tests
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+windows.workspace = true
+# section 85: AMPM's layout controller, resampling, relayout clock (pure Rust, this workspace)
+kks_ampm_ctl = { path = "../kks_ampm_ctl" }
+
+# the GPU checks (WARP): a plain program, no test harness (tests/gpu/main.rs says why)
+[[test]]
+name = "gpu"
+path = "tests/gpu/main.rs"
+harness = false

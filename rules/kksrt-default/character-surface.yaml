@@ -1,0 +1,53 @@
+# 人物材质给光追反射的默认表面（按类别）。用 default:（兜底）——PBR 卡自带的金属度 / 光滑度、恋活的金属遮罩和
+# V+ 的反射设置（素材标准值，内置代码读）在它之上。
+#
+# shading: physical = “人物按房间着色”（[Unified lighting] Characters shaded as the room，默认开）；anime = 关掉时的
+# 二次元着色（那时只有皮革、金属、宝石有反射）。roughness = 1 − 原来的光滑度。
+
+kksrt: rules/1
+
+groups:
+  - id: character-surface
+    label: 人物材质表面（按类别的兜底值）
+    applies: character
+    select: first
+    order: 150
+    rules:
+      # 皮肤线（2026-11-01）：口腔内部，按材质覆盖，光栅着色也用（kksrt.surfaceForShading）。
+      # 舌头：湿黏膜，表面有乳头状突起，唾液水膜反射（ior 1.33 → F0 0.02），粗糙度 0.25（2026-11-02：0.35 时口腔看不出湿）；
+      # 牙齿：牙釉质，光滑湿润（ior 1.62 → F0 0.056），粗糙度 0.2
+      # 2026-11-03（docs/skin/黏膜.md）：舌背两瓣。丝状乳头（实测直径 0.36 mm、高 0.2 mm、每平方厘米 160 个）穿出约 70 µm 的唾液膜，
+      # 单看是丝绒般的宽高光（等效 α 0.2–0.4 → 这里 0.30，粗糙度 0.55）；乳头之间的唾液膜是近镜面的一瓣（光滑度 0.85，水的
+      # F0 0.02），盖住约一半表面（clearcoat 0.45，估计 0.3–0.6）。湿的观感来自这一瓣，所以不会回到 0.35 时“看不出湿”
+      - id: surface.tongue
+        label: tongue
+        when: { material: { contains: cf_m_tang }, shading: physical }
+        set: { roughness: 0.55, metallic: 0, ior: 1.33, clearcoat: 0.45, kksrt.surfaceForShading: true }
+      - id: surface.teeth
+        label: teeth
+        when: { material: { contains: cf_m_tooth }, shading: physical }
+        # 2026-11-12（黍白天半张嘴时牙齿一道白光像自发光）：卡面把牙齿画成接近纯白（约 0.9），皮肤有反射率缩放、牙齿没有，
+        # 于是比皮肤亮一截。天然牙实测 L* 70–80（反射率约 0.4–0.57）：乘 0.55
+        set: { roughness: 0.2, metallic: 0, ior: 1.62, kksrt.surfaceForShading: true, kksrt.reflectanceScale: 0.55 }
+      # 0.10.59（阶段二衣服）：卡片自带丝袜着色器换来的丝袜（尼龙丝：光滑的合成纤维，ior 1.53 → F0 0.044），
+      # 织成薄袜后光泽柔和（粗糙度 0.5）；物理着色时用这个表面，不用 PBR 换来时空着的光滑度 0
+      - id: surface.stockings
+        label: stockings (nylon)
+        when: { originalShader: { contains: MatCapStockings }, shading: physical }
+        set: { roughness: 0.5, metallic: 0, ior: 1.53, kksrt.surfaceForShading: true }
+      # 0.9.45：皮革 0.6、金属 0.75（金属度 1）、宝石 0.9，两种着色都一样
+      - { id: surface.leather, label: leather, when: { class: leather }, default: { roughness: 0.4, metallic: 0, kksrt.albedoMin: 0.03, kksrt.albedoMax: 0.4 } }
+      - { id: surface.metal, label: metal, when: { class: metal }, default: { roughness: 0.25, metallic: 1 } }
+      - { id: surface.gem, label: gem, when: { class: gem }, default: { roughness: 0.1, metallic: 0 } }
+      # 0.9.48：按房间着色时每个类别都有光滑度：布 0.3、皮肤和脸 0.45、头发 0.5、薄纱 0.35
+      # 0.10.59（阶段二衣服）：布的纤维光泽（逆光、侧光时褶边和轮廓的柔和亮边，和地图布艺同一个 Charlie 光泽波瓣）：
+      # sheenColor 当权重，sheenRoughness 当波瓣宽度。卡片画了亮面（KK 金属遮罩：缎面、乳胶）或金属的地方自动没有
+      - { id: surface.cloth, label: cloth, when: { class: cloth, shading: physical }, default: { roughness: 0.7, metallic: 0, sheenColor: 0.5, sheenRoughness: 0.5, kksrt.albedoMin: 0.03, kksrt.albedoMax: 0.8 } }
+      - { id: surface.skin, label: skin, when: { class: [skin, face], shading: physical }, default: { roughness: 0.55, metallic: 0 } }
+      - { id: surface.hair, label: hair, when: { class: hair, shading: physical }, default: { roughness: 0.5, metallic: 0, kksrt.albedoMin: 0.02, kksrt.albedoMax: 0.6 } }
+      - { id: surface.sheer, label: sheer, when: { class: sheer, shading: physical }, default: { roughness: 0.65, metallic: 0, kksrt.albedoMin: 0.03, kksrt.albedoMax: 0.8 } }
+      # 2026-11-11（写实风格，docs/release/写实风格.md）：kksrt.albedoMin / albedoMax，实测的漫反射反照率范围（线性亮度）。写实时卡片
+      # 颜色的亮度超出这个范围的部分压回去：布 0.03（黑布）- 0.8（白棉布、白纸、白色丙烯漆的量级，反照率图表实测）；薄纱同；
+      # 皮革 0.03 - 0.4、头发 0.02（黑发）- 0.6（浅金发）为估计值。二次元不读它们
+      # 二次元着色：其余类别不追反射
+      - { id: surface.anime, label: "no reflection (anime shading)", when: {}, default: { roughness: 1, metallic: 0 } }

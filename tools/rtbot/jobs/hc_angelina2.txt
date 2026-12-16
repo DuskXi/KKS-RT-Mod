@@ -1,0 +1,20 @@
+# 洁尔佩塔头发在统一光照下比游戏原着色暗两三倍、偏灰（hc_angelina 20261103_062748）：头部近景，依次关程序化发丝、关“人物按房间着色”、
+# 关统一着色，每张后拍调试视图 3（主光可见度 / n.l）、14（漫反射颜色）、15（画的阴影 / 线 / 遮蔽）、20（高光强度 / 光滑度 / 类别）
+name=hc_angelina2
+mode=action
+map=4
+mapmatch=Beach
+door=
+cycle=Daytime
+member=%CARDS%\2026-10新增\Koikatu_F_20260222124051149_安洁莉娜.png|4
+shots=group
+groupviews=front
+portraits=
+bodyviews=cf_j_head@0.9@0@0
+settle=8
+pershot=3
+staybefore=8
+holdeye=1
+debugshot=*
+debugviews=3,14,15,20
+sweep=Unified lighting|Hair strands (drawn on block hair)|0 ; Unified lighting|Characters shaded as the room|false ; Unified shading|Enabled|false

@@ -1,0 +1,38 @@
+# KKS RT Bridge 默认规则包（kksrt.default）
+#
+# 这个包有两份，内容一模一样：
+#   1. 内置：构建时编进 KKS_RTBridge.dll，删不掉、改不坏，什么都不装也能用；
+#   2. 外部：同样的文件装在 BepInEx\config\kks.rtbridge.materials\kksrt-default\，从磁盘真实读取。
+# 两份同时在时，外部这份后读（优先级相同、内置的先读），逐条覆盖内置的；结果完全一样。想改默认规则，复制这个文件夹改 id 和
+# priority 做成自己的包，比直接改这里好（升级时这里会被换掉）。
+#
+# 格式说明：docs\materials\规范.md；参数表：docs\materials\参数表.md；写规则的入门：docs\materials\写规则.md。
+
+kksrt: rules/1
+
+pack:
+  id: kksrt.default
+  name: KKS RT Bridge 默认规则
+  version: 1.0.0
+  priority: 0
+  naming: gltf
+  authors: [KKS RT Bridge]
+  description: >-
+    The bridge's own knowledge of existing assets: which shader families are switched to the unified shaders, what the
+    maps' materials are made of (by their names), the texture atlases that hold several materials, the character
+    material classes and their default smoothness. Moved here from the C# code of 0.10.29 unchanged.
+
+include:
+  - shader-families.yaml
+  - map-optics.yaml
+  - map-atlas-parts.yaml
+  - water.yaml
+  - character-classes.yaml
+  - character-surface.yaml
+  - skin-profiles.yaml
+  - skin-regions.yaml
+  - skin-veins.yaml
+  - liquids.yaml
+  - wetting.yaml
+  - wetting-defaults.yaml
+  - body-fluids.yaml       # 皮肤线的体液（精液等）液体类型：液体线的 profiles.liquids，没有液体模拟的构建跳过它

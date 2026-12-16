@@ -1,0 +1,10 @@
+# 皮肤线：皮肤 UV 调试视图 6（画区域遮罩用：手掌、脚底），自由H 泳装中午环拍
+name=skin_uv_swim
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=ring
+settle=10
+pershot=3
+set=Skin|Debug view|6

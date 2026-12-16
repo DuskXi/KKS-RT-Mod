@@ -1,0 +1,18 @@
+# 0.10.75 薄丝袜下的皮肤隔着纱线受光（光进、出各穿一次纱）：庄方宜校内服的黑丝（cf_m_bodytights.004，MatCapStockings 换成薄纱，
+# 透明度 0.49）。民宿白天，大腿正面和侧面近景、合影；sweep 关掉（原来的只在出来时盖一次）对照
+name=sheer_legs
+mode=action
+map=1
+mapmatch=MinsyukuOutside
+spawn=1.61,0,-62.27
+door=19|18
+cycle=Daytime
+member=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png|4
+shots=group
+groupviews=front
+portraits=
+bodyviews=cf_j_thigh00_L@1.1@0@0|cf_j_leg01_L@1.1@60@5
+sweep=Unified lighting|Light through sheer cloth to the skin|false
+holdeye=1
+settle=8
+pershot=3

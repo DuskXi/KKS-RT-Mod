@@ -1,0 +1,20 @@
+# 0.10.80 发丝方向按网格的天使环坐标（uv1）统计：实机测试中黍的头顶有横向细棱、刘海有斜向细纹（RT2 实机，0.10.76）。
+# 海滩白天，黍（浴衣 = 第 3 号）头部近景：正面、侧前、斜后方；同一次渲染开 / 关深度；game.log 里每个头发材质的 uv1 统计和判断
+name=hair_shu
+mode=action
+map=4
+mapmatch=Beach
+door=
+cycle=Daytime
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=group
+groupviews=front
+portraits=
+faceviews=0|40|150
+facedist=0.8
+sweep=Unified lighting|Hair strands in depth|false;Unified lighting|Hair strands (drawn on block hair)|0
+settle=6
+pershot=3
+staybefore=4
+debugshot=face_0
+debugviews=21

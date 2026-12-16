@@ -1,0 +1,23 @@
+# 皮肤线：主线线索——民宿傍晚正面，庄方宜（第 4 号服装：肉色连裤袜打底 + 丝袜层）大腿阴影边缘一道道饱和深红线（主线 master，
+# 旧散射剖面，kks_bridge\renders\20261102_140353\03_minshuku_Evening_front.png 裁 1950,1000,2300,1450）。同场景在皮肤分支（新剖面）
+# 上看：散射关 / 开，加皮肤调试视图 2（哪些像素是皮肤、用了散射）
+name=skin_evening_legs
+mode=action
+map=1
+mapmatch=MinsyukuOutside
+spawn=1.61,0,-62.27
+door=19|18
+cycle=Evening
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+member=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png|4
+member=%CARDS%\飛霄v1.1(patreon).png|4
+member=%CARDS%\2026-10新增\Vulpisfoglia.png|4
+member=%CARDS%\2026-10新增\Koikatu_F_20260222124051149_安洁莉娜.png|4
+shots=group
+groupviews=front
+portraits=0
+settle=8
+pershot=3
+holdeye=1
+sweep=Skin|Subsurface scattering|false|true ; Skin|Debug view|2

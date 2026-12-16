@@ -1,0 +1,30 @@
+# Lily 的衣服：哪件是什么类别、皮衣多亮。
+#
+# 写进默认包的同名组：character-class（定类别）和 character-surface（定光滑度）。
+# 我们的新规则排在默认规则前面，所以先试；条件写的是 lily_ 开头的名字，别的卡不受影响。
+
+kksrt: rules/1
+
+groups:
+  - id: character-class
+    rules:
+      # 皮衣和靴子：名字里没有 leather，默认会当成布。
+      - id: lily.leather
+        label: "Lily: leather jacket and boots"
+        when: { material: [lily_coat, lily_boots] }
+        set: { kksrt.class: leather }
+
+      # 皮带扣和拉链：金属。
+      - id: lily.metal
+        label: "Lily: buckle and zipper"
+        when: { material: [lily_buckle, lily_zipper] }
+        set: { kksrt.class: metal }
+
+  - id: character-surface
+    rules:
+      # 皮衣比默认的皮革（粗糙度 0.4）再亮一点：漆皮。
+      # 用 set：就算以后换成 PBR 着色器、卡里写了光滑度，也按这里的。想让卡自己的值优先就改成 default。
+      - id: lily.patent-coat
+        label: "Lily: patent leather jacket"
+        when: { material: lily_coat }
+        set: { roughness: 0.25, metallic: 0 }

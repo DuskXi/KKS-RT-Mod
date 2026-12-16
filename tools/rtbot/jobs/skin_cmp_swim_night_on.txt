@@ -1,0 +1,11 @@
+# 皮肤线 对比：皮肤改进全部开启（毛孔 0.6），自由H 泳装 night，全身 + 脸部正面
+name=skin_cmp_swim_night_on
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+faceviews=front
+set=Skin|Pore detail|0.6

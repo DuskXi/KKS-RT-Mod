@@ -1,0 +1,13 @@
+# 0.10.50 发光面在间接光命中点按下一事件估计（第二次反弹）：正午日式房间，混合对参考（同一曝光），附光追耗时
+name=rf_noon_g2
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=30
+holdeye=1
+outfit=1
+timezone=1
+map=18
+timing=5
+sweep=Debug|Reference path tracing|true

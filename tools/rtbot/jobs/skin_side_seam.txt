@@ -1,0 +1,15 @@
+# 皮肤线：侧腰从腋下到胯的竖线（skin_fuzz 前臂机位，20261102_140244）是 UV 接缝的光照台阶还是卡面画的线：自由H 比基尼正午，
+# 侧腰 0.4 m；普通画面、皮肤调试视图 6（贴图坐标）、10（光滑度），之后的房间调试视图 14（漫反射颜色）、13（法线）
+name=skin_side_seam
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_spine02@0.45@-85@5
+sweep=Skin|Debug view|0|6
+debugshot=spine02_-85
+debugviews=14,13,15

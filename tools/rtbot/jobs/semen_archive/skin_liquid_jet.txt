@@ -1,0 +1,17 @@
+# 皮肤线 / 液体线验证（2026-11-03 夜）：拍射流在空中的样子。发射角 0 的射流落在身上却铺开二十多厘米宽的散点，
+# 要看是在空中就散成一团，还是落面时才散开。发射器开后每约 0.35 s 拍一张（扫一个无关的统计间隔只为定时），
+# 每拍一张 4K 图游戏要卡约 2.2 s，所以改成 5 s、6 mL/s 的长射流（总量仍是 30 mL），0.35 s 和约 3 s 时都还在喷。
+# 镜头：侧面远景（射流和腹部在同一画面）、斜前方远景。
+# 2026-11-03 起水平 2 m/s：以前斜向下 1 m/s 的射流（35 cm 外）按物理会下落约 0.7 m、落在小腿和地上，打到肚子上是靠旧版发射器炸出来的速度。
+name=skin_liquid_jet
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=0.35
+holdeye=1
+set=Liquid|Test emitter|false ; Liquid|Test emitter bone|cf_j_spine01 ; Liquid|Test emitter space|WorldAxes ; Liquid|Test emitter offset|0 0.15 -0.35 ; Liquid|Test emitter direction|0 0 1 ; Liquid|Test emitter rate (litres per second)|0.006 ; Liquid|Test emitter speed (m per s)|2 ; Liquid|Test emitter spread (degrees)|0 ; Liquid|Test emitter liquid|semen ; Liquid|Test emitter duration (s)|5 ; Liquid|Verify|true ; Liquid|Statistics every (s)|1
+bodyviews=cf_j_spine01@0.9@90@0|cf_j_spine01@1.0@35@5
+sweep=Liquid|Test emitter|true ; Liquid|Statistics every (s)|2|3|4|5

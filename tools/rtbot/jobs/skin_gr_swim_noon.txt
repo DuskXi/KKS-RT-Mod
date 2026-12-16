@@ -1,0 +1,11 @@
+# 皮肤线：粗糙皮肤反射收集，全身（自由H 泳装、中午）：默认 / 关；看手臂和躯干交界有没有反射串色（中午日式房间的斑驳是主线已知问题）
+name=skin_gr_swim_noon
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=8
+holdeye=1
+sweep=Skin|Gather rough skin reflection|false

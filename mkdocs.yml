@@ -1,0 +1,276 @@
+# 文档站（Material for MkDocs）。源文件就是 docs\ 下的 Markdown。
+#   pip install -r tools/docs/requirements.txt
+#   mkdocs serve          本地预览 http://127.0.0.1:8000
+#   mkdocs build          生成静态站点到 obj/docs_site
+site_name: KKS RT Bridge
+site_description: 给恋活 Sunshine 旁挂 D3D12 / DXR 光追渲染器的 mod：设计文档与接手指南
+docs_dir: docs
+site_dir: obj/docs_site
+use_directory_urls: true
+
+theme:
+  name: material
+  language: zh
+  font: false            # 不向外部请求字体：用系统字体（见 stylesheets/extra.css）
+  icon:
+    logo: material/blur
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: 切到深色
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: 切到浅色
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.path
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+      toc_depth: 3
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path:
+        - !relative $config_dir
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.details
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+# 不进站点的文件：未重写的工作笔记（只在开发仓库里有）和写作约定
+exclude_docs: |
+  晨报_*.md
+  进展_*.md
+  交接_*.md
+  下一步调研_*.md
+  画质诊断_*.md
+  history_*.md
+  /standalone/进度.md
+  /standalone/交主线.md
+  /open/_写作约定.md
+
+validation:
+  nav:
+    omitted_files: info
+    not_found: warn
+  links:
+    not_found: info
+    unrecognized_links: info
+    anchors: info
+
+nav:
+  - 首页: index.md
+  - 玩家指南:
+      - 玩家指南/index.md
+      - 我的电脑能用吗: 玩家指南/我的电脑能用吗.md
+      - 安装、更新、卸载: 玩家指南/安装.md
+      - 第一次进游戏: 玩家指南/第一次进游戏.md
+      - 会自动接管哪些着色器: 玩家指南/接管哪些着色器.md
+      - 让画面更流畅: 玩家指南/让画面更流畅.md
+      - 让画面更好看: 玩家指南/让画面更好看.md
+      - 常见问题与排查: 玩家指南/常见问题与排查.md
+      - 名词表: 玩家指南/名词表.md
+  - 多语言 i18n: i18n.md
+  - 上手:
+      - 上手/index.md
+      - 超分的运行库: 上手/超分运行库.md
+      - 本机路径配置: open/本机路径配置.md
+      - 协作方式: open/协作方式.md
+      - 架构与约定: ARCHITECTURE.md
+      - 参考文献: REFERENCES.md
+  - 领域指南:
+      - open/README.md
+      - 光照与光追核心: open/光照与光追核心.md
+      - 着色器与风格: open/着色器与风格.md
+      - 皮肤: open/皮肤.md
+      - 软组织与黏膜: open/私处与乳房.md
+      - 液体: open/液体.md
+      - 材质: open/材质.md
+      - 插件系统: open/插件系统.md
+      - 独立渲染器: open/独立渲染器.md
+      - bot 与测试工具: open/bot与测试工具.md
+      - HDR 与超分: open/HDR与超分.md
+      - 性能与显存: open/性能与显存.md
+  - 插件开发:
+      - 插件开发/index.md
+      - 概念与架构: 插件开发/概念与架构.md
+      - 快速上手: 插件开发/快速上手.md
+      - 规则包: 插件开发/规则包.md
+      - 托管插件 C#: 插件开发/托管插件.md
+      - 原生插件 C / C++: 插件开发/原生插件.md
+      - 自定义着色器: 插件开发/自定义着色器.md
+      - 界面与设置: 插件开发/界面与设置.md
+      - 分发、版本与兼容: 插件开发/分发版本与兼容.md
+      - 调试与验证: 插件开发/调试与验证.md
+      - 参考: 插件开发/参考.md
+      - 限制与路线: 插件开发/限制与路线.md
+  - 代码导览:
+      - 代码导览/index.md
+      - 原生桥 native: 代码导览/native.md
+      - 液体宿主 native/rust: 代码导览/rust.md
+      - 插件 managed: 代码导览/managed.md
+      - 统一着色器 unity: 代码导览/unity.md
+      - 独立渲染器 standalone: 代码导览/standalone.md
+      - 工具 tools: 代码导览/tools.md
+      - 渲染 bot tools/rtbot: 代码导览/rtbot.md
+      - 实例与调度 tools/standalone: 代码导览/kksr.md
+      - 规则包 rules: 代码导览/rules.md
+      - SDK sdk: 代码导览/sdk.md
+      - 控制面板 webui: 代码导览/webui.md
+      - 测试程序 test: 代码导览/test.md
+  - 设计文档:
+      - 设计文档/index.md
+      - 光照与渲染:
+          - 室内光照与噪点: release/室内光照与噪点.md
+          - 无噪点渲染模式: release/无噪点渲染模式.md
+          - 测光：矩阵与适应曲线: release/测光_矩阵与曲线.md
+          - 光追与 Unity 并行: release/光追并行设计.md
+          - 按角色合并 BLAS: release/按角色合并BLAS设计.md
+          - 性能转储与调试转储: release/转储.md
+      - 风格:
+          - 写实风格: release/写实风格.md
+          - 写实风格 v1 参数: release/写实风格_参数_v1.md
+          - 拟真风格: release/拟真风格.md
+          - 对比壁纸视频: release/观感对比_壁纸视频.md
+          - 离线资产增强调研: release/离线资产增强调研.md
+      - 皮肤:
+          - 皮肤系统设计提案: skin/设计提案.md
+          - 皮肤观感: skin/皮肤观感.md
+          - 按风格分开的皮肤参数: skin/按风格分开的皮肤参数.md
+          - 软组织与黏膜: skin/私处与乳房.md
+          - 黏膜与唇部: skin/黏膜.md
+          - 表面微起伏: skin/乳头起伏.md
+          - 体毛几何: skin/阴毛.md
+          - 皮肤设置普查: skin/皮肤设置普查_20261212.md
+          - 通用性审查（皮肤线）: skin/通用性审查_皮肤线.md
+      - 液体:
+          - 设计: liquid/设计.md
+          - 给其它线的接口: liquid/接口.md
+          - Rust 宿主: liquid/Rust宿主.md
+          - 光追读湿度: liquid/P1_光追读湿度.md
+          - 液体物理方案: physics/液体物理方案.md
+          - 体液: skin/体液.md
+          - 体液物性: skin/体液物性.md
+          - 液体测试套件: skin/液体测试套件.md
+      - 材质与插件:
+          - 材质系统入门: materials/README.md
+          - 玩家: materials/玩家.md
+          - 卡片和衣服作者: materials/卡片和衣服作者.md
+          - 地图作者: materials/地图作者.md
+          - 写规则包: materials/写规则.md
+          - 插件开发: materials/插件开发.md
+          - 材质规范: materials/规范.md
+          - 参数表: materials/参数表.md
+          - 着色器协议: materials/着色器协议.md
+          - 着色器参数手册: materials/着色器参数手册.md
+          - 着色器自定义: materials/着色器自定义.md
+          - 物体标记设计: materials/物体标记设计.md
+          - 验证记录: materials/验证记录.md
+          - 创作者工具: 创作者工具.md
+      - 独立渲染器:
+          - 使用手册: standalone/使用手册.md
+          - 调研与方案: standalone/设计.md
+          - 系统设计: standalone/系统设计.md
+          - 开发任务书: standalone/开发任务书.md
+          - 渲染管线: standalone/渲染管线.md
+          - 加载与并行: standalone/加载与并行.md
+          - 缓存与预装配: standalone/缓存与预装配.md
+          - 控制反转规划: standalone/控制反转规划.md
+          - 提速与修复总表: standalone/提速总表_20261118.md
+          - 调研：KKS 渲染管线（IL）: standalone/调研/KKS渲染管线_IL.md
+          - 调研：mod 接管边界: standalone/调研/mod接管边界.md
+          - 调研：加载链路与并行: standalone/调研/加载链路与并行.md
+          - 调研：插件普查: standalone/调研/插件普查.md
+          - 调研：真实时间普查: standalone/调研/真实时间普查.md
+      - bot 与测试:
+          - 使用手册: bot/使用手册.md
+          - API: bot/API.md
+          - 卡死检测: bot/卡死检测.md
+          - 双实例与负载申报: bot/双实例.md
+          - 超分模式: bot/超分默认.md
+          - 观感基准集: bot/观感基准集.md
+          - 完善需求: bot/完善需求.md
+          - H 场景 API: bot_h/API.md
+          - 液体发射实验: bot_h/H与射精.md
+      - HDR 与超分:
+          - HDR 使用说明: hdr/使用说明.md
+          - HDR10 方案: hdr/方案.md
+          - 只放大一次: hdr/单次上采样方案.md
+          - 自发光面亮度: hdr/发现_自发光面亮度.md
+          - 超分接入设计: release/超分接入设计.md
+      - 性能与显存:
+          - 显存与性能方案: 显存与性能方案.md
+          - 发布前性能优化方案: release/性能优化方案.md
+          - 显存预算与实例名额: vram/显存预算与实例名额_20261212.md
+          - 测量计划: vram/测量计划_20261113.md
+          - 基线结果: vram/基线结果_20261113.md
+          - 泄漏持有者: vram/泄漏持有者_20261113.md
+          - 一局实机的显存: vram/实机那一局的显存_20261113.md
+          - 孤儿合成贴图修法: vram/孤儿合成贴图_修法设计_20261113.md
+          - 皮肤线的显存: skin/显存.md
+      - 发布准备:
+          - 发布计划: release/发布计划.md
+          - 设置分层: release/设置分层.md
+          - Mod 体验优化路线: release/Mod体验优化路线.md
+          - 泛化审计: release/泛化审计.md
+          - 通用性代码审查: release/通用性审查_20261112.md
+  - 提示词:
+      - 提示词/index.md
+      - 主线: open/prompts/主线.md
+      - 光照与光追核心: open/prompts/光照与光追核心.md
+      - 着色器与风格: open/prompts/着色器与风格.md
+      - 皮肤: open/prompts/皮肤.md
+      - 软组织与黏膜: open/prompts/私处与乳房.md
+      - 液体: open/prompts/液体.md
+      - 材质: open/prompts/材质.md
+      - 插件系统: open/prompts/插件系统.md
+      - 独立渲染器: open/prompts/独立渲染器.md
+      - bot 与测试工具: open/prompts/bot与测试工具.md
+      - HDR 与超分: open/prompts/HDR与超分.md
+      - 性能与显存: open/prompts/性能与显存.md
+  - 工作记录:
+      - 工作记录/README.md
+      - 时间线: 工作记录/时间线.md
+      - 各线历程: 工作记录/各线历程.md

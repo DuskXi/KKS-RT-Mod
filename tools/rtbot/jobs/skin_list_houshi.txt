@@ -1,0 +1,10 @@
+# 皮肤线（2026-11-03）：列出服务类（houshi）体位的编号（pose 找不到编号时日志列出全部），下一轮拍乳交用。
+name=skin_list_houshi
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=bodyonly
+settle=3
+pershot=1
+pose=houshi/999

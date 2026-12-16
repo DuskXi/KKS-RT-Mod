@@ -1,0 +1,21 @@
+# 0.10.79 头发普查（算法要普适，不能换一张卡就炸）：各来源的卡各一张，海滩白天，每人一张肖像，同一次渲染开 / 关
+# "Hair strands in depth"。看：横穿头发的条纹、台阶状断裂、黑线、颗粒；game.log 里每个头发材质的 fibres along u / v
+name=hair_survey1
+mode=action
+map=4
+mapmatch=Beach
+door=
+cycle=Daytime
+member=%CARDS%\明日方舟\0e3c5.png|1
+member=%CARDS%\原神\原神\anbo_Skywalker.png|1
+member=%CARDS%\常规游戏\东方Project\东方Project - 东风谷早苗.png|1
+member=%CARDS%\常规游戏\偶像大师\偶像大师 - 七尾百合子.png|1
+member=%CARDS%\视觉小说\Clannad\Clannad - 一之濑琴美.png|1
+member=%CARDS%\源于动画\EVA\EVA - 伊吹摩耶.png|1
+shots=group
+groupviews=front
+portraits=0|1|2|3|4|5
+sweep=Unified lighting|Hair strands in depth|false
+settle=8
+pershot=3
+staybefore=8

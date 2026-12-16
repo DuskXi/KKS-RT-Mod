@@ -1,0 +1,56 @@
+# 皮肤线：乳头类型贴图里画出的凹凸变成真实起伏（[Skin] Nipple relief 关 / 开）、去掉贴图里画上去的高光（[Skin] Nipple painted
+# light off 关 / 开），必须脱衣（nude=1）：自由H 正午，Vulpisfoglia（mt_nipple_kannbotsu 内陷型）、庄方宜（Nipple_2）；
+# 乳头尖近景 0.12 m 正面、侧上方（掠射光下起伏最明显）。cf_s_bnip01_L 在大胸里离乳头远（20261102_152310 庄方宜的近景没拍到
+# 乳头），cf_s_bnip025_L 也偏上（20261102_154611）：庄方宜再试几根，找不到的骨骼在日志里列出同名前缀的骨骼
+name=skin_nipple_vulp
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_bnip025_L@0.12@-20@5|cf_s_bnip025_L@0.12@-60@30
+sweep=Skin|Nipple relief|false|true ; Skin|Nipple painted light off|false|true
+
+name=skin_nipple_zfy
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\庄方宜\庄方宜01[F].png
+outfit=1
+nude=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_j_bnip02_L@0.15@-20@5|cf_s_bnip02_L@0.15@-20@5|cf_s_bnipacc_L@0.15@-20@5|cf_j_bnip02root_L@0.15@-20@5
+sweep=Skin|Nipple relief|false|true ; Skin|Nipple painted light off|false|true
+
+# 起伏本身：皮肤调试视图 12（着色法线相对网格法线的倾斜：红 右、绿 上），起伏关 / 开
+name=skin_nipple_relief_dbg
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+set=Skin|Debug view|12
+bodyviews=cf_s_bnip025_L@0.12@-20@5
+sweep=Skin|Nipple relief|false|true
+
+name=skin_nipple_dump
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=1
+shots=default
+settle=10
+pershot=2
+holdeye=1
+set=Skin|Debug view|9

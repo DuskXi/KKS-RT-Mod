@@ -1,0 +1,13 @@
+# 阶段二眼睛：夜里眼白比脸亮 2.5–5 倍（eye_night，20261102_132120），改间接光无变化。眼睛的间接光（1）、遮蔽（2）、主光（3）、
+# 灯 1–3 可见性（17）
+name=eye_dbg
+mode=freeh
+heroine=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png
+outfit=1
+timezone=3
+shots=default
+settle=10
+pershot=3
+bodyviews=cf_j_head@0.45@0@5|cf_j_head@0.45@-40@5
+debugshot=*
+debugviews=1,2,3,17

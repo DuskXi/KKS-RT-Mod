@@ -1,0 +1,13 @@
+# 皮肤线：手和脚的细分区域（手背、手掌无毛干燥 0.30、指尖和指甲、脚背、脚底）近景观察：自由H 比基尼正午，Vulpisfoglia；
+# 普通画面和调试视图 10（光滑度）
+name=skin_hands_feet
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_hand_L@0.25@-60@25|cf_s_hand_L@0.25@120@10|cf_j_middle03_L@0.12@-40@30|cf_j_foot_L@0.4@-30@40|cf_j_foot_L@0.4@170@-5
+sweep=Skin|Debug view|0|10

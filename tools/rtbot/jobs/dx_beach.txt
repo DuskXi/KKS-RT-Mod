@@ -1,0 +1,13 @@
+# 诊断：海滩白天（三色渐变天空的地图被判成月夜、整片发黑的 bug，0.9.70 按游戏时段修正）
+name=dx_beach
+mode=action
+map=4
+mapmatch=Beach
+door=0
+cycle=Daytime|Night
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=8
+pershot=3

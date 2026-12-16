@@ -1,0 +1,10 @@
+# 皮肤线：手掌、脚底遮罩（部位调试视图 3 里黄色）：自由H 泳装中午环拍
+name=skin_pm_swim
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=ring
+settle=10
+pershot=3
+set=Skin|Debug view|3

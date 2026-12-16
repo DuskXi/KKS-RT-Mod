@@ -1,0 +1,15 @@
+# 阶段一普查修站位 / 水族馆拆因素（0.9.94，机器人 0.6.29）
+name=aq_sweep
+mode=action
+map=29
+mapmatch=
+door=0
+cycle=Daytime
+sweep=Unified lighting|Glow lights the room|0 ; Eye adaptation|Dim scene boost (stops)|1|0.5
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=10
+pershot=4
+staybefore=8

@@ -1,0 +1,13 @@
+# 液体线对照（2026-11-03）：潮吹（H 特效编号 2，液体模拟接管）在空中时，液面只画分项 Fresnel（[Liquid] Surface terms，液体线 9ee8128）。
+name=skin_sq_Fresnel
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=1.2
+holdeye=1
+set=Liquid|Surface terms|Fresnel
+bodyviews=cf_j_kokan@0.6@0@-5|cf_j_kokan@0.9@90@0
+sweep=Skin|H liquids test particle|2

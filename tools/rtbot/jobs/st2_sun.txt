@@ -1,0 +1,20 @@
+# 阶段 2 材质区分在直射阳光下（对照 Endfield 参考图）：海滩白天，洁尔佩塔（安洁莉娜，校内）和庄方宜（校内），正面受光的肖像和近景，
+# 每张后拍调试视图 5（材质）和 20（高光强度 / 光滑度 / 类别）
+name=st2_sun
+mode=action
+map=4
+mapmatch=Beach
+door=
+cycle=Daytime
+member=%CARDS%\2026-10新增\Koikatu_F_20260222124051149_安洁莉娜.png|4
+member=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png|4
+shots=group
+groupviews=front
+portraits=0|1
+bodyviews=cf_s_bnip01_L@0.7@-25@0|cf_j_hips@1.0@20@5
+holdeye=1
+debugshot=*
+debugviews=5,20
+settle=8
+pershot=3
+staybefore=8

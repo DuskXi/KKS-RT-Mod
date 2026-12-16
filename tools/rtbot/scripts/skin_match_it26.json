@@ -1,0 +1,829 @@
+{
+ "common": [
+  [
+   "Unified shading",
+   "Face: flatten shading",
+   "0"
+  ],
+  [
+   "Unified shading",
+   "Face: keep cast shadows off",
+   "0"
+  ],
+  [
+   "Clouds",
+   "Coverage",
+   "1"
+  ]
+ ],
+ "1": {
+  "glaze": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ],
+   [
+    "Skin",
+    "Visible veins",
+    "true"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.85"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze",
+    "0.6"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze width",
+    "3"
+   ],
+   [
+    "Skin",
+    "Applied oil",
+    "0"
+   ]
+  ],
+  "noveins": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ],
+   [
+    "Skin",
+    "Visible veins",
+    "false"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.85"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze",
+    "0.6"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze width",
+    "3"
+   ],
+   [
+    "Skin",
+    "Applied oil",
+    "0"
+   ]
+  ],
+  "sheen": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ],
+   [
+    "Skin",
+    "Visible veins",
+    "false"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.72"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze",
+    "0.8"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze width",
+    "3"
+   ],
+   [
+    "Skin",
+    "Applied oil",
+    "0"
+   ]
+  ],
+  "sheenoil": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ],
+   [
+    "Skin",
+    "Visible veins",
+    "false"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.72"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze",
+    "0.8"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze width",
+    "3"
+   ],
+   [
+    "Skin",
+    "Applied oil",
+    "0.7"
+   ]
+  ]
+ },
+ "i1": {
+  "glaze": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ],
+   [
+    "Skin",
+    "Visible veins",
+    "true"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.85"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze",
+    "0.6"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze width",
+    "3"
+   ],
+   [
+    "Skin",
+    "Applied oil",
+    "0"
+   ]
+  ],
+  "noveins": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ],
+   [
+    "Skin",
+    "Visible veins",
+    "false"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.85"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze",
+    "0.6"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze width",
+    "3"
+   ],
+   [
+    "Skin",
+    "Applied oil",
+    "0"
+   ]
+  ],
+  "sheen": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ],
+   [
+    "Skin",
+    "Visible veins",
+    "false"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.72"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze",
+    "0.8"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze width",
+    "3"
+   ],
+   [
+    "Skin",
+    "Applied oil",
+    "0"
+   ]
+  ],
+  "sheenoil": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ],
+   [
+    "Skin",
+    "Visible veins",
+    "false"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.72"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze",
+    "0.8"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze width",
+    "3"
+   ],
+   [
+    "Skin",
+    "Applied oil",
+    "0.7"
+   ]
+  ]
+ },
+ "b": {
+  "glaze": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ],
+   [
+    "Skin",
+    "Visible veins",
+    "true"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.85"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze",
+    "0.6"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze width",
+    "3"
+   ],
+   [
+    "Skin",
+    "Applied oil",
+    "0"
+   ]
+  ],
+  "noveins": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ],
+   [
+    "Skin",
+    "Visible veins",
+    "false"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.85"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze",
+    "0.6"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze width",
+    "3"
+   ],
+   [
+    "Skin",
+    "Applied oil",
+    "0"
+   ]
+  ],
+  "sheen": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ],
+   [
+    "Skin",
+    "Visible veins",
+    "false"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.72"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze",
+    "0.8"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze width",
+    "3"
+   ],
+   [
+    "Skin",
+    "Applied oil",
+    "0"
+   ]
+  ],
+  "sheenoil": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ],
+   [
+    "Skin",
+    "Visible veins",
+    "false"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.72"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze",
+    "0.8"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze width",
+    "3"
+   ],
+   [
+    "Skin",
+    "Applied oil",
+    "0.7"
+   ]
+  ]
+ }
+}

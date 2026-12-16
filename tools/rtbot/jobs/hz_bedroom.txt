@@ -1,0 +1,13 @@
+# 0.6.40 稳住眼睛（holdeye=1）：曝光每轮一致；混合 / 参考（参考多累积）
+name=hz_bedroom
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+map=7218
+timezone=1
+shots=default
+settle=10
+pershot=60
+set=Air|Light in the air (ray traced)|false
+sweep=Debug|Reference path tracing|true
+holdeye=1

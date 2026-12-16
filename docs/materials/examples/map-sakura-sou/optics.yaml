@@ -1,0 +1,49 @@
+# 桜荘：按名字认材质。规则写进默认包的同一个组 map-optics：我们的新规则排在默认规则前面，先试。
+# 组里“第一条成立的规则说了算”：先拿材质名把所有规则试一遍，再拿贴图名试，最后拿物件名试。
+
+kksrt: rules/1
+
+groups:
+  - id: map-optics
+    rules:
+      # 认真调过 PBR 的小物件（m_sks_pbr_ 开头）：保留它们自己的 Standard 值。
+      # 一条不写参数的规则 = “这块我认领了，别的规则别碰”。
+      - id: sks.keep-own-pbr
+        label: "sakura-sou: own PBR values"
+        doc: 自己调过的 PBR 小物件，保留素材自己的光滑度和金属度
+        when: { names: [sks_pbr] }
+
+      # 缘侧（engawa）：打过蜡、被走得发亮的木地板。默认规则不认识 engawa，不写这条它就用素材自己的值。
+      - id: sks.engawa
+        label: "polished veranda boards (waxed)"
+        doc: 缘侧，打蜡的木地板
+        when: { names: [engawa] }
+        set: { roughness: 0.45, metallic: 0, clearcoat: 0.3, clearcoatRoughness: 0.2 }
+
+      # 不锈钢扶手：名字里有 tesuri（扶手），默认规则会把它当成“刷漆的铁”。这里纠正成裸金属。
+      - id: sks.steel-handrail
+        label: "stainless steel handrail"
+        doc: 不锈钢扶手（裸金属）
+        when: { names: [tesuri_kinzoku] }
+        set: { roughness: 0.3, metallic: 1 }
+
+      # 漆器矮桌：名字里有 table，默认会当原木。漆器 = 粗糙的底 + 一层很亮的清漆。
+      - id: sks.urushi
+        label: "urushi lacquerware"
+        doc: 漆器（厚清漆）
+        when: { names: [urushi] }
+        set: { roughness: 0.6, metallic: 0, clearcoat: 1, clearcoatRoughness: 0.05 }
+
+      # 纸灯笼：纸是散射着透光的，用 diffuseTransmission，不用 transmission。
+      - id: sks.chochin
+        label: "paper lantern"
+        doc: 纸灯笼
+        when: { names: [chochin, chouchin] }
+        set: { roughness: 0.85, metallic: 0, diffuseTransmission: 0.45 }
+
+      # 天鹅绒坐垫：绒光（sheen）。
+      - id: sks.velvet
+        label: "velvet cushion"
+        doc: 天鹅绒坐垫
+        when: { names: [velvet, birodo] }
+        set: { roughness: 0.9, metallic: 0, sheenColor: 0.8, sheenRoughness: 0.35 }

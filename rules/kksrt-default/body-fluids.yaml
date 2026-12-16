@@ -1,0 +1,154 @@
+# 体液的液体类型（皮肤线，docs/skin/体液.md）。格式是液体线的 profiles.liquids（docs/liquid/接口.md 第 2 节）：模拟只认物理量，
+# 用途在皮肤线（managed/BodyFluids.cs 按名字找）。液体线的代码合进来之前这一段被跳过（规则包对不认识的字段跳过）。
+#
+# 规则（2026-11-03）：参数是现实里的值，带单位，定了不改，不按画面效果调；结果要由模拟按这些值算得像现实。
+# 数值后注“实测”的是测量值，“估计”的是按成分或同类物质的物理推算（推导和出处在 docs/skin/体液物性.md）。
+# 飞溅阈值、回弹、XSPH 平滑是模拟方法的参数，不是液体的物性：这里不填，由液体引擎对所有液体一样取。
+#
+# 精液射出后约 1 分钟内凝成胶冻（精囊液的蛋白），屈服应力约 5 分钟内降两个数量级，15–60 分钟完全液化。
+# 一种液体类型的参数是固定的，所以分两种：第一股 semen.thin（前列腺液为主，不凝），其余 semen（刚射出约 1 分钟的凝块）。
+# 液化（胶冻随时间变稀）要液体线支持“随时间变的物性”才能做，以后再说。
+#
+# 黏度：Cross 模型 η = η∞ + (η0 − η∞) / (1 + (K γ̇)^n)。
+# 光学：K = 2σa、S 由 σs′ 给（液体线 profiles.liquids 的约定：absorption = σa、scattering = σs′，每毫米）。
+# 散射主要来自约 100 nm 的囊泡（乳光，短波强）和凝块的蛋白网络；精子虽多，但前向散射强（g ≈ 0.98），对 σs′ 贡献小。
+# 吸收只有水和核黄素（实测含量），近乎无色。以前按外观定的 S 2 /mm、K 0.03 / 0.04 / 0.08 /mm 比这里高约 7 倍和 50–300 倍，已弃用。
+
+kksrt: rules/1.2
+
+profiles:
+  liquids:
+    semen:
+      label: 精液（刚射出，凝块）
+      basis: measured
+      spacing: 1.5               # 液体线的细粒子层（docs/liquid/设计.md §16）：一粒 3.4 µL，3 mL 约 880 粒
+      density: 1020              # 估计：组成加和（液化后实测 1018 kg/m³）
+      viscosity: 30              # 拟合：只受一个实测约束，1 /s 下 2.40 Pa·s（射出 1 分钟，28.5 °C，中国已生育男性单份样品）；μ0 本身没有测量
+      yieldStress: 3.9           # 实测（作者回归线在 1 分钟的值，同上样品；测量点约 5.0 Pa，2 分钟 1.9 Pa，4 分钟 0.19 Pa）。竖直皮肤上薄于 τy/(ρg) ≈ 0.4 mm 的膜挂住不动
+                                 # 同一时刻 1 /s 下的流动应力只有 2.4 Pa，低于屈服应力：纯黏塑性模型同时满足不了两者，凝块这时是有弹性的胶冻（弹性模量估计 2–50 Pa，没有测量）
+                                 # 2026-11-04（暂时退回，等液体线更新）：粘弹性网络的拟合（G 0.15 Pa、70 s、断裂 3.9 Pa，屈服 0）在游戏里让 2 mL
+                                 # 几秒内摊成看不见的薄膜，与凝块能成团几分钟不符（网络太软：断裂前应变约 26）。拟合和分析在 kp/notes/semen_viscoelastic_fit_2026-11-03.md
+      shearThinning:
+        model: cross
+        viscosityInfinite: 0.05  # 没有测量（凝块的高剪切黏度无人测过）；物理下限是液化后的 0.0045 Pa·s
+        time: 20                 # 拟合，没有测量（Cross K，秒）
+        exponent: 0.8            # 拟合，没有测量（Cross n）
+      elasticity:                # 经验（2026-11-04 启用，按射精测试定）：凝块的网络，三个值都没有测量。按高速连拍
+                                 # 对比 τb 4 / 15 / 40 Pa（renders 20261104_*_semen_suite_net_*，kp/reports/semen_network_variants.jpg）：
+                                 # 4 Pa 竖直皮肤上几秒内流走；40 Pa 挂住 4–5 mm 的一团最像，但空中射流的网络断不开、堵住喷口
+                                 # （2 mL 只射出 1.13 mL，已报液体线）；先取 15 Pa（竖直皮肤上挂住约 τb/(ρg) = 1.5 mm）
+        shearModulus: 20         # 经验（液体线 §67 的起点；5–50 Pa 之间，平躺时 20 和 30 看不出区别）
+        relaxationTime: 100      # 经验（液体线的起点；凝块几分钟内成团不铺开，λ 至少几十秒）
+        breakingStress: 15       # 经验，见上；喷口堵塞修好后再试 40
+        coagulationTime: 10      # 经验，没有计时实测（液体线 §72 / §82）。文献只有定性描述："射出即刻"成胶、约 1 分钟内凝成胶冻；
+                                 # 射后 1 分钟已是成形的凝块（屈服 3.9 Pa，同上样品）。离线四档 0 / 3 / 10 / 30 s（正常位 7 号点位，全 7 股，2 mm MPM）
+                                 # 8 s 时面积 7.1–8.2 cm²、厚度中位 4.0–4.6 mm，形态一样。取 10 s：空中的射流仍是液体，落地后十几秒成胶
+      surfaceTension: 0.060     # 估计：血清类比（0.050–0.066）
+      ior: 1.344                 # 估计：组成加和，37 °C，589 nm
+      absorption: [0.00034, 0.00006, 0.00076]  # 估计（组分实测）：水 + 核黄素，R / G / B = 650 / 550 / 450 nm
+      scattering: [1.10, 1.20, 1.32]           # 经验（2026-11-04 对照四张参考图选定）：取估计不确定区间（550 nm 0.25–1.5）的上端，
+                                               # 光谱斜率 b = 0.5（比 1 平，不偏蓝）。人的凝块没有直接的光学测量：
+                                               # 相机灰度反演给 0.60（伽马相机），线性相机 0.2–0.3；豚鼠精囊凝胶浊度、牛精液积分球的间接实测偏低（0.1–0.3，
+                                               # kp/notes/semen_optics_measurements_2026-11-04.md）。0.60 时 3 mm 的一团盖在皮肤上几乎看不出（renders 20261104_*_optic_*、
+                                               # *_skinref*）。旧值 0.51 / 0.60 / 0.73（灰度反演）、0.25 / 0.30 / 0.37（笔误的白参考）
+      anisotropy: [0.55, 0.55, 0.55]           # 经验，随上一行：g 0.55 使总散射 σs = σs′/(1 − g) ≈ 2.4 / 2.7 / 2.9 /mm，背景在 1–2 mm 内糊掉（估计范围 0.45–0.82）
+      film: turbid
+      evaporation: 0.08          # 估计：挥发部分（水）的蒸发，25 °C、50 % 湿度、静止空气，皮肤 34 °C（水活度约 0.994）
+      solids: 0.055              # 估计：不挥发部分的体积分数。干物质 7–8 % w/v（实测），干后残留约为湿膜厚度的 5–6 %
+      debugColor: [1.0, 0.1, 0.9]   # 调试高亮色（皮肤调试视图 15 液体、调试点）：品红，只用于区分液体，不是它的颜色
+      doc: Freshly ejaculated semen about a minute old (the coagulum). Yield stress and the 1 /s viscosity measured on a fertile
+        Chinese donor's coagulum at 28.5 C (one sample; 3.9 Pa is the authors' regression at 1 min); the rest of the Cross fit is
+        unmeasured; the coagulum is elastic at that age (its flow stress at 1 /s is below its yield stress), its network (G 20 Pa, 100 s, breaking 15 Pa) chosen by eye from high-speed bursts (2026-11-04), unmeasured;
+        density, surface tension and index estimated from composition; optics estimated (absorption from the measured water and
+        riboflavin content); reduced scattering chosen by experience (2026-11-04, against the reference pictures) - the
+        top of the estimate's range (0.25 - 1.5 /mm at 550 nm, from a camera's grey levels of the coagulum; indirect measurements on
+        other species' gels lower), its spectrum flatter, g 0.55 - no human coagulum measured.
+    semen.thin:
+      label: 精液（第一股，稀）
+      basis: measured
+      spacing: 1.5               # 细粒子层（同上）
+      density: 1020              # 估计：组成加和
+      viscosity: 0.010           # 转引：完全液化的正常精液低剪切黏度 0.004–0.013 Pa·s（25 °C，个体差异），只轻微剪切变稀（2026-11-03 由 0.5 改：0.5 是旧拟合的输出，没有出处，高约 50 倍）
+      yieldStress: 0             # 估计：不含凝成胶冻的蛋白（液化后的精液实测 0.026 Pa @ 37 °C、0.043 Pa @ 室温，挂住的膜只有约 3 µm，可忽略）
+      shearThinning:
+        model: cross
+        viscosityInfinite: 0.0045  # 实测 4.5 mPa·s（230 /s；20 °C 与 37 °C 相同，差异不显著）（2026-11-03 由 0.0035 改：旧值按水的温度系数换算，与实测不符）
+        time: 5                  # 拟合，没有测量（Cross K，秒；μ0 与 μ∞ 只差约 2 倍，影响很小）
+        exponent: 1.0            # 拟合，没有测量（Cross n）
+      surfaceTension: 0.060      # 估计（同上）
+      ior: 1.341                 # 估计：组成加和
+      absorption: [0.00034, 0.00006, 0.00076]  # 估计（同上）
+      scattering: [0.042, 0.050, 0.062]        # 估计：Mie 计算（囊泡 + 精子，第一股精子浓度约为平均的 3 倍，实测）
+      anisotropy: [0.974, 0.975, 0.975]        # 估计：g = 1 − σs′/σs，σs 1.60 / 2.00 / 2.50 /mm（同一 Mie / ADA 计算；精子前向散射极强）
+      film: turbid
+      evaporation: 0.08          # 估计（同上）
+      solids: 0.055              # 估计（同上；第一股的干物质没有单独测量）
+      debugColor: [0.7, 0.35, 1.0]   # 调试高亮色（皮肤调试视图 15 液体、调试点）：紫，只用于区分液体，不是它的颜色
+      doc: The thin first fraction of an ejaculate (mostly prostatic fluid, it does not gel), about 20 % of the volume (measured),
+        shot first. Viscosity measured on fully liquefied semen (low shear 4-13 mPa s, high shear 4.5 mPa s at 20 and 37 C);
+        density, surface tension and index estimated from composition; optics
+        estimated (a Mie calculation of vesicles and sperm cells).
+    # 尿（代表值：比重 1.015 的午间尿，约 530 mOsm/kg；和浓度成正比的量按比重 − 1 缩放）。H 场景的放尿（HLiquids.cs）
+    urine:
+      label: 尿
+      basis: measured
+      density: 1009              # 实测：比重 1.003–1.030，代表值 1.015，换到皮肤上的 34 °C
+      viscosity: 0.00078         # 实测：约为水的 1.06 倍，牛顿流体（34 °C；37 °C 时 0.73 mPa·s）
+      surfaceTension: 0.067      # 实测（动态，表面龄约 1 s，换到体温）：射流和液滴取动态值；静置几分钟后约 0.062–0.064
+      ior: 1.3361                # 实测斜率推算：589 nm、37 °C；每 0.001 比重加 0.00033
+      absorption: [0.0033, 0.011, 0.043]  # 估计：10 mm 比色皿透射色度的实测反演（尿色素），650 / 550 / 450 nm
+      scattering: [0, 0, 0]      # 清亮
+      film: clear
+      evaporation: 0.083         # 估计：水的蒸发，25 °C、50 % 湿度、静止空气，皮肤 34 °C
+      solids: 0.022              # 估计：溶质约 35 g/L（实测），干后残留约为湿膜厚度的 2.2 %，白黄色、吸湿
+      debugColor: [1.0, 0.9, 0.0]   # 调试高亮色（皮肤调试视图 15 液体、调试点）：黄，只用于区分液体，不是它的颜色
+      doc: Urine (a representative mid-day sample, specific gravity 1.015). Density, viscosity, dynamic surface tension and index
+        measured (index from the measured slope with specific gravity); absorption estimated by inverting measured colorimetry of
+        10 mm cuvettes; clear; solids about 35 g/L.
+    # 潮吹的液体：膀胱里的尿（超声和生化实测），兴奋期膀胱快速充盈，是稀尿（只有一例数值：比重 1.0017），代表值比重 1.004（估计）
+    squirt:
+      label: 潮吹（稀尿）
+      basis: estimated
+      density: 997               # 估计：比重 1.004，37 °C
+      viscosity: 0.00070         # 估计：稀尿，约同水（37 °C）
+      surfaceTension: 0.069      # 估计：稀尿的动态值
+      ior: 1.3324                # 估计：按尿的实测斜率，比重 1.004
+      absorption: [0.0011, 0.0030, 0.0115]  # 估计：尿的值按浓度（比重 − 1）缩放
+      scattering: [0, 0, 0]      # 透明
+      film: clear
+      evaporation: 0.083         # 估计（同尿）
+      solids: 0.006              # 估计：尿的溶质按浓度缩放（约 9 g/L）
+      debugColor: [0.0, 0.9, 1.0]   # 调试高亮色（皮肤调试视图 15 液体、调试点）：青，只用于区分液体，不是它的颜色
+      doc: The fluid of squirting, bladder urine (measured by ultrasound and biochemistry) diluted by the fast filling of arousal;
+        one measured sample at specific gravity 1.0017, a representative 1.004 estimated. All properties estimated from urine's
+        measured ones scaled by concentration.
+    # 阴道黏液（宫颈阴道黏液，非排卵期的基础分泌）：超高黏度的软凝胶（docs/skin/体液物性.md 4.2、4.4）。私处测试（HLiquids.cs）
+    # 实测的是振荡流变（约 5 名非排卵期供者的混合样，锥板，1 % 应变）：0.1–100 rad/s 下 G′ 110–250 Pa、G″ 26–75 Pa，各频率 G′ > G″，
+    # 最长松弛时间 > 10 s。黏度按 Cox–Merz 换算成稳态（凝胶会高估）：0.1 /s 1130、1 /s 143、10 /s 18.6、100 /s 2.6 Pa·s，即幂律 143 γ̇^−0.88。
+    # 弹性（G′）引擎现在没有，只用黏度和屈服应力表示
+    mucus.vaginal:
+      label: 阴道黏液（基础，超高黏度）
+      basis: measured
+      spacing: 1.5               # 细粒子层（同精液）
+      density: 1012              # 估计：固形物 3–5 %（未稀释的阴道液太黏，没法直接测，实测说明）
+      viscosity: 1100            # 拟合（实测换算）：Cross η0，过 0.1 /s 的 1130 Pa·s
+      yieldStress: 30            # 估计：G′（实测 110–250 Pa）× 临界应变 0.1–1，得 10–100 Pa，取几何中值
+      shearThinning:
+        model: cross
+        viscosityInfinite: 0.005 # 估计：纳米探针测得局部黏度 10–100 mPa·s（实测），高剪切极限 1–10 mPa·s
+        time: 10                 # 拟合：Cross K（秒），1 /s 给 128 Pa·s（实测换算 143），10 /s 14（18.6），100 /s 1.9（2.6）
+        exponent: 0.88           # 拟合：实测换算的幂律指数
+      surfaceTension: 0.052      # 估计：0.045–0.060（血清、唾液类比），没有测量
+      ior: 1.337                 # 估计：组成加和，1.336–1.339
+      absorption: [0.00034, 0.00006, 0.00001]  # 估计：同水
+      scattering: [0.15, 0.15, 0.15]           # 估计：σs′ 0.1–0.2 /mm（脱落的鳞状上皮实测约 1.7×10⁶ /mL、乳杆菌，Mie / ADA；颗粒大，几乎不随波长变）
+      anisotropy: [0.96, 0.96, 0.96]           # 估计：g = 1 − σs′/σs，σs 约 3.6 /mm
+      film: turbid
+      evaporation: 0.08          # 估计：水的蒸发（同精液）
+      solids: 0.04               # 估计：固形物 3–5 %，干后是无定形膜
+      debugColor: [0.2, 1.0, 0.3]   # 调试高亮色（皮肤调试视图 15 液体、调试点）：绿，只用于区分液体，不是它的颜色
+      doc: Cervicovaginal mucus, the basal secretion outside ovulation, an ultra-viscous soft gel. Measured by oscillatory rheology
+        on a pooled sample of about five donors (G' above G'' at every frequency, G' 110 - 250 Pa); the viscosity is its Cox-Merz
+        steady equivalent fitted with a Cross curve (it overestimates a gel's steady viscosity); the yield stress estimated from G'
+        times a critical strain; density, surface tension and index estimated from composition; optics estimated (Mie / ADA of the
+        shed squamous cells and lactobacilli). Its elasticity is not modelled.

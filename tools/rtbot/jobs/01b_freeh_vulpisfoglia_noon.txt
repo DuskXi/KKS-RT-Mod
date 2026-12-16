@@ -1,0 +1,9 @@
+﻿# 自由H，默认房间，白天（时段 1），忍冬，校内（第 4 号）
+name=01b_freeh_vulpisfoglia_noon
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+timezone=1
+shots=ring
+settle=10
+pershot=3

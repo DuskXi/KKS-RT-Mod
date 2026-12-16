@@ -1,0 +1,36 @@
+# KKS RT Bridge: the native parts written in Rust (docs/liquid/Rust宿主.md). Built by build.ps1 before the C++ DLL and linked
+# into it as static libraries (one KKS_RTBridgeNative.dll). MIT.
+#   kks_liquid   the liquid line's host: the GPU particle liquid (native/Liquid.hlsl) behind the C ABI in native/kks_liquid.h
+#   kks_ampm_ctl the adaptive MPM's host side: dynamic grid controller, particle resampling, relayout clock (std only)
+[workspace]
+resolver = "2"
+members = ["kks_liquid", "kks_ampm_ctl"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+rust-version = "1.97"
+
+[workspace.dependencies]
+windows = { version = "=0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Threading",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Direct3D12",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+] }
+
+# panic = "unwind" on purpose (also the default): every C ABI entry catches panics (kks_liquid/src/lib.rs); with "abort"
+# a single panic would take the game's process down
+[profile.release]
+debug = 1
+codegen-units = 1
+panic = "unwind"
+
+[profile.dev]
+panic = "unwind"

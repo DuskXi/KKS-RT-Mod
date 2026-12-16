@@ -1,0 +1,11 @@
+# 正午日式房间：发光面候选 8 → 32（人物身上的斑驳是不是采样不够）
+name=rf_swim_noon_c32
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=12
+holdeye=1
+outfit=1
+timezone=1
+sweep=Indirect light|Glow samples per texel|32

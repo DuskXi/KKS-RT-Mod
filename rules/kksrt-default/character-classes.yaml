@@ -1,0 +1,96 @@
+# 人物材质类别（kksrt.class）：决定统一着色用预设里的哪一行，以及光追反射的默认光滑度（character-surface.yaml）。
+#
+# 按顺序，第一条成立的规则决定。以前写在 UnifiedShading.ClassFor() 里，0.10.29 起原样搬到这里。
+# 可用的事实：part（face 脸 / body 身体皮肤 / other）、target（换成的统一着色器，如 MainItemPlus）、family（kk、vplus、
+# kkuts、pbr）、originalShader（换之前的着色器）、material（材质名）、props（材质属性）、asset（PBR 卡自带的金属度 /
+# 光滑度 / 有没有金属贴图）。
+
+kksrt: rules/1
+
+groups:
+  - id: character-class
+    label: 人物材质类别
+    applies: character
+    select: first
+    order: 50
+    rules:
+      - id: class.face
+        label: face
+        doc: 脸
+        when: { part: face }
+        set: { kksrt.class: face }
+
+      - id: class.skin
+        label: skin
+        doc: 身体皮肤，或者换成皮肤着色器的材质
+        when:
+          any:
+            - { part: body }
+            - { target: "Skin*" }
+        set: { kksrt.class: skin }
+
+      # 皮肤线（2026-11-01）：口腔内部。舌头是带水膜的黏膜，物理上接近皮肤（次表面散射）；牙齿是硬的不透光电介质，
+      # 归皮革这一类（不透光、非金属）。两者的光滑度和反射率由 character-surface 里的同名规则按材质覆盖（kksrt.surfaceForShading）
+      - id: class.tongue
+        label: tongue
+        doc: 舌头（恋活的 cf_m_tang）：黏膜，按皮肤着色
+        when: { material: { contains: cf_m_tang } }
+        set: { kksrt.class: skin }
+
+      - id: class.teeth
+        label: teeth
+        doc: 牙齿（恋活的 cf_m_tooth，门牙和虎牙）：硬的电介质
+        when: { material: { contains: cf_m_tooth } }
+        set: { kksrt.class: leather }
+
+      - id: class.hair
+        label: hair
+        doc: 头发着色器，或 PBR 卡的头发着色器（Az/StandardHair 换成道具着色器，但仍按头发着色）
+        when:
+          any:
+            - { target: "Hair*" }
+            - { family: pbr, originalShader: { contains: hair } }
+        set: { kksrt.class: hair }
+
+      - id: class.gem
+        label: gem
+        doc: 宝石、水晶、玻璃（按材质名，子串）
+        when: { material: { contains: [gem, jewel, crystal, glass, 宝石] } }
+        set: { kksrt.class: gem }
+
+      # 0.9.45：不按 _UseKKMetal（KKShadersPlus 默认就开，所有 V+ 衣服都会成“金属”）；金属遮罩逐像素处理
+      - id: class.metal
+        label: metal
+        doc: 金属（按材质名）
+        when: { material: { contains: [metal, 金属] } }
+        set: { kksrt.class: metal }
+
+      - id: class.leather
+        label: leather
+        doc: 皮革：恋活的“整件用另一张色带”开关、材质名，或 PBR 卡里光滑度 ≥ 0.75 的非金属
+        when:
+          any:
+            - { props: { _AnotherRampFull: "> 0.5" } }
+            - { material: { contains: [leather, 皮革] } }
+            - { family: pbr, asset: { metallicMap: false, metallic: "< 0.5", smoothness: ">= 0.75" } }
+        set: { kksrt.class: leather }
+
+      - id: class.sheer
+        label: sheer
+        doc: 薄纱（换成透明变体着色器的，且贴图覆盖的部分里至少四分之一是半透明的：丝袜、薄纱）
+        # 0.10.59：以前只看着色器：卡片常用带透明通道的着色器（Az/StandardClothAlpha、IBL_Shader_alpha）画整套衣服，
+        # 庄方宜的手套、鞋、袖子、角都成了薄纱（背光透过 35 %，没有布的纤维光泽）。现在按贴图量出来的半透明比例
+        # （asset.seeThrough：贴图 alpha × _Alpha 在 0.04–0.96 之间的纹素占不透明和半透明纹素的比例；蕾丝的镂空不算）。
+        # 量不了的（missing）照旧算薄纱
+        when:
+          all:
+            - { target: { contains: Alpha, caseSensitive: true } }
+            - any:
+                - { asset: { seeThrough: ">= 0.25" } }
+                - { asset: { seeThrough: missing } }
+        set: { kksrt.class: sheer }
+
+      - id: class.cloth
+        label: cloth
+        doc: 其余都是布
+        set: { kksrt.class: cloth }

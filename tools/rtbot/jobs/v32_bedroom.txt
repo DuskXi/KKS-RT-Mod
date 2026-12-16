@@ -1,0 +1,12 @@
+# 0.10.32 探针从第三次反弹起：开（默认）/ 关，对照 20261101_141010 的参考图
+name=v32_bedroom
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+map=7218
+timezone=1
+shots=default
+settle=10
+pershot=15
+set=Eye adaptation|Eye adaptation (as in games)|false ; Air|Light in the air (ray traced)|false
+sweep=Indirect light|Probes from the third bounce|false

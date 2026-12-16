@@ -1,0 +1,13 @@
+# 皮肤线：近景形体（直射光下中距离很好，凑近扁平模糊）：锁骨、胸口、上臂近景，次表面散射关 / 开（扩散按三维距离之后）
+name=skin_closeup_chest
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_neck@0.35@0@15|cf_s_bust01_L@0.4@-35@20|cf_s_arm02_L@0.35@-60@15
+sweep=Skin|Subsurface scattering|false|true
+set=Skin|Scatter the light around|true

@@ -1,0 +1,19 @@
+# 泳池夜景核对（0.9.76 夜间曝光 3.5 lx + 灯光加强）；与 c2_pool_cmp 同一站位
+name=n2_pool_night
+mode=action
+map=0
+mapmatch=HotelOutside
+spawn=-53.95,0,-74.61
+cycle=Night
+place=water
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+member=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png|4
+member=%CARDS%\飛霄v1.1(patreon).png|4
+member=%CARDS%\2026-10新增\Vulpisfoglia.png|4
+member=%CARDS%\2026-10新增\Koikatu_F_20260222124051149_安洁莉娜.png|4
+shots=group
+groupviews=front|left
+portraits=
+settle=8
+pershot=3

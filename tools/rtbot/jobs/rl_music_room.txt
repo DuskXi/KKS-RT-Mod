@@ -1,0 +1,14 @@
+# 0.10.23 反射门槛 0.35 / 0.2 对照（画面 + 计时）
+name=rl_music_room
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+map=7207
+timezone=1
+shots=default
+settle=10
+pershot=3
+portraits=
+sweep=Reflections|Least smoothness|0.2
+timing=8
+timingsweep=Reflections|Least smoothness|0.35|0.2|0.35

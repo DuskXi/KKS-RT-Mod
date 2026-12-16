@@ -1,0 +1,15 @@
+# 海滩夜里海面（大网格海底转统一着色后验证）
+name=cx_beach
+mode=action
+map=4
+mapmatch=Beach
+door=
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=8
+pershot=4
+staybefore=8
+views=front:-102.54,1.79,-26.93>-112.5,0.4,-26.93|wide:-97.95,4.13,-29.94>-106.85,1.03,-26.64

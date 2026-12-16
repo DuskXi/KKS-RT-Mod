@@ -1,0 +1,15 @@
+# 皮肤线（2026-11-03）：H 场景里精液以外的液体。游戏用 HParticleCtrl 的粒子特效（编号到运行时才知道是什么）和女方的 Obi 放尿。
+# 日志里 "Skin: H liquids: particle effects of ..." 列出所有编号和参数；这里逐个编号播一次（测试项 H liquids test particle），
+# 编号 2 = 潮吹（LiquidSio），1 = 放尿（LiquidToilet），播后约 1.2 s 拍（每拍一张 4K 要卡约 2 s），最后试 Obi 放尿（H liquids test urine）。
+# 镜头：全身正面、下身正面、下身侧面、脚边地面。2026-11-03 起由液体模拟喷出（H liquids by the liquid simulation）。
+name=skin_h_liquids
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=1.2
+holdeye=1
+bodyviews=cf_j_kokan@0.8@0@0|cf_j_kokan@0.9@90@0|cf_j_foot_L@1.0@20@40
+sweep=Skin|H liquids test particle|2|1 ; Skin|H liquids test urine|true

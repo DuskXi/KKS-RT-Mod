@@ -1,0 +1,28 @@
+{
+  "common": [["Unified shading", "Face: flatten shading", "0"], ["Unified shading", "Face: keep cast shadows off", "0"],
+             ["Unified lighting", "Film curve", "ACES"], ["Unified lighting", "Auto white balance", "1"]],
+  "1": {
+    "a": [["Skin", "Skin reflectance scale", "1"], ["Skin", "Skin colour saturation", "0.8"], ["Skin", "Skin colour hue shift", "-25"],
+          ["Skin", "Scattering distance scale", "3"], ["Skin", "Skin surface film", "0.6"], ["Skin", "Skin surface film smoothness", "0.85"],
+          ["Skin", "Peach fuzz", "0.3"]],
+    "b": [["Skin", "Skin reflectance scale", "1"], ["Skin", "Skin colour saturation", "1.1"], ["Skin", "Skin colour hue shift", "-20"],
+          ["Skin", "Scattering distance scale", "3"], ["Skin", "Skin surface film", "0.8"], ["Skin", "Skin surface film smoothness", "0.9"],
+          ["Skin", "Peach fuzz", "0.3"]]
+  },
+  "2": {
+    "a": [["Skin", "Skin reflectance scale", "0.8"], ["Skin", "Skin colour saturation", "1.8"], ["Skin", "Skin colour hue shift", "-5"],
+          ["Skin", "Scattering distance scale", "2.5"], ["Skin", "Skin surface film", "0.3"], ["Skin", "Skin surface film smoothness", "0.68"],
+          ["Skin", "Peach fuzz", "0.5"]],
+    "b": [["Skin", "Skin reflectance scale", "0.7"], ["Skin", "Skin colour saturation", "2.2"], ["Skin", "Skin colour hue shift", "-10"],
+          ["Skin", "Scattering distance scale", "3"], ["Skin", "Skin surface film", "0.3"], ["Skin", "Skin surface film smoothness", "0.7"],
+          ["Skin", "Peach fuzz", "0.6"]]
+  },
+  "3": {
+    "a": [["Skin", "Skin reflectance scale", "0.9"], ["Skin", "Skin colour saturation", "2"], ["Skin", "Skin colour hue shift", "-15"],
+          ["Skin", "Scattering distance scale", "2"], ["Skin", "Skin surface film", "1"], ["Skin", "Skin surface film smoothness", "0.92"],
+          ["Skin", "Peach fuzz", "0.3"]],
+    "b": [["Skin", "Skin reflectance scale", "0.9"], ["Skin", "Skin colour saturation", "2.4"], ["Skin", "Skin colour hue shift", "-18"],
+          ["Skin", "Scattering distance scale", "2.5"], ["Skin", "Skin surface film", "1"], ["Skin", "Skin surface film smoothness", "0.95"],
+          ["Skin", "Peach fuzz", "0.3"]]
+  }
+}

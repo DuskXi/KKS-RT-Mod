@@ -1,0 +1,6 @@
+YamlDotNet 18.1.0 (MIT), the netstandard2.0 build (lib/netstandard2.0/YamlDotNet.dll from the package).
+Downloaded 2026-11-01 from https://api.nuget.org/v3-flatcontainer/yamldotnet/18.1.0/yamldotnet.18.1.0.nupkg
+(nupkg sha256 59ffe65ade67ad9d886267f877b634a450363cb81b94e19db9ca4c36461416f6,
+ YamlDotNet.dll sha256 91cd6d1fd0ae5b64bf6b252eb3b1af2382cbc599c29045427c45fe8403d4295d).
+Source: https://github.com/aaubry/YamlDotNet (commit 748334a8fa7c227740018b284b71ad95cc6b7fc7).
+Used by KKSRT.Sdk.dll to read YAML rule packs; shipped next to it in BepInEx\plugins\KKS_RTBridge\.

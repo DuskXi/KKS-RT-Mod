@@ -1,0 +1,32 @@
+# 皮肤线：光追反射按皮肤各处的光滑度（[Skin] Reflections with skin smoothness 关 / 开）：自由H 比基尼，嘴张开 0.8，嘴部
+# 正面 0.13 m（嘴唇 0.62 - 0.82、口腔黏膜 0.85）；身上淋液体（液体 0.90）的腹部 0.35 m；每张之后桥的调试视图 10（反射门槛：
+# 红 = 反射光线所用的光滑度）
+name=skin_smoothrefl_mouth
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+mouth=0.8
+bodyviews=cf_J_MouthMove@0.13@0@0
+sweep=Skin|Reflections with skin smoothness|false|true
+debugshot=*
+debugviews=10
+
+name=skin_smoothrefl_siru
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+siru=2
+bodyviews=cf_s_spine01@0.35@-20@10
+sweep=Skin|Reflections with skin smoothness|false|true
+debugshot=*
+debugviews=10

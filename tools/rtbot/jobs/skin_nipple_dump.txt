@@ -1,0 +1,24 @@
+# 皮肤线：导出乳头叠加贴图（调试视图 9 时 SkinBodyMask.DumpNipple）
+name=skin_nipple_dump_vulp
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=1
+shots=default
+settle=10
+pershot=2
+holdeye=1
+set=Skin|Debug view|9
+
+name=skin_nipple_dump_zfy
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\庄方宜\庄方宜01[F].png
+outfit=1
+nude=1
+timezone=1
+shots=default
+settle=10
+pershot=2
+holdeye=1
+set=Skin|Debug view|9

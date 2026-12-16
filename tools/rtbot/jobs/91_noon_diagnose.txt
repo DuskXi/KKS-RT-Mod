@@ -1,0 +1,11 @@
+# 诊断：白天房间，忍冬，默认机位，然后逐个关掉相机上的后处理各拍一张（看谁压缩了明暗范围、谁染黄）
+name=91_noon_diagnose
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+timezone=1
+shots=default
+settle=10
+pershot=3
+diagnose=1
+debugshot=default

@@ -1,0 +1,32 @@
+# 皮肤线（2026-11-03）：乳头起伏的新通用算法（[Skin] Nipple relief baked：每张贴图在 CPU 上算一次，去掉贴图里画的高光、乳晕边缘、
+# 画师在乳头上画的光影）对旧的逐像素读法。普查（skin_nipple_types，241 种）里挑 16 种代表：游戏自带 4 种（遮罩贴图）、asa / nero /
+# ponkotsu / etuzan / ABCEEFG 各一、Anime Nipples 4 种、Cruciform（mod 按名字：Sideloader 的编号每次启动都会变）。庄方宜正午站姿，乳头骨骼 cf_j_bnip02_L 0.3 m（大胸里骨骼在乳头尖上方，近了会出画）正面、侧上方
+name=skin_nipple_bake_on
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\庄方宜\庄方宜01[F].png
+outfit=1
+nude=1
+timezone=1
+shots=bodyonly
+settle=8
+pershot=1
+holdeye=1
+pose=aibu/0
+set=Skin|Debug view|0 ; Skin|Nipple relief baked|true
+bodyviews=cf_j_bnip02_L@0.25@-20@5|cf_j_bnip02_L@0.25@-60@25
+sweep=Chara|Nipple type|0|1|3|5|Asa 4|ねろましん 1 [A-fan]|アサ inverted [A-fan]|Asa 2|Ponkotsu 1|Etuzan 1|Nipple [ABCEEFG]|Anime Nipples 00|Anime Nipples 03|Anime Nipples 15|Anime Nipples 30|Cruciform A|Quality Type 2|nip-08
+
+name=skin_nipple_bake_off
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\庄方宜\庄方宜01[F].png
+outfit=1
+nude=1
+timezone=1
+shots=bodyonly
+settle=8
+pershot=1
+holdeye=1
+pose=aibu/0
+set=Skin|Debug view|0 ; Skin|Nipple relief baked|false
+bodyviews=cf_j_bnip02_L@0.25@-20@5|cf_j_bnip02_L@0.25@-60@25
+sweep=Chara|Nipple type|0|1|3|5|Asa 4|ねろましん 1 [A-fan]|アサ inverted [A-fan]|Asa 2|Ponkotsu 1|Etuzan 1|Nipple [ABCEEFG]|Anime Nipples 00|Anime Nipples 03|Anime Nipples 15|Anime Nipples 30|Cruciform A|Quality Type 2|nip-08

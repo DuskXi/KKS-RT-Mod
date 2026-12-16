@@ -1,0 +1,186 @@
+# 材质浸润表（液体线：桥的 GPU 粒子液体；字段和材质线定于 2026-11-02，见 docs/liquid/接口.md 第 3 节）。
+#
+# 每一项是“一类表面怎么接住液体”：
+#   contactAngle      水的接触角 [前进角, 后退角]（度）。两者之差（滞后）决定一滴能在斜面上挂多久；平均值决定附着
+#                     （Young–Dupré：附着功 γ(1 + cos θ)）和铺开还是成珠。
+#   porosity          孔隙率；capacity 饱和吸水量（L/m²，0 = 不吸水）；sorptivity 吸水速率（Lucas–Washburn，mm/√s）；
+#   spreadAnisotropy  沿贴图 u 方向和 v 方向的扩散比（纤维、木纹）；dryRate 干燥速率（µm/s，20 °C、50 % 湿度）；
+#   slipLength        可选：Navier 滑移长度（µm）。不写 = 0，液体贴着表面不打滑（普通表面都是）；超疏水、注油的表面
+#                     几十 µm，贴在上面的液层整体滑走而不是被剪切。固液之间的“摩擦”就是它、液体自己的黏度和接触角滞后。
+#   wetTransparency   薄层湿透后透过多少；filmRoughness 被液膜盖住时的粗糙度（膜自己的表面，接近 0）；
+#   wetDarkening      可选：有实测时才写，湿透时漫反射为干时的几分之几；不写就按物理算（液体的折射率、表面反照率、
+#                     孔隙率、饱和度：Jensen, Legakis, Dorsey 1999；Lekner & Dorf 1988）。
+#   basis             主要数值（接触角）是实测（measured）还是估计（estimated）；出处写在 doc，每个数后面也注了。
+# 顺序有意义：第 0 项是人物表面的缺省，第 1 项是场景表面的缺省（材质没有 kksrt.wetting 时用它们）。最多 32 项。
+# 材质用参数 kksrt.wetting 引用这里的名字；按类别和名字的缺省在 wetting-defaults.yaml。
+# 吸水、干燥、湿时外观在 P1（湿度图集）才用到；P0 只用接触角。
+
+kksrt: rules/1.2
+
+profiles:
+  wetting:
+    default:
+      label: 缺省（人物）
+      basis: estimated
+      contactAngle: [80, 50]   # 估计
+      capacity: 0
+      filmRoughness: 0.02
+      doc: Fallback for a character's surface nothing else names.
+
+    room:
+      label: 缺省（场景）
+      basis: estimated
+      contactAngle: [70, 30]   # 估计
+      capacity: 0
+      filmRoughness: 0.02
+      doc: Fallback for a map's surface nothing else names.
+
+    skin:
+      label: 皮肤
+      basis: measured
+      contactAngle: [95, 65]   # 实测范围：前臂等处约 90°，滞后约 30°（随皮脂、清洁程度变）
+      capacity: 0              # 角质层吸的水可忽略
+      filmRoughness: 0.02
+      doc: Human skin; measured contact angles of water on the forearm (mildly hydrophobic from sebum).
+
+    hair:
+      label: 头发
+      basis: measured
+      contactAngle: [103, 70]  # 前进角实测（未处理过的头发，表面 18-MEA 脂层疏水），后退角估计
+      porosity: 0.1            # 估计
+      capacity: 0.05           # 估计
+      sorptivity: 0.2          # 估计
+      spreadAnisotropy: 5      # 估计：沿发丝
+      dryRate: 0.03            # 估计
+      filmRoughness: 0.05
+      doc: Human hair; advancing angle measured on virgin hair, the rest estimated. Hair cards do not collide in P0.
+
+    cloth.default:
+      label: 布料（通用）
+      basis: estimated
+      contactAngle: [60, 20]   # 估计：介于棉和化纤之间
+      porosity: 0.55           # 估计
+      capacity: 0.2            # 估计
+      sorptivity: 1.0          # 估计
+      spreadAnisotropy: 1.25   # 估计
+      dryRate: 0.04            # 估计
+      wetTransparency: 0.35    # 估计
+      filmRoughness: 0.05
+      doc: A woven fabric of unknown fibre (between cotton and polyester); estimated.
+
+    cloth.cotton:
+      label: 棉布
+      basis: estimated
+      contactAngle: [30, 5]    # 估计：未处理的棉亲水，水落上去马上吸进去
+      porosity: 0.6            # 实测范围（机织棉布约 0.5–0.7）
+      capacity: 0.35           # 估计：约 150 g/m² 的布吸自重 2–3 倍
+      sorptivity: 2.0          # 估计
+      spreadAnisotropy: 1.3    # 估计：经纬向不同
+      dryRate: 0.03            # 估计
+      wetTransparency: 0.5     # 估计：薄的浅色棉布湿透后透
+      filmRoughness: 0.05
+      doc: Woven cotton; porosity in the measured range, the rest estimated. Wicks at once.
+
+    cloth.synthetic:
+      label: 化纤（涤纶、尼龙等）
+      basis: measured
+      contactAngle: [80, 60]   # 实测范围（涤纶约 70–82°，尼龙约 70°）
+      porosity: 0.5            # 估计
+      capacity: 0.05           # 估计：纤维本身几乎不吸，只存在纱线之间
+      sorptivity: 0.3          # 估计
+      spreadAnisotropy: 1.2
+      dryRate: 0.05            # 估计：干得快
+      wetTransparency: 0.2
+      filmRoughness: 0.03
+      doc: Polyester, nylon and similar synthetics; contact angles in the measured range, the rest estimated.
+
+    leather:
+      label: 皮革（涂饰）
+      basis: estimated
+      contactAngle: [90, 60]   # 估计
+      capacity: 0.02
+      sorptivity: 0.05
+      filmRoughness: 0.02
+      doc: Finished leather; estimated.
+
+    metal:
+      label: 金属
+      basis: measured
+      contactAngle: [75, 40]   # 实测范围（不锈钢等清洁表面约 70–90°）
+      capacity: 0
+      filmRoughness: 0.01
+      doc: Bare metal; contact angle in the measured range of clean steel.
+
+    glass:
+      label: 玻璃 / 宝石
+      basis: measured
+      contactAngle: [30, 10]   # 实测范围（清洁玻璃 < 30°）
+      capacity: 0
+      filmRoughness: 0.01
+      doc: "Clean glass (measured: water spreads on it); also used for gems."
+
+    plastic:
+      label: 塑料 / 橡胶
+      basis: measured
+      contactAngle: [92, 70]   # 实测范围（聚丙烯、聚乙烯、聚苯乙烯约 87–100°）
+      capacity: 0
+      filmRoughness: 0.02
+      doc: Common plastics and rubber; measured range.
+
+    fabric.waterproof:
+      label: 防水布料
+      basis: measured
+      contactAngle: [115, 95]  # 实测（PTFE 约 110–115°）
+      capacity: 0
+      filmRoughness: 0.02
+      doc: Fluoropolymer-coated fabric (measured angle of PTFE); water beads and rolls off.
+
+    wood:
+      label: 木材 / 草席
+      basis: measured
+      contactAngle: [70, 40]   # 实测范围（约 50–80°，随树种和表面处理）
+      porosity: 0.5            # 实测范围
+      capacity: 0.3            # 估计
+      sorptivity: 0.5          # 估计
+      spreadAnisotropy: 3      # 估计：顺纹
+      dryRate: 0.02
+      filmRoughness: 0.03
+      doc: Unfinished wood (contact angle and porosity in measured ranges); also tatami and straw mats.
+
+    stone.concrete:
+      label: 混凝土 / 石材 / 砖瓦
+      basis: estimated
+      contactAngle: [40, 10]   # 估计
+      porosity: 0.15           # 实测范围（约 0.1–0.2）
+      capacity: 1.0            # 估计：表层
+      sorptivity: 0.015        # 实测量级（约 0.05–0.2 mm/√min）
+      dryRate: 0.01
+      filmRoughness: 0.03
+      doc: Concrete, porous stone, brick and roof tiles; porosity and sorptivity of the measured order.
+
+    tile.glazed:
+      label: 釉面砖 / 陶瓷
+      basis: estimated
+      contactAngle: [50, 20]   # 估计
+      capacity: 0
+      filmRoughness: 0.01
+      doc: Glazed tile and ceramics; estimated.
+
+    soil:
+      label: 泥土 / 草地
+      basis: estimated
+      contactAngle: [30, 0]    # 估计：湿润的土壤一沾就吸
+      porosity: 0.45           # 实测范围（约 0.3–0.6）
+      capacity: 2.0            # 估计
+      sorptivity: 0.1          # 估计
+      dryRate: 0.01
+      filmRoughness: 0.05
+      doc: Soil, paths and grass ground; porosity in the measured range, the rest estimated.
+
+    leaf:
+      label: 树叶
+      basis: estimated
+      contactAngle: [100, 60]  # 估计：叶面有蜡质，多数疏水（不同植物差别很大）
+      capacity: 0
+      filmRoughness: 0.03
+      doc: Plant leaves (waxy cuticle, mostly hydrophobic); estimated, species vary widely.

@@ -1,0 +1,18 @@
+# 皮肤线（2026-11-03）：液体线要的"射精那一刻液体碰到的世界"（§54 Export the liquid world when an emitter starts）。
+# 场景同 skin_semen_houshi11_sil_nude（乳交、全裸、男方 0.69 剪影、液体高亮），只是每个发射器开始时导出一张九方向的液体世界图
+# （UserData\kks_rt\liquid_world_<时间>.png/.txt）。导出会卡帧，所以不做连拍，只拍两张定格。
+name=skin_semen_houshi11_sil_nude_world
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=1
+shots=bodyonly
+settle=6
+pershot=1
+holdeye=1
+pose=houshi/11
+malesilhouette=0.69
+set=Liquid|Statistics every (s)|0.5 ; Skin|Debug view|15 ; Liquid|Hidden characters let the liquid through|true ; Liquid|Export the liquid world when an emitter starts|true
+bodyviews=cf_j_spine03@0.55@0@55
+sweep=Skin|H liquids test semen|true

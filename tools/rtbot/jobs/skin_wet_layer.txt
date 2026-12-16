@@ -1,0 +1,17 @@
+# 皮肤线（2026-11-03）：液层下的皮肤按光学（[Skin] Liquid layer with its surfaces：皮肤与液体、液体与空气两个界面）开 / 关。
+# 恋活自己的"汁"（siru=2，遮罩确定、每次一样）裸身正午 Vulpisfoglia：胸、腹、大腿近景；再一次液体引擎的射精（houshi15）看新默认
+name=skin_wet_layer_siru
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=1
+shots=bodyonly
+settle=8
+pershot=2
+holdeye=1
+pose=aibu/0
+siru=2
+set=Skin|Debug view|0
+bodyviews=cf_j_spine03@0.5@0@5|cf_s_spine01@0.45@-20@10|cf_s_thigh01_L@0.45@-30@20
+sweep=Skin|Liquid layer with its surfaces|false|true

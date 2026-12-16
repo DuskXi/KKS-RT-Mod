@@ -1,0 +1,13 @@
+# 皮肤线（2026-11-03）：平躺体位检查（pose=aibu/1/kha_f_01 仰向け愛撫），不放液体；看她躺在哪、朝向如何、
+# 各机位（正面、侧面、俯视腹部、侧面看下身）拍到什么，用来定平躺的高速连拍机位。
+name=skin_pose_lying_check
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=bodyonly
+settle=8
+pershot=1.5
+holdeye=1
+pose=aibu/1/kha_f_01
+bodyviews=cf_j_spine01@1.0@0@20|cf_j_spine01@1.0@90@10|cf_j_spine01@0.8@0@80|cf_j_kokan@1.4@90@10

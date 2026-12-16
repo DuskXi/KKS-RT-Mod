@@ -1,0 +1,14 @@
+# 阶段一普查修站位 / 水族馆拆因素（0.9.94，机器人 0.6.29）
+name=sv_esthe2
+mode=action
+map=16
+mapmatch=
+near=o_ks_r06_floor00
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=10
+pershot=4
+staybefore=8

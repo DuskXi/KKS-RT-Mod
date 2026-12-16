@@ -1,0 +1,17 @@
+# 例子：给一张卡（角色 Lily）的衣服写的小规则包。
+#
+# 装法（现在）：玩家把整个文件夹放进  BepInEx\config\kks.rtbridge.materials\card-lily\
+# 校验：KKSRT.Tool validate rules\kksrt-default docs\materials\examples\card-lily
+#
+# 这张卡的衣服材质都以 lily_ 开头（材质名在游戏日志的 “Character material '…'” 行、或材质检查器里看）。
+
+kksrt: rules/1
+
+pack:
+  id: com.example.card-lily
+  name: Lily 的衣服
+  version: 1.0.0
+  authors: [例子作者]
+
+include:
+  - classes.yaml

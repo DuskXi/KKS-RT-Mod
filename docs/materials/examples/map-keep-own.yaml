@@ -1,0 +1,29 @@
+# 例子：一张 PBR 调得很认真的 mod 地图，只想“别动我的值”，只给玻璃加上透光。单个文件就是一个包。
+#
+# 装法：放进  BepInEx\plugins\<你的 mod 文件夹>\kksrt-rules\
+# 校验：KKSRT.Tool validate rules\kksrt-default docs\materials\examples\map-keep-own.yaml
+#
+# 这张地图的材质都叫 m_gh_xxx。注意没有写 names: [gh_]：带下划线的关键字是在整个名字里找，
+# m_high_wall 里也有 “gh_”。用 startsWith 只认开头。
+
+kksrt: rules/1
+
+pack:
+  id: com.example.glass-house
+  name: Glass House 地图材质
+  version: 1.0.0
+
+groups:
+  - id: map-optics
+    rules:
+      # 同一个包里按文件里的顺序试：例外写在前面。
+      # 玻璃：Unity Standard 里没有“透光”这个值，只能由规则给。
+      - id: glass-house.glass
+        label: "glass house: window glass"
+        when: { material: { startsWith: [m_gh_glass, m_gh_mado] } }
+        set: { roughness: 0.05, metallic: 0, transmission: 0.8 }
+
+      # 其余 m_gh_ 开头的材质：认领下来，不写参数 = 用材质自己的 _Glossiness / _Metallic。
+      - id: glass-house.keep-own
+        label: "glass house: own PBR values"
+        when: { material: { startsWith: m_gh_ } }

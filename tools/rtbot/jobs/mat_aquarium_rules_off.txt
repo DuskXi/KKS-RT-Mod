@@ -1,0 +1,16 @@
+# 水族馆门口夜景：规则包加灯 A/B（文件夹规则包关 = 没有规则灯）
+name=mat_aquarium_rules_off
+mode=action
+map=7
+mapmatch=AquariumOutside
+door=0
+cycle=Night
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=group
+portraits=
+settle=8
+staybefore=8
+groupviews=front
+pershot=3
+set=Materials|Rule pack folders|false ; Materials|Inspector self-test|true ; Materials|Check against the old tables|true

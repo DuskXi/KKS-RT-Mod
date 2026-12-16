@@ -1,0 +1,10 @@
+# 0.10.29 夜景噪点普查（全分辨率看平面区域的颗粒）
+name=ns_bedroom
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+map=7218
+timezone=1
+shots=default
+settle=10
+pershot=3

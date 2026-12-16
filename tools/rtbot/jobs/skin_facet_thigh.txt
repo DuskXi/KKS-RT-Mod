@@ -1,0 +1,15 @@
+# 皮肤线：大腿受光一侧的“非连续痕迹”（20261102 实机截图）从哪项光照来：自由H 泳装正午，左右大腿特写；
+# 每张加拍间接光（1）、遮蔽（2）、主灯可见性（3）、法线（13）、方向性间接光（16）、灯 1–3 可见性（17）、第 4 盏以后的灯（18），
+# 再扫次表面散射开 / 关
+name=skin_facet_thigh
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+bodyviews=cf_s_thigh02_L@0.45@-30@35|cf_s_thigh02_R@0.45@40@35
+debugshot=*
+debugviews=1,2,3,13,16,17,18
+sweep=Skin|Subsurface scattering|false|true

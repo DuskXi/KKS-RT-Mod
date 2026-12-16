@@ -1,0 +1,16 @@
+# 皮肤线：皮肤上的液体（恋活的“汁”，规则：液体遮罩 = 水膜，光滑度 0.9、反射率 0.02、去宽波瓣）的实际质感：自由H 比基尼正午，
+# Vulpisfoglia，液体 2 级（siru=2，脸、前上下、后上下）；脸、腹部、大腿近景；普通画面、调试视图 3（白 = 液体）、10（光滑度）
+name=skin_siru
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+siru=2
+faceviews=front
+facedist=0.4
+bodyviews=cf_s_spine01@0.45@-20@10|cf_s_thigh01_L@0.45@-30@20
+sweep=Skin|Debug view|0|3|10

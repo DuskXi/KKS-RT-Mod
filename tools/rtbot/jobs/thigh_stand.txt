@@ -1,0 +1,21 @@
+# 实机的大腿条纹 / 三角面阶梯（2026-11-02）：站立（不用 H 姿势），人物转身正对太阳，稍偏一点角度看大腿。
+# 民宿外景，白天和傍晚（傍晚太阳低，正面受光更正）；忍冬泳装（第 1 号）；大腿特写左右偏 25°，左腿偏 25° 那张后面接调试视图
+# （1 间接光、2 遮蔽、3 主灯可见性、13 法线、16 方向性间接光、18 第 4 盏以后的灯和发光面），看三角面在哪一路
+name=thigh_stand
+mode=action
+map=1
+mapmatch=MinsyukuOutside
+spawn=1.61,0,-62.27
+door=19|18
+cycle=Daytime|Evening
+member=%CARDS%\2026-10新增\Vulpisfoglia.png|1
+shots=group
+groupviews=front
+facelight=0
+bodyviews=cf_s_thigh02_L@0.6@25@5|cf_s_thigh02_L@0.6@-25@5|cf_s_thigh02_R@0.6@25@5
+settle=10
+pershot=6
+holdeye=1
+debugshot=L_25
+debugviews=1,2,3,13,16,18
+panel=1

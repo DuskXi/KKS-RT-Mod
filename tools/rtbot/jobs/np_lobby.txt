@@ -1,0 +1,16 @@
+# 混合：探针网格 开 / 关（关 = 第二次反弹直接追一条光线），对照 20261101_141010 的参考图
+name=np_lobby
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=12
+staybefore=12
+pershot=15
+set=Eye adaptation|Eye adaptation (as in games)|false ; Air|Light in the air (ray traced)|false
+sweep=Indirect light|Probe volume (every bounce)|false

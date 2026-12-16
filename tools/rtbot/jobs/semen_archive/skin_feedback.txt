@@ -1,0 +1,54 @@
+# 皮肤线（2026-11-03 晚，实机测试之后）。bot 0.6.54：机位在帧末读骨骼（动画、乳房物理之后），日志记胸口朝向和根节点前方的夹角。
+# 1 乳头、乳晕：光滑度改成和皮肤一样（不再 0.50），油脂膜 0 / 0.3；仅高光（调试 11）、法线倾斜（12）、光滑度（10）
+#   顺带诊断皮肤"细腻度"：同机位关掉可见静脉（用户的配置是开）
+# 2 私处：区域（调试 7）、光滑度（10），看黏膜覆盖（区域图在这里 1.84 mm 一个纹素，日志里只有 234 个纹素是黏膜）
+# 3 侍奉射精：0 度和 180 度都拍（帧末骨骼下哪边是正面由日志定），看液体引擎液膜的新表面（按厚度起伏）
+name=skin_fb_nipple_night
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=3
+shots=bodyonly
+settle=8
+pershot=1
+holdeye=1
+pose=aibu/0
+set=Skin|Debug view|0
+bodyviews=cf_j_bnip02_L@0.2@-15@5|cf_s_bust02_L@0.32@-25@10
+sweep=Skin|Skin surface film|0|0.3 ; Skin|Visible veins|false ; Skin|Debug view|10|11|12
+
+name=skin_fb_vulva
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=3
+shots=bodyonly
+settle=8
+pershot=1
+holdeye=1
+pose=aibu/0
+set=Skin|Debug view|0
+bodyviews=cf_j_kokan@0.22@0@-20|cf_j_kokan@0.3@-30@-35
+sweep=Skin|Debug view|7|10
+
+name=skin_fb_semen
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=1
+shots=bodyonly
+settle=6
+pershot=1
+holdeye=1
+pose=houshi/15
+malesilhouette=0.69
+set=Liquid|Statistics every (s)|0.5 ; Skin|Debug view|0 ; Liquid|Hidden characters let the liquid through|true
+sweepburst=1
+burstonly=1
+burstsize=1920x1080
+bursttimes=2,4,8
+bodyviews=cf_j_spine03@0.6@0@20|cf_j_spine03@0.6@180@20
+sweep=Skin|H liquids test finish|true

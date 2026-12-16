@@ -1,0 +1,13 @@
+# 皮肤线：同 skin_gloss_sweat0，出汗 1（sweat=1：H 场景出汗满时，身体材质的光泽推到 1 → 汗水膜，光滑度 0.65）
+name=skin_gloss_sweat1
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\庄方宜\庄方宜01[F].png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+sweat=1
+bodyviews=cf_J_MouthMove@0.35@-25@5|cf_J_MouthMove@0.15@-35@5|cf_s_neck@0.4@-35@15|cf_s_thigh02_L@0.45@-30@35|cf_j_index03_L@0.15@-60@30
+sweep=Skin|Debug view|0|10

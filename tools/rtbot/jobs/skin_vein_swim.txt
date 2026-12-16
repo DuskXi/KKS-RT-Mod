@@ -1,0 +1,11 @@
+# 皮肤线：皮下静脉 关 / 开（同一视角各一张），自由H 泳装中午，全身 + 手背、前臂、肘、脚背、小腿、颈特写
+name=skin_vein_swim
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+bodyviews=cf_s_hand_L@0.35@-80@30|cf_s_forearm01_L@0.5@-55@15|cf_s_elbo_L@0.45@-25@0|cf_j_foot_L@0.45@-20@45|cf_s_leg02_L@0.7@25@10|cf_s_neck@0.45@-35@5
+sweep=Skin|Visible veins|false|true

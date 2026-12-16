@@ -1,0 +1,20 @@
+# 实机（2026-11-02）：阴影里肚子的“马赛克格子”、腿背光面的阶梯、胸口放大后的菱形明暗（三角面形状），
+# 背光面细节偏糊。站立、背对太阳（正面全在阴影里，只有间接光、遮蔽、天光），民宿外景白天；胸口、肚子、大腿特写，
+# 胸口那张后面接调试视图（1 间接光、2 遮蔽、13 法线、16 方向性间接光、18 第 4 盏以后的灯和发光面），看三角面在哪一路
+name=shade_stand
+mode=action
+map=1
+mapmatch=MinsyukuOutside
+spawn=1.61,0,-62.27
+door=19|18
+cycle=Daytime
+member=%CARDS%\2026-10新增\Vulpisfoglia.png|1
+shots=group
+groupviews=front
+facelight=180
+bodyviews=cf_j_spine03@0.45@15@5|cf_j_spine01@0.45@-15@5|cf_s_thigh02_L@0.6@25@5
+settle=10
+pershot=6
+holdeye=1
+debugshot=spine03_15
+debugviews=1,2,13,16,18

@@ -1,0 +1,14 @@
+# 正午日式房间：参考在第一次命中之后不走光泽反弹（Reference: leave out 1，之后的命中都按漫反射，同混合的间接光）。
+# 横梁 / 上墙若掉到混合的水平，差距来自参考的光泽路径看得到被灯罩规则排除的那半截纸门
+name=rf_noon_leave1
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=30
+holdeye=1
+outfit=1
+timezone=1
+map=18
+set=Debug|Reference: leave out|1
+sweep=Debug|Reference path tracing|true

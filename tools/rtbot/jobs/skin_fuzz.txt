@@ -1,0 +1,13 @@
+# 皮肤线：桃子绒毛的光补回颜色之后（之前只扣掉底下的漫反射、绒毛自己的光从没加上，主线发现）：脸颊、前臂的轮廓，
+# 自由H 比基尼正午，脸颊侧面 0.3 m、前臂侧面 0.35 m；绒毛 0 / 0.3（默认）
+name=skin_fuzz
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_J_CheekUp_s_L@0.3@-75@5|cf_s_forearm01_L@0.35@-85@10
+sweep=Skin|Peach fuzz|0|0.3

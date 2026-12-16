@@ -1,0 +1,12 @@
+# 皮肤线：逆光透光（手指、耳朵）在新散射剖面下是否正常，脚背 / 脚底：自由H 比基尼正午，手从四个方向（总有一张背对窗），透光关 / 开
+name=skin_through
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=2
+holdeye=1
+bodyviews=cf_s_hand_L@0.35@0@10|cf_s_hand_L@0.35@90@10|cf_s_hand_L@0.35@180@10|cf_s_hand_L@0.35@270@10|cf_J_EarBase_ry_L@0.3@90@0|cf_j_foot_L@0.35@-20@45
+sweep=Skin|Light through thin skin|false|true

@@ -1,0 +1,12 @@
+# 皮肤线：三角面条纹从哪来：自由H 夜，泳装正面；加拍间接光（1）、AO（2）、灯的可见性（3），再扫只看直射散射光（皮肤调试 1）
+name=skin_facet_swim_night
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+sweep=Skin|Debug view|1
+debugshot=default
+debugviews=1,2,3

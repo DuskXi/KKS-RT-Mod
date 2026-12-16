@@ -1,0 +1,23 @@
+# 例子：玩家自己的小调整——泳池边的釉面砖太像镜子了，让它哑一点。
+#
+# 装法：把这个文件放进  BepInEx\config\kks.rtbridge.materials\
+#       游戏开着也行：放好以后按 Ctrl+Shift+R 重新读取。
+# 卸掉：删掉这个文件，再按一次 Ctrl+Shift+R。
+#
+# 怎么写出来的：材质检查器里点那块砖，看到 roughness 0.15 来自规则 map.glazed-pool-tile，
+# 用同样的组名和规则 id 写一条，就把默认那条替换掉了（位置不变，其余照旧）。
+
+kksrt: rules/1
+
+pack:
+  id: my.pool-tile
+  name: 泳池砖别那么亮
+  version: 1.0.0
+
+groups:
+  - id: map-optics
+    rules:
+      - id: map.glazed-pool-tile
+        label: "glazed pool tile"
+        when: { names: [tile, pool] }
+        set: { roughness: 0.3, metallic: 0 }

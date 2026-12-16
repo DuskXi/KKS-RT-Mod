@@ -1,0 +1,12 @@
+# 皮肤线：嘴唇、指甲近景（新散射剖面下嘴唇是否清楚、双层高光是否合理）：自由H 比基尼正午，嘴部正面 / 侧前 0.15 m，食指指尖 0.15 m；次表面散射关 / 开
+name=skin_lips_nails
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=2
+holdeye=1
+bodyviews=cf_J_MouthMove@0.15@0@5|cf_J_MouthMove@0.15@-35@5|cf_j_index03_L@0.15@-60@30
+sweep=Skin|Subsurface scattering|false|true

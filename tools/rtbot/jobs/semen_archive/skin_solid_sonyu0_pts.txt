@@ -1,0 +1,21 @@
+# 皮肤线复现（2026-11-03）：插入类体位（pose=sonyu/0，正常位）里她挡不挡液体。实机测试开脚正常位外射时精液一次都没碰到她
+#（hits 1、films 0，全落到地上）。测试发射器在 cf_j_spine01 正上方 25 cm 竖直向下射 semen 2 mL（4 mL/s x 0.5 s，1 m/s），
+# 她仰躺时应落在腹部挂住。液体调试点（蓝 = 空中，绿 = 贴在表面，红 = 这一帧被推出身体）。男方被机器人隐藏（visibleAll false，对液体不是固体）。
+# 日志看液体线 666cf9d 的 'Liquid: an emitter started; solids for the liquid: ...' 和 'is not shown' 两行。
+name=skin_solid_sonyu0_pts
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=bodyonly
+settle=8
+pershot=1
+holdeye=1
+pose=sonyu/0
+set=Liquid|Test emitter|false ; Liquid|Test emitter bone|cf_j_spine01 ; Liquid|Test emitter space|WorldAxes ; Liquid|Test emitter offset|0 0.25 0 ; Liquid|Test emitter direction|0 -1 0 ; Liquid|Test emitter rate (litres per second)|0.004 ; Liquid|Test emitter speed (m per s)|1 ; Liquid|Test emitter spread (degrees)|0 ; Liquid|Test emitter liquid|semen ; Liquid|Test emitter duration (s)|0.5 ; Liquid|Statistics every (s)|0.5 ; Liquid|Debug points|true
+sweepburst=1
+burstonly=1
+burstsize=1920x1080
+bursttimes=0-1/0.1,1.5-4/0.5,6,10
+bodyviews=cf_j_spine01@0.9@90@15|cf_j_spine01@0.7@0@75
+sweep=Liquid|Test emitter|true

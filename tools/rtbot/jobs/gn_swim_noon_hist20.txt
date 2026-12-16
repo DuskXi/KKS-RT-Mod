@@ -1,0 +1,13 @@
+# 间接光斑驳：swim_noon，hist20（同一曝光 holdeye；调试视图 1 = 间接光）
+name=gn_swim_noon_hist20
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=10
+holdeye=1
+debugshot=default
+debugviews=1
+outfit=1
+timezone=1
+set=Indirect light|Reuse: frames kept|20

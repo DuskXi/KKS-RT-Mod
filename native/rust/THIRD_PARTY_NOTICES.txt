@@ -1,0 +1,84 @@
+THIRD-PARTY NOTICES: KKS_RTBridgeNative.dll
+
+KKS RT Bridge is released under the MIT license. Its native DLL statically links the liquid line's host
+(native/rust/kks_liquid, part of KKS RT Bridge) and, with it, the third-party code below. Where a component
+is offered under "MIT OR Apache-2.0", it is used here under the MIT license (text below). Only code that is
+linked into the DLL is listed; build-time tools (dxc, the Rust compiler, the windows-rs procedural macros)
+are not shipped.
+
+1. The Rust standard library, Rust 1.97.1 (core, alloc, std, panic_unwind, std_detect, compiler_builtins)
+   Copyright (c) The Rust Project Developers (https://thanks.rust-lang.org)
+   Copyright (c) 2014 Alex Crichton (library/backtrace)
+   Copyright (c) 2019 The Crossbeam Project Developers (library/std/src/sync/mpmc)
+   License: MIT OR Apache-2.0
+   library/core/src/unicode/unicode_data.rs: Unicode License v3, Copyright (c) 1991-2024 Unicode, Inc. (text below)
+   The full list: the Rust toolchain's share/doc/rust/COPYRIGHT-library.html
+
+2. hashbrown 0.17.1 (used by the standard library)
+   Copyright (c) 2016 Amanieu d'Antras
+   License: MIT OR Apache-2.0
+
+3. rustc-demangle 0.1.27 (used by the standard library)
+   Copyright (c) 2014 Alex Crichton
+   License: MIT OR Apache-2.0
+
+4. windows-rs 0.62.2: the crates windows, windows-core, windows-result, windows-strings, windows-link
+   Copyright (c) Microsoft Corporation.
+   License: MIT OR Apache-2.0
+   https://github.com/microsoft/windows-rs
+
+
+==== MIT License (1 - 4; the copyright lines are each component's, above)
+
+MIT License
+
+Copyright (c) the copyright holders of each component listed above
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+==== Unicode License v3 (the Unicode data in 1)
+
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2024 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.

@@ -1,0 +1,20 @@
+# 皮肤线（2026-11-03 夜）：小腹那滩精液为什么像清水。同 skin_semen_on_belly_on 的射流，落定后切液体表面的调试显示：
+# Thickness（0 - 5 mm）、BodyOnly（只液体本体）、Behind（只透过来的背后）、HighlightsOnly，看透明来自厚度估计还是直接透射。近景俯视那一滩
+name=skin_semen_belly_terms
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=3
+shots=bodyonly
+settle=8
+pershot=1
+holdeye=1
+pose=aibu/1/kha_f_01
+set=Skin|Debug view|0 ; Liquid|Test emitter|false ; Liquid|Test emitter bone|cf_j_spine01 ; Liquid|Test emitter space|WorldAxes ; Liquid|Test emitter offset|0 0.15 0 ; Liquid|Test emitter direction|0 -1 0 ; Liquid|Test emitter rate (litres per second)|0.004 ; Liquid|Test emitter speed (m per s)|1.5 ; Liquid|Test emitter spread (degrees)|3 ; Liquid|Test emitter liquid|semen ; Liquid|Test emitter duration (s)|0.5 ; Liquid|Statistics every (s)|0.5
+sweepburst=1
+burstonly=1
+burstsize=1920x1080
+bursttimes=1.5
+bodyviews=cf_j_spine01@0.3@-45@40
+sweep=Liquid|Test emitter|true ; Liquid|Surface terms|Thickness|BodyOnly|Behind|HighlightsOnly

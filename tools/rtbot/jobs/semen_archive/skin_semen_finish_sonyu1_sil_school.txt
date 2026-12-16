@@ -1,0 +1,23 @@
+# 对照（主线建议）：校服（outfit 4，上衣和裙子带身体遮罩 _AlphaMask）穿着。旧规则下身体遮罩让整个身体成了透明卡片（0x10），
+# 液体看不见她；主线 eb7502a 修了。修复前预期穿过她，修复后预期挂住。日志看 See-through card meshes 里有没有 o_body_a。
+# 皮肤线复现（2026-11-03）：游戏真正的外射动画（测试项 H liquids test finish：动作处理器播 M_OUT_Start，游戏的 ObiCtrl
+# 在动画 0.8 处自己射精，BodyFluids 接管），和实机测试同一条路。開脚正常位 khs_f_n00，男方是 alpha 0.69 的剪影（和实机测试一样，动画同步）。
+# 实机测试时精液一次都没落到她身上，日志算在 room 上；怀疑撞到的是外射时重建的男方网格（没带穿过标志）。皮肤调试视图 15 高亮。
+name=skin_semen_finish_sonyu1_sil_school
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+timezone=1
+shots=bodyonly
+settle=6
+pershot=1
+holdeye=1
+pose=sonyu/1
+malesilhouette=0.69
+set=Liquid|Statistics every (s)|0.5 ; Skin|Debug view|15 ; Liquid|Hidden characters let the liquid through|true
+sweepburst=1
+burstonly=1
+burstsize=1920x1080
+bursttimes=0-3/0.1,3.5-6/0.5,8,10
+bodyviews=cf_j_spine01@0.9@90@15|cf_j_spine01@0.8@0@70
+sweep=Skin|H liquids test finish|true

@@ -1,0 +1,17 @@
+# 皮肤线：主线发现的大腿外侧轮廓白色细颗粒带（kks_bridge\renders\20261102_163035\panst_body_cf_s_thigh02_L_20.png，裁
+# 1800,700,2500,1500：飞霄大腿转向背离相机、刀鞘旁，约 60 像素宽，往皮肤中间就干净）。掠射区菲涅尔升高：皮肤粗糙反射的收集
+# （KKSU_SkinReflection）、绒毛，还是桥的反射本身。普通画面 + 皮肤调试视图 5（绒毛）、11（灯的高光）、绒毛关 / 开 + 桥调试视图
+# 4（镜面反射）、12（反射跳过历史和滤波）
+name=skin_thigh_grain
+mode=freeh
+heroine=%USERCARDS%\飛霄v1.1(patreon).png
+outfit=4
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_thigh02_L@0.6@20@10
+sweep=Skin|Debug view|0|5|11 ; Skin|Peach fuzz|0|0.3
+debugshot=*
+debugviews=4,12

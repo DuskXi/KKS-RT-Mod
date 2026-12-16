@@ -1,0 +1,12 @@
+# 皮肤线：夜间胸口发丝阴影的分界线为什么突兀：自由H 夜，泳装；加拍灯的可见性（调试视图 3）和只看散射光（皮肤调试 1）
+name=skin_edge_swim_night
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+sweep=Skin|Debug view|4
+debugshot=default
+debugviews=17,18,1

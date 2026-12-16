@@ -1,0 +1,21 @@
+# 例子：玩家自己的偏好——所有人物的皮革衣服都别那么亮。
+#
+# 装法：把这个文件放进  BepInEx\config\kks.rtbridge.materials\ ，按 Ctrl+Shift+R。
+#
+# set 会盖过卡片自带的 PBR 光滑度。以后卡作者能在材质上直接写 _KKSRT_roughness 了，那种值连 set 也改不动；
+# 到时候想连它也改，把下面的 set 换成 force。
+
+kksrt: rules/1
+
+pack:
+  id: my.matte-leather
+  name: 皮革哑一点
+  version: 1.0.0
+
+groups:
+  - id: character-surface
+    rules:
+      - id: my.matte-leather
+        label: "leather, less shiny (my taste)"
+        when: { class: leather }
+        set: { roughness: 0.55, metallic: 0 }

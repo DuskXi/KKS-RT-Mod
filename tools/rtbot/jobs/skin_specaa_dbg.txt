@@ -1,0 +1,13 @@
+# 皮肤线：同 skin_specaa，皮肤调试视图 11（只看灯的高光），几何高光抗锯齿关 / 开
+name=skin_specaa_dbg
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+set=Skin|Debug view|11
+bodyviews=cf_s_bnip01_L@0.25@-20@5|cf_s_forearm01_L@0.3@-55@15
+sweep=Skin|Specular antialiasing|false|true

@@ -1,0 +1,14 @@
+# 0.10.41 灯在空气里：大厅夜里，室内灰尘加浓十倍扫测（验证等角采样）
+name=fog_lobby_night
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Night
+shots=default
+portraits=
+settle=12
+pershot=6
+staybefore=12
+holdeye=1
+sweep=Air|Dust indoors (per metre)|0.08

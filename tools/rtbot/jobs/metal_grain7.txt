@@ -1,0 +1,11 @@
+# 0.10.73 反射历史默认 24 帧后金色比基尼高光边缘的细点（metal_grain6：12 帧 0.046、32 帧 0.033，按亮度归一的颗粒）
+name=metal_grain7
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_bnip01_L@0.25@-20@5

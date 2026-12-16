@@ -1,0 +1,294 @@
+{
+ "common": [
+  [
+   "Unified shading",
+   "Face: flatten shading",
+   "0"
+  ],
+  [
+   "Unified shading",
+   "Face: keep cast shadows off",
+   "0"
+  ],
+  [
+   "Clouds",
+   "Coverage",
+   "1"
+  ]
+ ],
+ "1": {
+  "final": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.85"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze",
+    "0.6"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze width",
+    "3"
+   ]
+  ]
+ },
+ "2": {
+  "final": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "0.8"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "0.9"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-30"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.65"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.6"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "2"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze",
+    "0.5"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze width",
+    "2.5"
+   ]
+  ]
+ },
+ "3": {
+  "final": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "0.9"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1.4"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-30"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "2.5"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.95"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ]
+  ]
+ },
+ "i1": {
+  "final": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.85"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze",
+    "0.6"
+   ],
+   [
+    "Skin",
+    "Skin highlight haze width",
+    "3"
+   ]
+  ]
+ },
+ "i3": {
+  "final": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "0.9"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1.4"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-30"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "2.5"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.95"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ]
+  ]
+ }
+}

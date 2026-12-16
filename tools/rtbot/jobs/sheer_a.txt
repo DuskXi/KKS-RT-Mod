@@ -1,0 +1,12 @@
+# 0.10.59 阶段二衣服：丝袜随视角的遮盖度（正面透肤、侧面与轮廓变深），庄方宜 01[F] 第 4 号服装（校内，黑丝），自由H 正午
+# 大腿正面 / 侧面、小腿斜看、全腿
+name=sheer_a
+mode=freeh
+heroine=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png
+outfit=4
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_thigh02_L@0.6@0@10|cf_s_thigh02_L@0.6@70@10|cf_j_leg01_L@0.6@30@20|cf_j_hips@1.5@20@5

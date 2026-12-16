@@ -1,0 +1,15 @@
+# 皮肤线：哪些皮肤像素拿不到散射结果（走普通 Lambert 的退路，2026-11-02 起退路不再偏红）：发丝盖在脸上的边缘、轮廓、
+# 手指缝。自由H 比基尼正午，脸部正面 0.35 m、侧面，手；普通画面和皮肤调试视图 2（绿 用了散射，红 退路）
+name=skin_sss_coverage
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+faceviews=front|left
+facedist=0.35
+bodyviews=cf_s_hand_L@0.3@-60@25
+sweep=Skin|Debug view|0|2

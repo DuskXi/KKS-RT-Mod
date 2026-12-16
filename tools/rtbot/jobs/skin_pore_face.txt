@@ -1,0 +1,13 @@
+# 皮肤线：脸部毛孔（东亚女性可见毛孔：脸颊约 0.3 mm、每平方厘米约 20 个）关 / 开，正面和左侧近景（离眼睛 0.3 m）
+name=skin_pore_face
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+faceviews=front|left
+facedist=0.3
+sweep=Skin|Pore detail|0|1

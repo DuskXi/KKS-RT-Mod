@@ -1,0 +1,14 @@
+# 正午日式房间：灯罩规则关掉（Lamp glass: glow only false，整块纸门都照亮周围），混合对参考同一曝光。
+# 对上 = 差距来自灯罩规则只在参考的光泽路径里不排除纸门；对不上 = 漫反射那条路里纸门的光本身送得少
+name=rf_noon_glass
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=30
+holdeye=1
+outfit=1
+timezone=1
+map=18
+set=Indirect light|Lamp glass: glow only|false
+sweep=Debug|Reference path tracing|true

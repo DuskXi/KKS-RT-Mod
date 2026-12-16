@@ -1,0 +1,19 @@
+# 反射历史加长会不会拖影：海滩白天，忍冬（泳装，金色比基尼）和庄方宜（泳装），拍摄前 0 号以 0.6 m/s 横走 1.5 s，同一机位
+# Frames for rough reflections 12（默认）/ 24 对比（金色比基尼高光边缘的细点：32 帧颗粒 0.046 → 0.033，metal_grain6）
+name=rh_slide
+mode=action
+map=4
+mapmatch=Beach
+door=
+cycle=Daytime
+member=%CARDS%\2026-10新增\Vulpisfoglia.png|1
+member=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png|1
+shots=group
+groupviews=front
+portraits=
+settle=8
+pershot=3
+staybefore=8
+holdeye=1
+slide=0|0.6|1.5
+sweep=Reflections|Frames for rough reflections|24

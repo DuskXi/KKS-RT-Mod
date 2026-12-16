@@ -1,0 +1,19 @@
+# 0.10.79 头发普查（算法要普适）：单人头部近景，正面和斜后方，同一次渲染开 / 关 "Hair strands in depth"
+# 0.10.82：发丝方向按贴图岛（HairFibres），斜后方加拍调试视图 21（红沿 u、绿沿 v、黄介于其间、蓝不画）
+name=hs04
+mode=action
+map=4
+mapmatch=Beach
+door=
+cycle=Daytime
+member=%CARDS%\常规游戏\偶像大师\偶像大师 - 七尾百合子.png|1
+shots=group
+groupviews=front
+portraits=
+faceviews=0|150
+facedist=0.9
+debugshot=face_150
+debugviews=21
+settle=6
+pershot=3
+staybefore=4

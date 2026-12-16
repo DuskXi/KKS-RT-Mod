@@ -1,0 +1,20 @@
+# 皮肤线高速连拍（2026-11-03）：平躺（仰向け愛撫），精液一股（测试发射器：semen 实测物性，0.6 mL = 4 mL/s x 0.15 s，2 m/s，
+# 从下腹上方 22 cm、往脚的方向 12 cm 处朝头的方向斜向下射到腹部，像跪在两腿之间射在腹部上）。
+# 镜头：俯视腹部 0.6 m，看落点的形状（条、珠、膜）和之后的铺展。按游戏时间连拍 1920x1080：0-1 s 每 0.05 s，到 2 s 每 0.2 s，到 6 s 每 0.5 s，再 8、10、15、20、30 s；不拍 4K。
+name=skin_hs_semen_lie_top
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=bodyonly
+settle=8
+pershot=1
+holdeye=1
+pose=aibu/1/kha_f_01
+sweepburst=1
+burstonly=1
+burstsize=1920x1080
+set=Liquid|Test emitter|false ; Liquid|Test emitter bone|cf_j_spine01 ; Liquid|Test emitter space|WorldAxes ; Liquid|Test emitter offset|0 0.22 -0.12 ; Liquid|Test emitter direction|0 -0.6 0.8 ; Liquid|Test emitter rate (litres per second)|0.004 ; Liquid|Test emitter speed (m per s)|2 ; Liquid|Test emitter spread (degrees)|0 ; Liquid|Test emitter liquid|semen ; Liquid|Test emitter duration (s)|0.15 ; Liquid|Statistics every (s)|0.5
+bursttimes=0-1/0.05,1.2-2/0.2,2.5-6/0.5,8,10,15,20,30
+bodyviews=cf_j_spine01@0.6@0@80
+sweep=Liquid|Test emitter|true

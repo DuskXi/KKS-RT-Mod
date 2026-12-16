@@ -1,0 +1,15 @@
+# 大厅白天：调试视图 5（红金属、绿光滑度）和 4（镜面部分），查抛光地面的条带亮斑
+name=dn_lobby_day_mat
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Daytime
+shots=default
+portraits=
+settle=12
+pershot=6
+staybefore=12
+holdeye=1
+debugshot=default
+debugviews=5,4

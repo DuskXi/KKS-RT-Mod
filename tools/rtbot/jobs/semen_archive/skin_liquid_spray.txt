@@ -1,0 +1,17 @@
+# 皮肤线 / 液体线验证（2026-11-03 夜）：和 skin_liquid_drop 相同，只是发射角 5 度（喷雾）。
+# 你用龙头喷水，甚至极端一点用喷壶，量大了也是一滩水，只不过外围散射的不一样罢了：
+# 相邻落点的液滴要合并，中间连成一片，只有外围是散点。
+# 镜头：腹部正面、腹部侧面、脚边地面。
+# 2026-11-03 起水平 2 m/s：以前斜向下 1 m/s 的射流（35 cm 外）按物理会下落约 0.7 m、落在小腿和地上，打到肚子上是靠旧版发射器炸出来的速度。
+name=skin_liquid_spray
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+set=Liquid|Test emitter|false ; Liquid|Test emitter bone|cf_j_spine01 ; Liquid|Test emitter space|WorldAxes ; Liquid|Test emitter offset|0 0.15 -0.35 ; Liquid|Test emitter direction|0 0 1 ; Liquid|Test emitter rate (litres per second)|0.03 ; Liquid|Test emitter speed (m per s)|2 ; Liquid|Test emitter spread (degrees)|5 ; Liquid|Test emitter liquid|semen ; Liquid|Test emitter duration (s)|1 ; Liquid|Verify|true ; Liquid|Statistics every (s)|1
+bodyviews=cf_j_spine01@0.6@20@10|cf_j_spine01@0.45@80@0|cf_j_foot_L@1.0@20@40
+sweep=Liquid|Test emitter|true ; Liquid|Statistics every (s)|2|3|4|5

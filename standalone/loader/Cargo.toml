@@ -1,0 +1,16 @@
+[package]
+name = "kksr_loader"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "KKSR parallel loader (WP9 9E), first block: textures made on worker threads with Unity's D3D11 device"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

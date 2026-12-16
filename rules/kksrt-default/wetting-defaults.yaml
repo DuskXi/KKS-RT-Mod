@@ -1,0 +1,54 @@
+# 材质的浸润配置（kksrt.wetting）的缺省：人物按类别，地图按名字。用 default:（兜底），卡片、地图作者或玩家的包用
+# set: / 材质自己的 _KKSRT_wetting 都能覆盖。名字对应 wetting.yaml 的 profiles.wetting。
+# 地图这组的关键字和 map-optics.yaml 同一套（按词匹配，材质名 > 贴图名 > 渲染器名），只是归到浸润性质相近的几类。
+
+kksrt: rules/1.2
+
+groups:
+  - id: character-wetting
+    label: 人物材质的浸润（按类别）
+    applies: character
+    select: first
+    order: 200
+    rules:
+      - { id: wetting.skin, label: skin, when: { class: [skin, face] }, default: { kksrt.wetting: skin } }
+      - { id: wetting.hair, label: hair, when: { class: hair }, default: { kksrt.wetting: hair } }
+      - { id: wetting.leather, label: leather, when: { class: leather }, default: { kksrt.wetting: leather } }
+      - { id: wetting.metal, label: metal, when: { class: metal }, default: { kksrt.wetting: metal } }
+      - { id: wetting.gem, label: gem, when: { class: gem }, default: { kksrt.wetting: glass } }
+      # 丝袜等薄透的：尼龙
+      - { id: wetting.sheer, label: sheer (nylon), when: { class: sheer }, default: { kksrt.wetting: cloth.synthetic } }
+      - { id: wetting.cloth, label: cloth, when: { class: cloth }, default: { kksrt.wetting: cloth.default } }
+
+  - id: map-wetting
+    label: 地图材质的浸润（按名字）
+    applies: map
+    select: first
+    order: 200
+    names: [material, texture, renderer]
+    rules:
+      - { id: wetting.map.glass, label: glass, when: { names: [glass, garasu, gaito00g, lampg] }, default: { kksrt.wetting: glass } }
+      - { id: wetting.map.metal, label: metal, when: { param: { metallic: ">= 0.5" } }, default: { kksrt.wetting: metal } }
+      - { id: wetting.map.leaves, label: leaves, when: { names: [leaves, frond, leaf, happa] }, default: { kksrt.wetting: leaf } }
+      - { id: wetting.map.paving, label: outdoor paving, when: { names: [m00_tile00] }, default: { kksrt.wetting: stone.concrete } }
+      - { id: wetting.map.ceramic, label: glazed tile / ceramic, when: { names: [tile, pool, sara, dish] }, default: { kksrt.wetting: tile.glazed } }
+      - id: wetting.map.plastic
+        label: plastic / rubber
+        when: { names: [baketu, bucket, plastic, icebox, chair, isu, m04_table, m04_chair, ukiwa, float, rubber, tire, tyre, ball, surf, tora] }
+        default: { kksrt.wetting: plastic }
+      - id: wetting.map.fabric
+        label: fabric
+        when: { names: [karten, curtain, nuno, makura, pillow, cushion, zabuton, futon, towel, sofa, mofu, tent, parasol, awning, tarp, noren, fukuro, sack] }
+        default: { kksrt.wetting: cloth.default }
+      - id: wetting.map.wood
+        label: wood / straw
+        when: { names: [tatami, mat, goza, hasira, wood, koya, hei, table, bench, yuka, floor, shelf, tana, sunoko, branch, bark, trunk, miki] }
+        default: { kksrt.wetting: wood }
+      - id: wetting.map.stone
+        label: stone / concrete / brick
+        when: { names: [con, mizo, dentyu, pole, block, renga, brick, kadan, isigaki, ishigaki, iwa, rock, stone, ishi, crif, cliff, gake, kawara, yane, roof, kabe, wall, sikkui] }
+        default: { kksrt.wetting: stone.concrete }
+      - id: wetting.map.soil
+        label: soil / grass ground
+        when: { names: [doro, tsuchi, road, michi, jari, soil, kusa, grass, shiba] }
+        default: { kksrt.wetting: soil }

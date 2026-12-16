@@ -1,0 +1,12 @@
+# 0.10.53 DI 的高光方向集中度改由本帧候选算（不再由同一个样本的历史算）：DI 开 / DI 关 / 参考，看木头偏亮是否消失
+name=di_noon18_spread
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=25
+holdeye=1
+outfit=1
+timezone=1
+map=18
+sweep=Indirect light|Reuse light samples (ReSTIR DI)|false ; Debug|Reference path tracing|true

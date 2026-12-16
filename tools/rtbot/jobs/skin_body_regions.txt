@@ -1,0 +1,23 @@
+# 皮肤线：其他部位的光影基线（实机测试中过：腹部阴影里的马赛克格子、腿部背光面的台阶、胸口放大后的菱形明暗、大腿受光面的条纹）：
+# 自由H 比基尼，正午和夜晚；大腿正面 / 背光侧、腹部正面 / 侧面、胸口近景、膝、脚背
+name=skin_body_noon
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=2
+holdeye=1
+bodyviews=cf_s_thigh02_L@0.45@-30@35|cf_s_thigh02_L@0.45@150@20|cf_s_spine01@0.45@0@0|cf_s_spine01@0.45@70@0|cf_s_bust01_L@0.3@-30@15|cf_s_leg01_L@0.4@0@10|cf_j_foot_L@0.4@-20@45
+
+name=skin_body_night
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=3
+shots=default
+settle=10
+pershot=2
+holdeye=1
+bodyviews=cf_s_thigh02_L@0.45@-30@35|cf_s_thigh02_L@0.45@150@20|cf_s_spine01@0.45@0@0|cf_s_spine01@0.45@70@0|cf_s_bust01_L@0.3@-30@15|cf_s_leg01_L@0.4@0@10|cf_j_foot_L@0.4@-20@45

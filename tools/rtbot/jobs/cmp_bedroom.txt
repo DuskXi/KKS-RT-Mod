@@ -1,0 +1,12 @@
+# 混合 / 参考 间接光对比：锁曝光（关人眼适应）、关体积光
+name=cmp_bedroom
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+map=7218
+timezone=1
+shots=default
+settle=10
+pershot=40
+set=Eye adaptation|Eye adaptation (as in games)|false ; Air|Light in the air (ray traced)|false
+sweep=Debug|Reference path tracing|true

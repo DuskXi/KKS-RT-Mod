@@ -1,0 +1,17 @@
+# 0.10.16 ReSTIR GI 2 条光线 + M 计数修正
+name=r2_lobby
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=12
+pershot=3
+staybefore=12
+sweep=Indirect light|Reuse samples (ReSTIR GI)|false
+debugshot=*
+debugviews=1

@@ -1,0 +1,14 @@
+# 液体线对照（2026-11-03）：细水柱为什么画成白色。测试发射器从女方 cf_n_pee 持续喷 squirt（10 mL/s、3 m/s、0 度，120 s），
+# 射流在两腿之间往下（测试发射器的方向在这里没有按世界坐标转向），从正面下身镜头看；逐项拍液面的分项（[Liquid] Surface terms，液体线 9ee8128）。
+name=skin_stream_terms
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=0.5
+holdeye=1
+set=Liquid|Test emitter bone|cf_n_pee ; Liquid|Test emitter space|WorldAxes ; Liquid|Test emitter offset|0 0 0 ; Liquid|Test emitter direction|0 -0.6 -0.8 ; Liquid|Test emitter rate (litres per second)|0.01 ; Liquid|Test emitter speed (m per s)|3 ; Liquid|Test emitter spread (degrees)|0 ; Liquid|Test emitter liquid|squirt ; Liquid|Test emitter duration (s)|120 ; Liquid|Test emitter|true ; Liquid|Statistics every (s)|5
+bodyviews=cf_j_kokan@0.6@0@0
+sweep=Liquid|Surface terms|All|Fresnel|Normals|Behind|SurroundingsOnly|HighlightsOnly|BodyOnly|Thickness

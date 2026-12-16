@@ -1,0 +1,14 @@
+# 0.10.53 DI 偏亮拆分：默认 / 不借邻居 / 只用本帧 / 两者都不 / DI 关 / 参考；调试视图 18（第 4 盏以后的灯和发光面）
+name=di_noon18_split
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=20
+holdeye=1
+outfit=1
+timezone=1
+map=18
+sweep=Indirect light|Reuse light samples: neighbours|0 ; Indirect light|Reuse light samples: frames kept|1 ; Indirect light|Reuse light samples (ReSTIR DI)|false ; Debug|Reference path tracing|true
+debugshot=default
+debugviews=18

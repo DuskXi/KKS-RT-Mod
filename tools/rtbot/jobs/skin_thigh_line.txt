@@ -1,0 +1,14 @@
+# 皮肤线：右大腿后外侧一条斜的明暗线（台阶）从哪里来：法线、间接光、主灯可见性调试视图，次表面散射关 / 开
+name=skin_thigh_line
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=2
+holdeye=1
+bodyviews=cf_s_thigh02_R@0.6@70@15
+
+debugshot=*
+debugviews=15

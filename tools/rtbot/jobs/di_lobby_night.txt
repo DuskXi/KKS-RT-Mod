@@ -1,0 +1,15 @@
+# 0.10.53 ReSTIR DI：大厅夜里（第 4 盏以后的灯、灯罩、招牌多），DI 开 / 关 / 参考，同一曝光
+name=di_lobby_night
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Night
+shots=default
+portraits=
+settle=12
+staybefore=12
+pershot=30
+holdeye=1
+set=Air|Light in the air (ray traced)|false
+sweep=Indirect light|Reuse light samples (ReSTIR DI)|false ; Debug|Reference path tracing|true

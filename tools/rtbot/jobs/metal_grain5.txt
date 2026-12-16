@@ -1,0 +1,14 @@
+# 0.10.72 金色比基尼的细碎闪点从哪来：光追反射关掉（Least smoothness 1：只剩周围光）、反射历史帧数开到 32，同一次渲染、曝光固定
+# metal_grain4（20261103_054815）：高光防走样开 / 关颗粒量一样（6.10 / 6.05），不是直接高光的走样
+# metal_grain3（20261103_052726）查明闪点不在反射里（过滤后的反射视图颗粒量 4.21 → 4.22，成品 5.9 → 6.3）
+name=metal_grain5
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_bnip01_L@0.25@-20@5
+sweep=Reflections|Least smoothness|1 ; Reflections|Frames for rough reflections|32

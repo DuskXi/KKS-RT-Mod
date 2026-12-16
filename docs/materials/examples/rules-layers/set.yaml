@@ -1,0 +1,18 @@
+# 例子：同一条规则分别用 default / set / force 写，看谁赢（《写规则》第 3 节）。
+# 三个文件各是一个完整的包，一次只装一个。
+# 校验：KKSRT.Tool validate rules\kksrt-default docs\materials\examples\rules-layers\set.yaml
+
+kksrt: rules/1
+
+pack:
+  id: demo.layers-set
+  name: 层的对比（set）
+  version: 1.0.0
+
+groups:
+  - id: character-surface
+    rules:
+      - id: demo.jacket
+        label: "demo jacket (set)"
+        when: { material: demo_jacket }
+        set: { roughness: 0.6 }

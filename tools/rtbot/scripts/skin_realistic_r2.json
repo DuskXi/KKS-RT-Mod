@@ -1,0 +1,51 @@
+{
+ "common": [],
+ "realistic": [
+  [
+   "Style",
+   "Rendering style",
+   "Realistic"
+  ],
+  [
+   "Skin",
+   "Debug view",
+   "0"
+  ]
+ ],
+ "v14_reflection": [
+  [
+   "Style",
+   "Rendering style",
+   "Realistic"
+  ],
+  [
+   "Skin",
+   "Debug view",
+   "14"
+  ]
+ ],
+ "v13_colour": [
+  [
+   "Style",
+   "Rendering style",
+   "Realistic"
+  ],
+  [
+   "Skin",
+   "Debug view",
+   "13"
+  ]
+ ],
+ "anime": [
+  [
+   "Style",
+   "Rendering style",
+   "Anime"
+  ],
+  [
+   "Skin",
+   "Debug view",
+   "0"
+  ]
+ ]
+}

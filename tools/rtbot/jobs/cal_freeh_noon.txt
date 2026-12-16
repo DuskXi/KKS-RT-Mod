@@ -1,0 +1,12 @@
+# 校准（单独出图）：自由H，默认房间，白天（时段 1），忍冬，校内（第 4 号）；色卡 + 球 + 调试视图（白天室内偏暗偏橄榄的诊断）
+name=cal_freeh_noon
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+timezone=1
+shots=ring
+groupviews=left
+chart=1
+debugshot=default
+settle=10
+pershot=3

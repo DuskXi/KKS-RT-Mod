@@ -1,0 +1,18 @@
+# 主线（大世界）酒店外景泳池旁，白天（主要看水面反射）：六人（加忍冬、安洁莉娜），站在离玩家最近的池边、面朝水面
+name=04_pool
+mode=action
+map=0
+mapmatch=HotelOutside
+spawn=-53.95,0,-74.61
+cycle=Morning|Daytime|Evening|Night
+place=water
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+member=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png|4
+member=%CARDS%\飛霄v1.1(patreon).png|4
+member=%CARDS%\2026-10新增\Vulpisfoglia.png|4
+member=%CARDS%\2026-10新增\Koikatu_F_20260222124051149_安洁莉娜.png|4
+shots=group
+portraits=0|2|5
+settle=8
+pershot=3

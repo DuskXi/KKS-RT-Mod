@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../sdk/schema/kksrt-rules-1.schema.json
+#
+# 例子：同一个包的 YAML 写法（和 engawa.json 完全等价，装一个就够）。
+# 第一行让 VS Code 的 YAML 插件按 JSON Schema 补全和检查（路径相对这个文件）。
+
+kksrt: rules/1
+
+pack:
+  id: demo.engawa
+  name: 缘侧（YAML 写法）
+  version: 1.0.0
+
+groups:
+  - id: map-optics
+    rules:
+      - id: demo.engawa
+        label: "polished veranda boards"
+        when:
+          names: [engawa, roka]          # 缘侧、走廊
+          not: { names: [tatami] }       # 名字里同时有 tatami 的不算
+        set:
+          roughness: 0.45
+          metallic: 0
+          clearcoat: 0.3
+          clearcoatRoughness: 0.2

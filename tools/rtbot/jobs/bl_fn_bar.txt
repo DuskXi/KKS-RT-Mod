@@ -1,0 +1,11 @@
+# 0.10.14 眩光/泛光开关对比
+name=bl_fn_bar
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+map=7328
+timezone=3
+shots=default
+settle=10
+pershot=3
+sweep=Glare|Glare round bright light|false ; Glare|Share scattered|0.08

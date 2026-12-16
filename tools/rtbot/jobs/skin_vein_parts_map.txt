@@ -1,0 +1,14 @@
+# 皮肤线：新静脉部位的静脉图（调试视图 9）：乳房、手腕掌侧、手指背侧、脸（太阳穴、下眼睑）
+name=skin_vein_parts_map
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_bust02_L@0.4@-10@10|cf_s_bust01_L@0.45@-20@15|cf_s_wrist_L@0.35@15@20|cf_j_middle02_L@0.25@-80@30
+faceviews=front|left
+facedist=0.35
+set=Skin|Debug view|9

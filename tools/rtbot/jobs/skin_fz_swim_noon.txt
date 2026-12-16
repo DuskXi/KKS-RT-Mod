@@ -1,0 +1,11 @@
+# 皮肤线：桃子绒毛对比（自由H 泳装、中午）：默认（绒毛 0.3）/ 绒毛关 / 调试视图 5
+name=skin_fz_swim_noon
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=8
+holdeye=1
+sweep=Skin|Peach fuzz|0 ; Skin|Debug view|5

@@ -1,0 +1,11 @@
+# 皮肤线：口腔内部夜间检查（不该发亮）：自由H 夜，泳装，脸部正面特写，嘴张开 0.8
+name=skin_mo_swim_night
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+faceviews=front
+mouth=0.8

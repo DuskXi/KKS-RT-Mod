@@ -1,0 +1,22 @@
+# 皮肤线：大腿背光侧（腿部背光面的阴影台阶、受光面的条纹）：自由H 比基尼正午 / 夜晚，右大腿从外侧和后外侧（离墙远的一侧）
+name=skin_thigh_backlit_noon
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=2
+holdeye=1
+bodyviews=cf_s_thigh02_R@0.6@70@15|cf_s_thigh02_R@0.6@120@15|cf_s_leg02_R@0.6@100@10
+
+name=skin_thigh_backlit_night
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=3
+shots=default
+settle=10
+pershot=2
+holdeye=1
+bodyviews=cf_s_thigh02_R@0.6@70@15|cf_s_thigh02_R@0.6@120@15|cf_s_leg02_R@0.6@100@10

@@ -1,0 +1,10 @@
+# 阶段一普查：Free H mod 地图 7213（0.10.4）
+name=fm_night_sky
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+map=7213
+timezone=1
+shots=default
+settle=10
+pershot=3

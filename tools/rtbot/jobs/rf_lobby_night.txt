@@ -1,0 +1,15 @@
+# 大厅夜里混合 / 参考（同一曝光 holdeye，关体积光）：壁灯周围墙上的亮晕
+name=rf_lobby_night
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Night
+shots=default
+portraits=
+settle=12
+staybefore=12
+pershot=40
+holdeye=1
+set=Air|Light in the air (ray traced)|false
+sweep=Debug|Reference path tracing|true

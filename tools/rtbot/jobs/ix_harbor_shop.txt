@@ -1,0 +1,14 @@
+# 码头半开放商店（码头半开放商店没灯）：人物站在店铺地面中间
+name=ix_harbor_shop
+mode=action
+map=3
+mapmatch=
+near=o_ks_m03_shop00_00
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=10
+pershot=3
+views=front:-7,1.6,-13>-7,1.4,-22|inside:-7,1.6,-21>-7,1.2,-27|left:-13,1.6,-15>-12,1.4,-22

@@ -1,0 +1,16 @@
+# 阶段二头发：环境反射沿发丝（天使环）。民宿外景白天（树荫和天光），三人背面、侧面、正面；安洁莉娜双马尾、忍冬金长发、庄方宜黑长发
+name=hair_env
+mode=action
+map=1
+mapmatch=MinsyukuOutside
+spawn=1.61,0,-62.27
+door=19|18
+cycle=Daytime
+member=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png|4
+member=%CARDS%\2026-10新增\Koikatu_F_20260222124051149_安洁莉娜.png|4
+member=%CARDS%\2026-10新增\Vulpisfoglia.png|4
+shots=group
+portraits=0|1|2
+settle=8
+pershot=4
+staybefore=8

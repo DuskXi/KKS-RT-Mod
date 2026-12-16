@@ -1,0 +1,99 @@
+/* KKS RT Bridge console: one dark look (an instrument panel next to the game), a light one for daylight; colours as tokens */
+:root {
+  --bg: #0b1020;
+  --bg-elev: #111830;
+  --panel: rgba(22, 30, 56, 0.72);
+  --panel-solid: #161e38;
+  --line: rgba(148, 163, 214, 0.14);
+  --line-strong: rgba(148, 163, 214, 0.28);
+  --text: #e6eaf6;
+  --text-dim: #9aa4c4;
+  --text-faint: #6b7596;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --good: #34d399;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --shadow: 0 10px 30px rgba(3, 6, 18, 0.45);
+  --radius: 14px;
+  --radius-sm: 9px;
+  --mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+  --sans: 'Inter', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', 'PingFang SC', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg: #f3f5fb;
+    --bg-elev: #ffffff;
+    --panel: rgba(255, 255, 255, 0.85);
+    --panel-solid: #ffffff;
+    --line: rgba(30, 41, 79, 0.1);
+    --line-strong: rgba(30, 41, 79, 0.2);
+    --text: #141a33;
+    --text-dim: #4a5577;
+    --text-faint: #7d87a6;
+    --accent: #0284c7;
+    --accent-soft: rgba(2, 132, 199, 0.1);
+    --shadow: 0 8px 24px rgba(20, 30, 70, 0.08);
+    color-scheme: light;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: radial-gradient(1200px 700px at 85% -10%, rgba(56, 189, 248, 0.08), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(129, 140, 248, 0.07), transparent 60%), var(--bg);
+  color: var(--text);
+  font: 14px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+#app { height: 100%; }
+button, input, select { font: inherit; color: inherit; }
+::selection { background: var(--accent-soft); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+.panel-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 14px 16px 6px;
+}
+.panel-head h3 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--text-dim); }
+.panel-body { padding: 8px 16px 16px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.dim { color: var(--text-dim); }
+.faint { color: var(--text-faint); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 500; white-space: nowrap;
+}
+.chip.warn { background: rgba(251, 191, 36, 0.14); color: var(--warn); }
+.chip.bad { background: rgba(248, 113, 113, 0.14); color: var(--bad); }
+.chip.good { background: rgba(52, 211, 153, 0.14); color: var(--good); }
+
+.btn {
+  height: 32px; padding: 0 14px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong);
+  background: var(--bg-elev); cursor: pointer; transition: background 0.15s, border-color 0.15s; white-space: nowrap; flex: none;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: #04111d; border-color: transparent; font-weight: 600; }
+.btn.ghost { background: transparent; }
+.input {
+  height: 34px; padding: 0 12px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong);
+  background: var(--bg-elev); outline: none; min-width: 0;
+}
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+/* uPlot inside the dark panels */
+.u-legend { color: var(--text-dim); font-size: 12px; }
+.u-legend .u-marker { border-radius: 3px; }
+.uplot .u-axis { color: var(--text-faint); }

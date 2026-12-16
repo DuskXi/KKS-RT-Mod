@@ -1,0 +1,20 @@
+# 阶段二眼睛：眼白在阴影里比脸亮。庄方宜，自由H 傍晚 / 夜里（室内光从侧面来，脸有背光一侧），正脸 / 侧 35° 近景
+name=eye_eve
+mode=freeh
+heroine=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png
+outfit=1
+timezone=2
+shots=default
+settle=10
+pershot=3
+bodyviews=cf_j_head@0.45@0@5|cf_j_head@0.45@-40@5
+
+name=eye_night
+mode=freeh
+heroine=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png
+outfit=1
+timezone=3
+shots=default
+settle=10
+pershot=3
+bodyviews=cf_j_head@0.45@0@5|cf_j_head@0.45@-40@5

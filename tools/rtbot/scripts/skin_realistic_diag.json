@@ -1,0 +1,75 @@
+{
+ "common": [],
+ "realistic": [
+  [
+   "Style",
+   "Rendering style",
+   "Realistic"
+  ],
+  [
+   "Skin",
+   "Debug view",
+   "0"
+  ]
+ ],
+ "v13_colour": [
+  [
+   "Style",
+   "Rendering style",
+   "Realistic"
+  ],
+  [
+   "Skin",
+   "Debug view",
+   "13"
+  ]
+ ],
+ "v11_highlight": [
+  [
+   "Style",
+   "Rendering style",
+   "Realistic"
+  ],
+  [
+   "Skin",
+   "Debug view",
+   "11"
+  ]
+ ],
+ "v14_reflection": [
+  [
+   "Style",
+   "Rendering style",
+   "Realistic"
+  ],
+  [
+   "Skin",
+   "Debug view",
+   "14"
+  ]
+ ],
+ "v1_scattered": [
+  [
+   "Style",
+   "Rendering style",
+   "Realistic"
+  ],
+  [
+   "Skin",
+   "Debug view",
+   "1"
+  ]
+ ],
+ "anime": [
+  [
+   "Style",
+   "Rendering style",
+   "Anime"
+  ],
+  [
+   "Skin",
+   "Debug view",
+   "0"
+  ]
+ ]
+}

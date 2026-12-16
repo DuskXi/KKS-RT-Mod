@@ -1,0 +1,33 @@
+// 例子：同一个包的 JSON 写法（和 engawa.yaml 完全等价，装一个就够）。
+// 允许 // 和 /* */ 注释、最后一项后面的逗号；文本要用双引号。带注释的 JSON 用 .jsonc 扩展名，VS Code 不会报注释错误。
+// 编辑器补全：下面的 "$schema" 让 VS Code 按 JSON Schema 补全和检查（路径相对这个文件）；以 $ 开头的键桥接插件不管。
+{
+  "$schema": "../../../../sdk/schema/kksrt-rules-1.schema.json",
+  "kksrt": "rules/1",
+  "pack": {
+    "id": "demo.engawa",
+    "name": "缘侧（JSON 写法）",
+    "version": "1.0.0",
+  },
+  "groups": [
+    {
+      "id": "map-optics",
+      "rules": [
+        {
+          "id": "demo.engawa",
+          "label": "polished veranda boards",
+          "when": {
+            "names": ["engawa", "roka"],      // 缘侧、走廊
+            "not": { "names": ["tatami"] },   // 名字里同时有 tatami 的不算
+          },
+          "set": {
+            "roughness": 0.45,
+            "metallic": 0,
+            "clearcoat": 0.3,
+            "clearcoatRoughness": 0.2,
+          },
+        },
+      ],
+    },
+  ],
+}

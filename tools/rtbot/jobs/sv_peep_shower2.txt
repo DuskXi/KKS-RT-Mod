@@ -1,0 +1,14 @@
+# 阶段一普查第二批（0.9.95，机器人 0.6.29）
+name=sv_peep_shower2
+mode=action
+map=15
+mapmatch=
+near=o_ks_r04_floor01nozoki
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=10
+pershot=4
+staybefore=8

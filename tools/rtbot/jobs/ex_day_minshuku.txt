@@ -1,0 +1,15 @@
+# 人眼适应（0.9.87）：白天户外基准，民宿门口
+name=ex_day_minshuku
+mode=action
+map=1
+mapmatch=MinsyukuOutside
+spawn=1.61,0,-62.27
+door=19|18
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=group
+groupviews=front
+portraits=
+settle=8
+pershot=3

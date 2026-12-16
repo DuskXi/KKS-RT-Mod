@@ -1,0 +1,13 @@
+# 0.10.30 发光面挪进直射：开 / 关（关 = 回到间接光）+ 计时
+name=ml_bar
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+map=7328
+timezone=3
+shots=default
+settle=10
+pershot=3
+sweep=Indirect light|Lights beyond four: direct|false
+timing=8
+timingsweep=Indirect light|Lights beyond four: direct|true|false|true

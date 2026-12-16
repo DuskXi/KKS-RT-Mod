@@ -1,0 +1,98 @@
+diff --git a/managed/RtBridgePlugin.cs b/managed/RtBridgePlugin.cs
+index 929ec06..352f107 100644
+--- a/managed/RtBridgePlugin.cs
++++ b/managed/RtBridgePlugin.cs
+@@ -30,7 +30,7 @@ namespace KKSRTBridge
+     public class RtBridgePlugin : BaseUnityPlugin
+     {
+         public const string GUID = "kks.rtbridge";
+-        public const string Version = "0.10.74";
++        public const string Version = "0.10.75";
+ 
+         // must match RenderEvent / BridgeState in RTBridge.cpp
+         private const int EventInit = 1, EventFrame = 2, EventShutdown = 3;
+@@ -836,6 +836,10 @@ namespace KKSRTBridge
+             _hairEnvFibre = Config.Bind("Unified lighting", "Hair reflects along its fibres", true,
+                 "0.10.66: hair whose fibres' direction is known mirrors the light around as fibres do (along a cone round each " +
+                 "fibre: the sky lands as a band across the hair), not about the card's normal (a broad sheen).");
++            _hairSpread = Config.Bind("Unified lighting", "Hair light spread through the lock", true,
++                "0.10.75: the light a backlit lock of hair lets through has crossed several of its fibres and spreads as it goes " +
++                "(dual scattering, Zinke 2008): hair glows with the sun behind it at more angles than one fibre's narrow cone. " +
++                "Off: one fibre's cone (only curls and the crown light up against a low sun).");
+             _specularAA = Config.Bind("Unified lighting", "Highlights filtered over the pixel", true,
+                 "0.10.72: clothes, metal and other non-skin highlights widened by how much the surface turns within a pixel, as a " +
+                 "camera's pixel averages the facets it covers: no sparkle on fine normal maps (a gold swimsuit). Skin has its own.");
+@@ -1140,6 +1144,7 @@ namespace KKSRTBridge
+                 Shader.SetGlobalFloat(HairStrandsId, _hairStrands.Value); // 0.10.58
+                 Shader.SetGlobalFloat(HairEnvFibreId, _hairEnvFibre.Value ? 1f : 0f); // 0.10.66
+                 Shader.SetGlobalFloat(SpecularAAId, _specularAA.Value ? 1f : 0f); // 0.10.72
++                Shader.SetGlobalFloat(HairSpreadId, _hairSpread.Value ? 1f : 0f); // 0.10.75
+                 Native.RTB_SetReflections(_reflections.Value ? 1 : 0, _reflLeast.Value, _reflSky.Value, _reflFrames.Value);
+                 Native.RTB_SetOpacityMicromaps(_opacityMicromaps.Value ? 1 : 0); // 0.9.78
+                 Native.RTB_SetDepthRowsOverride(_depthRowsOverride.Value); // 0.9.88 debug
+@@ -2041,6 +2046,8 @@ namespace KKSRTBridge
+         private ConfigEntry<bool> _hairEnvFibre; // 0.10.66
+         private static readonly int HairStrandsId = Shader.PropertyToID("_KKSU_HairStrands");
+         private static readonly int HairEnvFibreId = Shader.PropertyToID("_KKSU_HairEnvFibre"); // 0.10.66
++        private ConfigEntry<bool> _hairSpread; // 0.10.75
++        private static readonly int HairSpreadId = Shader.PropertyToID("_KKSU_HairSpread"); // 0.10.75
+         private ConfigEntry<bool> _specularAA; // 0.10.72
+         private static readonly int SpecularAAId = Shader.PropertyToID("_KKSU_SpecAA"); // 0.10.72
+         private SkinScattering _skinScatter; // stage 2 (the skin line): the skin's subsurface scattering
+diff --git a/unity/KKSUnified/Assets/KKSUnified/Shaders/KKSUnified.cginc b/unity/KKSUnified/Assets/KKSUnified/Shaders/KKSUnified.cginc
+index 2f98d43..aa8717c 100644
+--- a/unity/KKSUnified/Assets/KKSUnified/Shaders/KKSUnified.cginc
++++ b/unity/KKSUnified/Assets/KKSUnified/Shaders/KKSUnified.cginc
+@@ -28,6 +28,7 @@ float4 _KKSU_Sheen;
+ 
+ // 0.10.66: 1 = hair with its fibres' direction mirrors the light around along its fibres (KKSU_ShadePhysical)
+ float _KKSU_HairEnvFibre;
++float _KKSU_HairSpread; // 0.10.75: KKSU_HairSpecular's TT widened by the lock it crosses (RtBridgePlugin: Hair light spread through the lock)
+ float _KKSU_SpecAA; // 0.10.72: KKSU_SpecularAA on (RtBridgePlugin: Highlights filtered over the pixel)
+ 
+ // 0.9.10: the ray-traced reflections (the bridge's, as the room reads them): rgb, a = how much of it there is
+@@ -473,7 +474,8 @@ float KKSU_HairGauss(float beta, float x)
+ // Koikatsu hair card is a lock of many fibres, not one: the light one fibre passes forward still has the rest of the
+ // lock to cross (the rays take the same share for each card they pass, HairTransmission). At one fibre's strength a
+ // sheet of blonde hair against a low sun shone at three times a sunlit white wall, flat white (renders\20261102_120353)
+-float3 KKSU_HairSpecular(float3 T, float3 n, float3 v, float3 l, float3 albedo, float beta, float lockThrough)
++// ttWidth (0.10.75): the TT lobe's longitudinal width; one fibre's is half the R lobe's, wider for a lock (KKSU_ShadePhysical)
++float3 KKSU_HairSpecular(float3 T, float3 n, float3 v, float3 l, float3 albedo, float beta, float lockThrough, float ttWidth)
+ {
+     T = T - n * dot(n, T);
+     float tl = dot(T, T);
+@@ -501,7 +503,7 @@ float3 KKSU_HairSpecular(float3 T, float3 n, float3 v, float3 l, float3 albedo,
+     float h = cosHalfPhi * (1.0 + a * (0.6 - 0.8 * cosPhi));
+     float fTT = KKSU_HairFresnel(cosD * sqrt(saturate(1.0 - h * h)));
+     float3 tTT = pow(max(albedo, 1e-3), 0.5 * sqrt(saturate(1.0 - h * h * a * a)) / max(cosD, 1e-3));
+-    s += KKSU_HairGauss(0.5 * beta, thetaH - alphaTT) * exp(-3.65 * cosPhi - 3.98) * (1.0 - fTT) * (1.0 - fTT) * tTT * lockThrough;
++    s += KKSU_HairGauss(ttWidth, thetaH - alphaTT) * exp(-3.65 * cosPhi - 3.98) * (1.0 - fTT) * (1.0 - fTT) * tTT * lockThrough;
+     // TRT: back out after one reflection inside, coloured, wider
+     float fTRT = KKSU_HairFresnel(0.5 * cosD);
+     float3 tTRT = pow(max(albedo, 1e-3), 0.8 / max(cosD, 1e-3));
+@@ -622,6 +624,16 @@ float3 KKSU_ShadePhysical(KKSUSurface s, int c, bool face)
+     float hairBeta = lerp(0.04, 0.30, perceptual);
+     // 0.10.61: how much of the light a lock lets through (as the rays take it per card, RtBridgePlugin.HairTransmission)
+     float hairLock = clamp(0.15 + 0.45 * dot(saturate(s.albedo), float3(0.2126, 0.7152, 0.0722)), 0.15, 0.55);
++    // 0.10.75: the light a backlit lock sends on to the camera has crossed several of its fibres, and each turned it by the
++    // TT lobe's own width: forward scattering spreads as a sum of variances (Zinke, Yuksel, Weber, Klein 2008, "Dual
++    // Scattering Approximation for Fast Multiple Scattering in Hair": sigma_f^2 = n beta_f^2). n: the lock's transmission
++    // over one fibre's straight through (Fresnel in and out, its colour once: as KKSU_HairSpecular's TT at h = 0), about 1 for
++    // black hair, 2 brown-blonde, 3 platinum. One fibre's 5-degree TT lobe left an evening backlight (sun 20 degrees up, hair
++    // hanging, camera level) a few percent of its light: only curls and the crown lit (renders\20261103_064438 haze_sunset2)
++    float hairLum = dot(saturate(s.albedo), float3(0.2126, 0.7152, 0.0722));
++    float hairFibreThrough = min(0.909 * sqrt(max(hairLum, 1e-3)), 0.95);
++    float hairCrossed = _KKSU_HairSpread > 0.5 ? clamp(log(hairLock) / log(hairFibreThrough), 0.0, 4.0) : 0.0;
++    float hairTTWidth = 0.5 * hairBeta * sqrt(1.0 + hairCrossed);
+     // 0.10.59: cloth's fibre sheen (KKSUCloth.cginc), as the rule packs give it; none where the card draws a glossy finish
+     // (KK metal: satin, latex) or metal
+     float clothSheen = !skin && c != KKSU_CLASS_HAIR ? saturate(_KKSU_Sheen.x) * (1.0 - saturate(max(metal, s.sheen))) : 0.0;
+@@ -661,7 +673,7 @@ float3 KKSU_ShadePhysical(KKSUSurface s, int c, bool face)
+         direct += lj * saturate(-nl) * through * vj;
+         // 0.10.58: hair with its fibres' direction scatters as fibres do (KKSU_HairSpecular), not as a smooth plastic card
+         if (hairFibres)
+-            highlight += lj * vj * KKSU_HairSpecular(s.hairTangent, n, v, toJ, s.albedo, hairBeta, hairLock);
++            highlight += lj * vj * KKSU_HairSpecular(s.hairTangent, n, v, toJ, s.albedo, hairBeta, hairLock, hairTTWidth);
+         else
+             highlight += lj * vj * (skinSpecular ? KKSU_SkinSpecular(nSpec, v, toJ, roughness, f0, s.skinRegion) : KKSU_SpecularGGX(nSpec, v, toJ, specRoughness, f0));
+         if (fuzzWeight > 0.0)

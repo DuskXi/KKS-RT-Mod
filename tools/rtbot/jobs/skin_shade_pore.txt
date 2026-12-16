@@ -1,0 +1,12 @@
+# 皮肤线：背光面的解析力（“间接光也在皮下散射”关 / 开）和脸颊毛孔近景：自由H 比基尼正午，脸颊特写、上臂和背部从几个方向（总有在阴影里的）
+name=skin_shade_pore
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=2
+holdeye=1
+bodyviews=cf_J_CheekUp_L@0.15@-35@5|cf_J_CheekUp_L@0.22@-110@0|cf_s_arm02_L@0.45@60@10|cf_s_arm02_L@0.45@150@10|cf_s_spine02@0.6@180@0
+sweep=Skin|Scatter the light around|false|true

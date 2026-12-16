@@ -1,0 +1,12 @@
+# 皮肤线 对比：皮肤改进全部关闭（回到原来的替代做法），自由H 泳装 noon，全身 + 脸部正面
+name=skin_cmp_swim_noon_off
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+faceviews=front
+set=Skin|Subsurface scattering|false ; Skin|Two-lobe specular|false ; Skin|Light through thin skin|false ; Skin|Peach fuzz|0 ; Skin|Gather rough skin reflection|false ; Skin|Pore detail|0

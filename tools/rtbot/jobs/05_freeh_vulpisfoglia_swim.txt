@@ -1,0 +1,9 @@
+# 自由H，默认房间，夜，忍冬，泳装（第 1 套：金属光泽胸衣的镜面反射）
+name=05_freeh_vulpisfoglia_swim
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+shots=ring
+settle=10
+pershot=3
+debugshot=default

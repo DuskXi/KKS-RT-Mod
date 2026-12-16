@@ -1,0 +1,16 @@
+# 0.10.15 ReSTIR GI 对比
+name=pf_restir_room
+mode=action
+map=18
+mapmatch=
+door=0
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=10
+pershot=3
+staybefore=8
+timing=8
+timingsweep=Indirect light|Reuse samples (ReSTIR GI)|true|false|true

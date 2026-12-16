@@ -1,0 +1,13 @@
+# 0.10.59 阶段二衣服：庄方宜 01[F] 第 4 号服装（校内）全腿，调试视图：4 反射、5 红金属 / 绿 KK 亮面 / 蓝类别、14 漫反射颜色
+name=sheer_dbg
+mode=freeh
+heroine=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png
+outfit=4
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_j_hips@1.5@20@5
+debugshot=*
+debugviews=4,5,14

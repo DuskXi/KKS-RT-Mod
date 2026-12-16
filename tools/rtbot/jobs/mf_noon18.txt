@@ -1,0 +1,12 @@
+# 0.10.57 第 4 盏以后的灯 / 发光面的滤波半径（房间）3.5 / 2 / 1.25 对参考：正午日式房间（纸门是主光），墙面噪点
+name=mf_noon18
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=25
+holdeye=1
+outfit=1
+timezone=1
+map=18
+sweep=Indirect light|Lights beyond four: filter radius (room)|2|1.25 ; Debug|Reference path tracing|true

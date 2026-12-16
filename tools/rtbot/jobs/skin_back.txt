@@ -1,0 +1,12 @@
+# 皮肤线：背面的皮肤观察（背中、肩胛、臀、大腿后侧：比基尼不挡）：自由H 比基尼正午，Vulpisfoglia；普通画面和调试视图 10（光滑度）
+name=skin_back
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_spine02@0.55@180@10|cf_s_shoulder02_L@0.4@150@20|cf_s_siri_L@0.5@165@0|cf_s_thigh02_L@0.5@170@5
+sweep=Skin|Debug view|0|10

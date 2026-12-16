@@ -1,0 +1,22 @@
+# 0.10.74 黑块排查：只切游戏屏幕空间遮蔽开关、不固定曝光，民宿白天合影和肖像（对照 20261103_052726 的 03_minshuku_Daytime）
+# 主线（大世界）民宿外景，白天：祀（校内 = 第 4 号）、黍 Shu[F]（浴衣 = 第 3 号）、庄方宜 01[F]（校内）、飞霄（校内）、忍冬、安洁莉娜（校内）
+# 读最新存档、在内存里清空女主名单（文件不变、存档函数被跳过），玩家直接放到民宿外景、白天；四人站在通往民宿室内的门前、背对房子
+name=fx_minshuku4
+mode=action
+map=1
+mapmatch=MinsyukuOutside
+spawn=1.61,0,-62.27
+door=19|18
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+member=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png|4
+member=%CARDS%\飛霄v1.1(patreon).png|4
+member=%CARDS%\2026-10新增\Vulpisfoglia.png|4
+member=%CARDS%\2026-10新增\Koikatu_F_20260222124051149_安洁莉娜.png|4
+shots=group
+portraits=0|5
+groupviews=front
+sweep=Ambient occlusion|Turn off screen-space AO|false
+settle=8
+pershot=3

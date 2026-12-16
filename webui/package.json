@@ -1,0 +1,21 @@
+{
+  "name": "kksrt-webui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "KKS RT Bridge's local web controller (docs/release/发布计划.md §4). Built into dist\\, shipped in the plugin's webui\\ folder.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "uplot": "1.6.31",
+    "vue": "3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "5.2.1",
+    "vite": "5.4.11"
+  }
+}

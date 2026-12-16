@@ -1,0 +1,14 @@
+# 液体线对照（2026-11-03）：潮吹的细水柱在游戏里画成白色拉丝，宿主里透明。同一镜头关掉光追反射（Reflections|Ray-traced
+# reflections false）再播一次潮吹（编号 2），看白色是否来自反射（反射默认按 24 帧累积，移动的细水柱会拖出亮纹）。
+name=skin_h_liquids_norefl
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=1.2
+holdeye=1
+set=Reflections|Ray-traced reflections|false
+bodyviews=cf_j_kokan@0.9@90@0|cf_j_foot_L@1.0@20@40
+sweep=Skin|H liquids test particle|2

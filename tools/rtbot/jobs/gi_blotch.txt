@@ -1,0 +1,14 @@
+# 阶段 1：皮肤线报的脸部近景斑驳（淡青 / 粉大块，时有时无；kks_bridge_skin_sss\renders\20261102_102232 嘴部 0.15 m）。
+# 同一机位连拍：第一张在镜头切换后 3 秒，_again 再等一轮；间接光（1）、第 4 盏以后的灯（18）、反射（4）
+name=gi_blotch
+mode=freeh
+heroine=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_J_MouthMove@0.15@-35@5|cf_J_MouthMove@0.25@20@5
+debugshot=*
+debugviews=1,18,4

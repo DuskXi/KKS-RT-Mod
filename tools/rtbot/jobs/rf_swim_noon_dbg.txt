@@ -1,0 +1,12 @@
+# 正午日式房间：调试视图 1（间接光）、18（多光源直射，人物按自己法线取用）
+name=rf_swim_noon_dbg
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=12
+holdeye=1
+outfit=1
+timezone=1
+debugshot=default
+debugviews=1,18

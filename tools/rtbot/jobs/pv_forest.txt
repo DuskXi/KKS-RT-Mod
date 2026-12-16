@@ -1,0 +1,16 @@
+# 0.10.18 森林 画面检查
+name=pv_forest
+mode=action
+map=5
+mapmatch=
+door=0
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=8
+pershot=3
+sweep=Indirect light|Probe volume (every bounce)|false
+debugshot=*
+debugviews=1

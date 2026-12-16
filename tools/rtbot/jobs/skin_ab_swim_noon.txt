@@ -1,0 +1,12 @@
+# 皮肤线 里程碑 1 A/B：次表面散射 开（默认）/ 关 / 调试视图 2（用上扩散光的地方）/ 调试视图 1（扩散光本身）；另拍间接光、反射调试视图
+name=skin_ab_swim_noon
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=8
+sweep=Skin|Subsurface scattering|false ; Skin|Debug view|2 ; Skin|Debug view|1
+debugshot=default
+debugviews=1,4

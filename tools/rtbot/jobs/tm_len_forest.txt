@@ -1,0 +1,13 @@
+# 0.10.32 候选：室外间接光射程 12 → 30 米的开销（自然公园森林，最重的室外场景）；6 = 室外 12 米，30 = 30 米
+name=tm_len_forest
+mode=action
+map=5
+mapmatch=
+door=0
+cycle=Daytime
+shots=default
+portraits=
+settle=8
+pershot=3
+timing=8
+timingsweep=Indirect light|Ray length|6|30|6|30

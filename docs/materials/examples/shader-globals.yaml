@@ -1,0 +1,31 @@
+kksrt: rules/1.2
+
+# 着色器全局量（rules/1.2，见 docs/materials/着色器自定义.md）：不重新编译着色器包、也不写代码，按场景改桥设置的着色器参数。
+# 名字和含义查 docs/materials/着色器参数手册.md。桥每帧先设自己的值，这里的在它之后设，所以盖过它；条件不满足时桥的值回来。
+
+pack:
+  id: example.shader-globals
+  name: 着色器全局量的例子
+  version: 0.1.0
+  authors: [KKS RT Bridge]
+
+shaderGlobals:
+  # 1. 浮点量：发丝增强的强度处处减半（同 [Unified lighting] Hair strands = 0.5，但随包分发，不动玩家的设置）
+  - id: example.softer-hair-strands
+    label: 发丝淡一些
+    name: _KKSU_HairStrands
+    value: 0.5
+
+  # 2. 向量的一个分量：夜里色调曲线前的对比度高一点（_KKSU_FilmLook 的 y），曝光（x）照桥算的
+  - id: example.night-contrast
+    label: 夜里对比度 1.4
+    when: { night: true }
+    name: _KKSU_FilmLook
+    y: 1.4
+
+  # 3. 只在一张地图：眼睛反光关掉（_KKSU_EyeGlint，0 = 没有）
+  - id: example.no-catchlight-aquarium
+    label: 水族馆外面眼睛不反光
+    when: { mapNo: 7, mapAsset: AquariumOutside }
+    name: _KKSU_EyeGlint
+    value: 0

@@ -1,0 +1,15 @@
+# 0.10.72 阴影开销：公园白天，从 12 m 高的 wideback 往下看树冠和小路（叶隙光斑多的地方），量 10 s 各光追通道的 GPU 时间
+name=tm_dapple
+mode=action
+map=5
+mapmatch=
+door=2
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+shots=group
+groupviews=wideback
+portraits=
+settle=8
+pershot=4
+staybefore=8
+timing=10

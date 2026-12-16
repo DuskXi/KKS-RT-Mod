@@ -1,0 +1,329 @@
+{
+ "common": [
+  [
+   "Unified shading",
+   "Face: flatten shading",
+   "0"
+  ],
+  [
+   "Unified shading",
+   "Face: keep cast shadows off",
+   "0"
+  ]
+ ],
+ "1": {
+  "deep0": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "0.8"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.8"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "0"
+   ]
+  ],
+  "deep1": [
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "1"
+   ]
+  ],
+  "deep2": [
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ]
+  ]
+ },
+ "2": {
+  "deep0": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "0.7"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1.8"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-25"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "0.15"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.55"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.6"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "0"
+   ]
+  ],
+  "deep1": [
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "1"
+   ]
+  ],
+  "deep2": [
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ]
+  ]
+ },
+ "3": {
+  "deep0": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "0.9"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "2.4"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-35"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "2.5"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.95"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "0"
+   ]
+  ],
+  "deep1": [
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "1"
+   ]
+  ],
+  "deep2": [
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ]
+  ]
+ },
+ "4": {
+  "deep0": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "0.8"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.8"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "0"
+   ]
+  ],
+  "deep1": [
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "1"
+   ]
+  ],
+  "deep2": [
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ]
+  ]
+ },
+ "5": {
+  "deep0": [
+   [
+    "Skin",
+    "Skin reflectance scale",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour saturation",
+    "1"
+   ],
+   [
+    "Skin",
+    "Skin colour hue shift",
+    "-40"
+   ],
+   [
+    "Skin",
+    "Scattering distance scale",
+    "3"
+   ],
+   [
+    "Skin",
+    "Skin surface film",
+    "0.8"
+   ],
+   [
+    "Skin",
+    "Skin surface film smoothness",
+    "0.8"
+   ],
+   [
+    "Skin",
+    "Peach fuzz",
+    "0.3"
+   ],
+   [
+    "Skin",
+    "Drawn shade colour",
+    "1.5"
+   ],
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "0"
+   ]
+  ],
+  "deep1": [
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "1"
+   ]
+  ],
+  "deep2": [
+   [
+    "Skin",
+    "Deep tissue scattering",
+    "2"
+   ]
+  ]
+ }
+}

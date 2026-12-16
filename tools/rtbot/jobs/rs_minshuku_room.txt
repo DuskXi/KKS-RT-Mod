@@ -1,0 +1,17 @@
+# 0.10.15 ReSTIR GI 对比
+name=rs_minshuku_room
+mode=action
+map=18
+mapmatch=
+door=0
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=10
+pershot=3
+staybefore=8
+sweep=Indirect light|Reuse samples (ReSTIR GI)|false ; Indirect light|Rays per texel|2|1
+debugshot=*
+debugviews=1

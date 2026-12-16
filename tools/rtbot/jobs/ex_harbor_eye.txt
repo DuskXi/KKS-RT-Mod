@@ -1,0 +1,15 @@
+# 人眼适应（0.9.87）：码头街上 → 镜头切进食堂，连拍 10 秒看适应过程
+name=ex_harbor_eye
+mode=action
+map=3
+mapmatch=
+near=o_ks_m03_syoku00f
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+views=street:2,1.6,-15>-4.7,1.3,-5|diner:-4.7,1.5,-9.8>-4.7,1.2,0
+burst=diner
+portraits=
+settle=10
+pershot=4

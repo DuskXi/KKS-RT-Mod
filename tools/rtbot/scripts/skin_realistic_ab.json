@@ -1,0 +1,51 @@
+{
+ "common": [],
+ "1": {
+  "realistic": [
+   [
+    "Style",
+    "Rendering style",
+    "Realistic"
+   ]
+  ],
+  "anime": [
+   [
+    "Style",
+    "Rendering style",
+    "Anime"
+   ]
+  ]
+ },
+ "3d": {
+  "realistic": [
+   [
+    "Style",
+    "Rendering style",
+    "Realistic"
+   ]
+  ],
+  "anime": [
+   [
+    "Style",
+    "Rendering style",
+    "Anime"
+   ]
+  ]
+ },
+ "b": {
+  "realistic": [
+   [
+    "Style",
+    "Rendering style",
+    "Realistic"
+   ]
+  ],
+  "anime": [
+   [
+    "Style",
+    "Rendering style",
+    "Anime"
+   ]
+  ]
+ }
+}

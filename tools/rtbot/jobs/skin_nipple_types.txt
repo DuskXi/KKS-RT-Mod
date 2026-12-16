@@ -1,0 +1,17 @@
+# 皮肤线（2026-11-03）：乳头 / 乳晕类型普查（类型采样多一点，多用例子观察；修通用算法，不按类型补丁）。bot 0.6.52 的
+# sweep=Chara|Nipple type|all：游戏列表 mt_nip 里的每一种（含 mod 的）依次换到她身上，每种拍一张，贴图存成 nipple_<id>_<名字>.png。
+# 庄方宜（白皮肤，凸出型身体网格）正午站姿正面；乳头近景正面、侧上方掠射光（凹凸最明显）、半身（乳晕整体）
+name=skin_nipple_types_zfy
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\庄方宜\庄方宜01[F].png
+outfit=1
+nude=1
+timezone=1
+shots=bodyonly
+settle=8
+pershot=1
+holdeye=1
+pose=aibu/0
+set=Skin|Debug view|0
+bodyviews=cf_s_bust02_L@0.18@-15@10|cf_s_bust02_L@0.22@-55@25|cf_j_spine03@0.5@0@5
+sweep=Chara|Nipple type|all

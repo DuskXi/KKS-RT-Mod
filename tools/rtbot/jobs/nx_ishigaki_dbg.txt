@@ -1,0 +1,14 @@
+# 夜景普查（0.9.76 后）：各室外地图夜里有哪些灯、有没有关在屋里的灯
+name=nx_ishigaki_dbg
+mode=action
+map=8
+mapmatch=
+door=0
+cycle=Night
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+debugshot=default
+portraits=
+settle=8
+pershot=3

@@ -1,0 +1,641 @@
+# 皮下浅静脉（皮肤线，阶段 2）：一套通用的解剖模型，打开 [Skin] Visible veins 就能看到最常见的静脉效果。
+# 基准人群：东亚年轻女性（KKS 的角色；2026-11-02 定）。
+#
+# 主干的走向在解剖学上稳定（手背静脉网、头静脉、贵要静脉、肘正中静脉、大隐 / 小隐静脉……），细节因人而异：
+# 插件按角色卡给每个角色一套自己的静脉（同一张卡每次一样，左右手不一样）：沿主干的走向弯曲（tortuosity），
+# 远端细、近心端粗，管径和深浅沿途起伏（时隐时现），随机长出斜向的小分支（branches），同一个网（network）里相邻的
+# 静脉之间有几条斜向吻合；手背按分型（skinVeinPatterns：弓形、网状、孤立型）按出现率给每只手抽一种。
+#
+# 每条静脉是一串点：在某根骨骼上（或两根骨骼之间 t 处），朝肢体的某一侧（side：[前, 上, 外]，按身体坐标；
+# KKS 的绑定姿势是 T 形、掌心朝下：手臂上“前”是拇指那侧，“上”是手背 / 上臂外侧，“下”是掌面 / 上臂内侧；
+# 腿竖直，“外”是离开身体中线，负的“外”是腿内侧）。插件在绑定姿势下把这些点贴到皮肤表面（SkinBodyMask.cs），
+# 左右各画一条（骨骼名不带 _L / _R；中线骨骼按镜像）。路径按血流方向写：从远端到近心端。
+#
+# diameter 直径、depth 中心离表面的深度（毫米）决定它多粗、多模糊、多偏青：着色时按每种颜色的光下到这个深度再回来的
+# 比例扣除反射（红光走得最深、扣得最多：静脉看起来偏青蓝；扩散近似按 Jensen et al. 2001）。
+# 能否看见几乎只由深度决定。人体实测（日本年轻女性，以女性为主，约 21 岁、BMI 约 21，超声）：头静脉深 1.54 ± 0.54 mm、
+# 粗 2.88；贵要静脉 1.61 / 2.82；肘正中静脉 1.91 / 3.51；深于约 1.89 mm 就看不见。标“实测”的取这组；其余是估计。strength 是它相对其他静脉的显著程度；各部位的可见度在 skin-regions.yaml 的 veins 字段。
+
+kksrt: rules/1
+
+profiles:
+  skinVeinPatterns:
+    hand.network:
+      label: 手背：网状
+      network: hand
+      pattern: network
+      weight: 0.55
+      connections: [1, 3]
+      doc: 掌背静脉之间多条斜向吻合，连成不规则的网，没有一条完整的弓。中文解剖学描述“多数呈立体网状，少数弓状”；
+        东亚女性的分型比例没有找到实测数据，权重是估计。
+    hand.arcuate:
+      label: 手背：弓形
+      network: hand
+      pattern: arcuate
+      weight: 0.3
+      connections: [0, 1]
+      doc: 一条横过手背中部的静脉弓收集各掌背静脉，两端接头静脉、贵要静脉（欧洲、土耳其等人群里最常见的型；
+        解剖学研究里手背静脉分出多种型，频率随性别、族群不同）。权重是估计。
+    hand.isolated:
+      label: 手背：孤立型
+      network: hand
+      pattern: isolated
+      weight: 0.15
+      connections: [0, 0]
+      doc: 掌背静脉各自走向腕部，彼此不相连、没有弓。权重是估计。
+    breast.transverse:
+      label: 乳房：横向型
+      network: breast
+      pattern: transverse
+      weight: 0.7
+      connections: [0, 1]   # 2026-12-15：原 [2, 4] x 每对相邻静脉，十几条静脉之间成了一张网，乳房外侧像淤青。估计
+      connectionReach: 25
+      doc: 浅静脉以横向为主（向内走向胸骨、向外走向腋窝），解剖学上更常见。权重是估计。
+    breast.longitudinal:
+      label: 乳房：纵向型
+      network: breast
+      pattern: longitudinal
+      weight: 0.3
+      connections: [0, 1]   # 2026-12-15：原 [2, 4] x 每对相邻静脉，十几条静脉之间成了一张网，乳房外侧像淤青。估计
+      connectionReach: 25
+      doc: 浅静脉以纵向为主，向上走向锁骨方向。权重是估计。
+    arm.default:
+      label: 前臂、肘部
+      network: arm
+      pattern: default
+      weight: 1
+      connections: [0, 2]
+      doc: 前臂浅静脉之间偶有斜向交通支（肘窝的 M 形、N 形等变异很多）。
+
+  skinVeins:
+    # ---- 手背（网 hand）
+    hand.metacarpal.1:
+      label: 掌背静脉（食指、中指之间）
+      network: hand
+      patterns: [arcuate, network]
+      path:
+        - { bone: cf_j_index01, toward: cf_j_middle01, t: 0.5, side: [0, 1, 0] }
+        - { bone: cf_j_middle01, toward: cf_s_wrist, t: 0.5, side: [0, 1, 0] }
+      diameter: 1.8
+      depth: 0.8
+      strength: 1.1
+      tortuosity: 1.6
+      branches: 1.5
+      doc: 掌背静脉在掌骨之间，从指缝（接手指背侧的指背静脉）向近端走，汇入手背的静脉网 / 弓。手背皮薄、脂肪少，
+        是年轻女性身上最常见的可见静脉。深度是估计。
+    hand.metacarpal.2:
+      label: 掌背静脉（中指、无名指之间）
+      network: hand
+      patterns: [arcuate, network]
+      path:
+        - { bone: cf_j_middle01, toward: cf_j_ring01, t: 0.5, side: [0, 1, 0] }
+        - { bone: cf_j_ring01, toward: cf_s_wrist, t: 0.5, side: [0, 1, 0] }
+      diameter: 1.8
+      depth: 0.8
+      strength: 1.1
+      tortuosity: 1.6
+      branches: 1.5
+    hand.metacarpal.3:
+      label: 掌背静脉（无名指、小指之间）
+      network: hand
+      patterns: [arcuate, network]
+      path:
+        - { bone: cf_j_ring01, toward: cf_j_little01, t: 0.5, side: [0, 1, 0] }
+        - { bone: cf_j_little01, toward: cf_s_wrist, t: 0.52, side: [-0.1, 1, 0] }
+      diameter: 1.6
+      depth: 0.8
+      strength: 1.0
+      tortuosity: 1.6
+      branches: 1.5
+    hand.dorsalArch:
+      label: 手背静脉弓
+      network: hand
+      patterns: [arcuate, network]
+      path:
+        - { bone: cf_j_index01, toward: cf_s_wrist, t: 0.55, side: [0.15, 1, 0] }
+        - { bone: cf_j_middle01, toward: cf_s_wrist, t: 0.5, side: [0, 1, 0] }
+        - { bone: cf_j_ring01, toward: cf_s_wrist, t: 0.5, side: [0, 1, 0] }
+        - { bone: cf_j_little01, toward: cf_s_wrist, t: 0.52, side: [-0.15, 1, 0] }
+      diameter: 2.0
+      depth: 0.9
+      strength: 0.9
+      tortuosity: 2.0
+      branches: 1.0
+      doc: 横过手背中部、收集各掌背静脉；拇指一端延续为头静脉，小指一端延续为贵要静脉。网状型里它被吻合支打散成不规则的网。
+    hand.isolated.1:
+      label: 掌背静脉（孤立型，桡侧）
+      network: hand
+      patterns: [isolated]
+      path:
+        - { bone: cf_j_index01, toward: cf_j_middle01, t: 0.5, side: [0, 1, 0] }
+        - { bone: cf_j_index01, toward: cf_s_wrist, t: 0.6, side: [0.2, 1, 0] }
+        - { bone: cf_s_wrist, side: [0.6, 0.8, 0] }
+      diameter: 1.8
+      depth: 0.8
+      strength: 1.1
+      tortuosity: 1.8
+      branches: 1.5
+      doc: 孤立型：各掌背静脉不连成弓，分别走向腕部；桡侧这条汇入头静脉。
+    hand.isolated.2:
+      label: 掌背静脉（孤立型，中间）
+      network: hand
+      patterns: [isolated]
+      path:
+        - { bone: cf_j_middle01, toward: cf_j_ring01, t: 0.5, side: [0, 1, 0] }
+        - { bone: cf_s_wrist, side: [0, 1, 0] }
+      diameter: 1.6
+      depth: 0.9
+      strength: 1.0
+      tortuosity: 1.8
+      branches: 1.5
+    hand.isolated.3:
+      label: 掌背静脉（孤立型，尺侧）
+      network: hand
+      patterns: [isolated]
+      path:
+        - { bone: cf_j_ring01, toward: cf_j_little01, t: 0.5, side: [0, 1, 0] }
+        - { bone: cf_j_little01, toward: cf_s_wrist, t: 0.6, side: [-0.2, 1, 0] }
+        - { bone: cf_s_wrist, side: [-0.6, 0.8, 0] }
+      diameter: 1.6
+      depth: 0.8
+      strength: 1.0
+      tortuosity: 1.8
+      branches: 1.5
+      doc: 孤立型：尺侧这条汇入贵要静脉。
+
+    # ---- 手指背侧
+    finger.dorsal.index:
+      label: 指背静脉（食指）
+      network: hand
+      path:
+        - { bone: cf_j_index02, side: [0.1, 1, 0] }
+        - { bone: cf_j_index01, toward: cf_j_middle01, t: 0.35, side: [0, 1, 0] }
+      diameter: 1.0
+      depth: 0.6
+      strength: 0.7
+      tortuosity: 1.0
+      branches: 0.5
+      doc: 手指近节背侧的细静脉，在指缝处汇成掌背静脉。很细，只在近处看得到。估计。
+    finger.dorsal.middle:
+      label: 指背静脉（中指）
+      network: hand
+      path:
+        - { bone: cf_j_middle02, side: [0, 1, 0] }
+        - { bone: cf_j_middle01, toward: cf_j_ring01, t: 0.3, side: [0, 1, 0] }
+      diameter: 1.0
+      depth: 0.6
+      strength: 0.7
+      tortuosity: 1.0
+      branches: 0.5
+    finger.dorsal.ring:
+      label: 指背静脉（无名指）
+      network: hand
+      path:
+        - { bone: cf_j_ring02, side: [0, 1, 0] }
+        - { bone: cf_j_ring01, toward: cf_j_middle01, t: 0.3, side: [0, 1, 0] }
+      diameter: 1.0
+      depth: 0.6
+      strength: 0.7
+      tortuosity: 1.0
+      branches: 0.5
+    finger.dorsal.little:
+      label: 指背静脉（小指）
+      network: hand
+      path:
+        - { bone: cf_j_little02, side: [-0.1, 1, 0] }
+        - { bone: cf_j_little01, toward: cf_j_ring01, t: 0.35, side: [0, 1, 0] }
+      diameter: 0.9
+      depth: 0.6
+      strength: 0.6
+      tortuosity: 1.0
+      branches: 0.5
+
+    # ---- 前臂、上臂（网 arm）
+    arm.cephalic:
+      label: 头静脉
+      network: arm
+      path:
+        - { bone: cf_j_index01, toward: cf_s_wrist, t: 0.55, side: [0.15, 1, 0] }
+        - { bone: cf_s_wrist, side: [0.9, 0.4, 0] }
+        - { bone: cf_s_forearm02, side: [1, 0.2, 0] }
+        - { bone: cf_s_forearm01, side: [0.9, 0.3, 0] }
+        - { bone: cf_s_elbo, side: [0.8, 0.4, 0] }
+        - { bone: cf_s_arm03, side: [0.7, 0.7, 0] }
+        - { bone: cf_s_arm02, side: [0.6, 0.8, 0] }
+        - { bone: cf_s_arm01, side: [0.6, 0.8, 0] }
+      diameter: 2.9
+      depth: 1.5
+      strength: 0.9
+      tortuosity: 3.0
+      branches: 0.8
+      doc: 从手背静脉网的拇指端起，斜过腕部桡侧（鼻烟窝），沿前臂桡侧上行，经肘前外侧，沿上臂前外侧到三角肌胸大肌间沟。
+        管径、深度实测（前臂、肘部）；上臂段更深，靠部位可见度减弱。
+    arm.basilic:
+      label: 贵要静脉
+      network: arm
+      path:
+        - { bone: cf_j_little01, toward: cf_s_wrist, t: 0.52, side: [-0.15, 1, 0] }
+        - { bone: cf_s_wrist, side: [-0.9, 0.3, 0] }
+        - { bone: cf_s_forearm02, side: [-0.9, -0.3, 0] }
+        - { bone: cf_s_forearm01, side: [-0.6, -0.8, 0] }
+        - { bone: cf_s_elbo, side: [0, -1, 0] }
+        - { bone: cf_s_arm03, side: [0, -1, 0] }
+        - { bone: cf_s_arm02, side: [0, -1, 0] }
+      diameter: 2.8
+      depth: 1.6
+      strength: 0.8
+      tortuosity: 3.0
+      branches: 0.8
+      doc: 从手背静脉网的小指端起，经腕部尺侧，沿前臂尺侧上行，经肘内侧，沿上臂内侧到中段后潜入深部。管径、深度实测。
+    arm.medianCubital:
+      label: 肘正中静脉
+      network: arm
+      path:
+        - { bone: cf_s_forearm01, side: [0.9, 0.3, 0] }
+        - { bone: cf_s_elbo, side: [0.6, -0.5, 0] }
+        - { bone: cf_s_arm03, side: [0.1, -1, 0] }
+      diameter: 3.5
+      depth: 1.9
+      strength: 1.0
+      tortuosity: 2.0
+      branches: 0.5
+      doc: 斜过肘窝，连接头静脉和贵要静脉（抽血的位置）。管径、深度实测：深 1.91 mm，刚好在可见的边缘。
+    arm.medianAntebrachial:
+      label: 前臂正中静脉
+      network: arm
+      path:
+        - { bone: cf_s_wrist, side: [0.3, -1, 0] }
+        - { bone: cf_s_forearm02, side: [0.3, -1, 0] }
+        - { bone: cf_s_forearm01, side: [0.4, -0.9, 0] }
+        - { bone: cf_s_elbo, side: [0.6, -0.5, 0] }
+      diameter: 2.0
+      depth: 1.3
+      strength: 0.8
+      tortuosity: 2.5
+      branches: 1.2
+      doc: 前臂掌面中线；手腕内侧的细静脉也在这一带（分支多）。深度是估计。
+
+    arm.palmarWrist.radial:
+      label: 腕掌侧细静脉（桡侧）
+      network: arm
+      path:
+        - { bone: cf_s_wrist, side: [0.35, -1, 0] }
+        - { bone: cf_s_forearm02, toward: cf_s_wrist, t: 0.5, side: [0.4, -1, 0] }
+        - { bone: cf_s_forearm02, side: [0.5, -0.9, 0] }
+      diameter: 1.3
+      depth: 0.7
+      strength: 1.0
+      tortuosity: 1.5
+      branches: 2.0
+      doc: 手腕内侧（掌面）皮肤薄，细静脉清楚可见，皮肤白皙的年轻女性尤其明显；向近端汇入前臂正中静脉、头静脉。深度是估计。
+    arm.palmarWrist.ulnar:
+      label: 腕掌侧细静脉（尺侧）
+      network: arm
+      path:
+        - { bone: cf_s_wrist, side: [-0.25, -1, 0] }
+        - { bone: cf_s_forearm02, toward: cf_s_wrist, t: 0.5, side: [-0.3, -1, 0] }
+        - { bone: cf_s_forearm02, side: [-0.5, -0.9, 0] }
+      diameter: 1.2
+      depth: 0.7
+      strength: 0.9
+      tortuosity: 1.5
+      branches: 2.0
+
+    # ---- 乳房（网 breast）：乳晕静脉环（Haller 环）向外铺开 12 条细静脉：6 条主支按方位逐级汇向三个出口——外侧、外上、外下汇向
+    #      腋窝，内上汇向锁骨下，内侧、内下汇向胸骨旁——沿途变粗；夹在主支之间的 6 条次支走到乳房中外部就并入相邻的主支；网内
+    #      相邻静脉之间 2–4 条斜向吻合：细支连成网，再汇进越来越粗的干（网状、多节点逐渐汇到中心静脉；不要像一个环加几条干线）。
+    #      方向按乳房自己的轴（aim: cf_s_bnip01，从这根骨骼指向乳头）：θ 偏离乳房轴的角度，φ 绕乳头的方位（0 外、90 上、180 内、
+    #      270 下）；cf_s_bust02 在乳房体内（θ 25° 落在乳晕外缘），cf_s_bust01 是根部（θ 70° 落在乳房边缘）。之前按身体正前方，
+    #      乳房朝外偏约 20°，乳晕环偏到了乳头内侧（2026-11-02）。
+    #      管径按年轻女性乳房的浅静脉（约 1 mm，主干约 1.6；偏粗）；深度、可见度按皮肤白皙的乳房：乳房皮肤较薄，浅静脉常可见；
+    #      乳房比网格本身大的角色皮肤被撑薄（skin-regions.yaml body.breast 的 stretchThinning），静脉更浅。
+    #      2026-12-16：深度改到皮肤之下（skin-regions.yaml body.breast 的 thickness 1.5 mm：主支 1.6、次支 1.5、主干 1.8；原 0.95 / 0.9 / 1.05
+    #      在真皮里面），次支 strength 0.7 → 0.35，分支 2.5 / 1.5 → 1.0 / 0.5：每侧 15 条都很显，乳房表面约四分之一带静脉色，裸胸
+    #      正面成片灰蓝像淤青（拟真 / 写实，夜里最重）。都是估计。
+    #      三个出口从胸椎（cf_s_spine03）出发找皮肤，各自偏向本侧：腋窝在 spine03 与上臂根之间朝外下，锁骨下在 spine03 与颈之间
+    #      朝前、偏外约 35°，胸骨旁在 spine03 朝前、偏外约 17°
+    breast.periareolar:
+      label: 乳晕静脉环
+      network: breast
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, 0, 0.42] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, 0.21, 0.37] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, 0.37, 0.21] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, 0.42, 0] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, 0.37, -0.21] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, 0.21, -0.37] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, 0, -0.42] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, -0.21, -0.37] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, -0.37, -0.21] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, -0.42, -0] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, -0.37, 0.21] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, -0.21, 0.37] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, -0, 0.42] }
+      diameter: 0.8
+      depth: 0.8
+      strength: 0.6
+      tortuosity: 0.8
+      branches: 0.5
+      doc: 乳晕外缘的一圈细静脉（Haller 环），12 条细静脉从这里向外出发。估计。
+    breast.radial.0:
+      label: 乳房浅静脉主支（外，汇向腋窝）
+      network: breast
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, 0, 0.42] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.64, 0, 0.77] }
+        - { bone: cf_s_bust01, aim: cf_s_bnip01, side: [0.34, 0, 0.94] }
+        - { bone: cf_s_spine03, toward: cf_s_arm01, t: 0.6, side: [0.25, -0.3, 1] }
+      diameter: 1.1
+      depth: 1.6
+      strength: 0.85
+      tortuosity: 2.0
+      branches: 1.0
+      dive: 0.35
+    breast.radial.30:
+      label: 乳房浅静脉次支（外偏上，并入相邻主支）
+      network: breast
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, 0.21, 0.37] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.67, 0.37, 0.64] }
+        - { bone: cf_s_bust01, aim: cf_s_bnip01, side: [0.44, 0.64, 0.64] }
+      diameter: 0.8
+      depth: 1.5
+      strength: 0.35
+      tortuosity: 1.5
+      branches: 0.5
+    breast.radial.60:
+      label: 乳房浅静脉主支（外上，汇向腋窝）
+      network: breast
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, 0.37, 0.21] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.64, 0.66, 0.38] }
+        - { bone: cf_s_bust01, aim: cf_s_bnip01, side: [0.34, 0.81, 0.47] }
+        - { bone: cf_s_spine03, toward: cf_s_arm01, t: 0.6, side: [0.25, -0.3, 1] }
+      diameter: 1.1
+      depth: 1.6
+      strength: 0.85
+      tortuosity: 2.0
+      branches: 1.0
+      dive: 0.35
+    breast.radial.90:
+      label: 乳房浅静脉次支（上，并入相邻主支）
+      network: breast
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, 0.42, 0] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.67, 0.74, 0] }
+        - { bone: cf_s_bust01, aim: cf_s_bnip01, side: [0.44, 0.87, -0.23] }
+      diameter: 0.8
+      depth: 1.5
+      strength: 0.35
+      tortuosity: 1.5
+      branches: 0.5
+    breast.radial.120:
+      label: 乳房浅静脉主支（内上，汇向锁骨下）
+      network: breast
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, 0.37, -0.21] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.64, 0.66, -0.38] }
+        - { bone: cf_s_bust01, aim: cf_s_bnip01, side: [0.34, 0.81, -0.47] }
+        - { bone: cf_s_spine03, toward: cf_s_neck, t: 0.35, side: [1, 0.15, 0.7] }
+      diameter: 1.1
+      depth: 1.6
+      strength: 0.85
+      tortuosity: 2.0
+      branches: 1.0
+      dive: 0.35
+    breast.radial.150:
+      label: 乳房浅静脉次支（内偏上，并入相邻主支）
+      network: breast
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, 0.21, -0.37] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.67, 0.37, -0.64] }
+        - { bone: cf_s_bust01, aim: cf_s_bnip01, side: [0.44, 0.23, -0.87] }
+      diameter: 0.8
+      depth: 1.5
+      strength: 0.35
+      tortuosity: 1.5
+      branches: 0.5
+    breast.radial.180:
+      label: 乳房浅静脉主支（内，汇向胸骨旁）
+      network: breast
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, 0, -0.42] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.64, 0, -0.77] }
+        - { bone: cf_s_bust01, aim: cf_s_bnip01, side: [0.34, 0, -0.94] }
+        - { bone: cf_s_spine03, side: [1, -0.15, 0.3] }
+      diameter: 1.1
+      depth: 1.6
+      strength: 0.85
+      tortuosity: 2.0
+      branches: 1.0
+      dive: 0.35
+    breast.radial.210:
+      label: 乳房浅静脉次支（内偏下，并入相邻主支）
+      network: breast
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, -0.21, -0.37] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.67, -0.37, -0.64] }
+        - { bone: cf_s_bust01, aim: cf_s_bnip01, side: [0.44, -0.64, -0.64] }
+      diameter: 0.8
+      depth: 1.5
+      strength: 0.35
+      tortuosity: 1.5
+      branches: 0.5
+    breast.radial.240:
+      label: 乳房浅静脉主支（内下，汇向胸骨旁）
+      network: breast
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, -0.37, -0.21] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.64, -0.66, -0.38] }
+        - { bone: cf_s_bust01, aim: cf_s_bnip01, side: [0.34, -0.81, -0.47] }
+        - { bone: cf_s_spine03, side: [1, -0.15, 0.3] }
+      diameter: 1.1
+      depth: 1.6
+      strength: 0.85
+      tortuosity: 2.0
+      branches: 1.0
+      dive: 0.35
+    breast.radial.270:
+      label: 乳房浅静脉次支（下，并入相邻主支）
+      network: breast
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, -0.42, -0] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.67, -0.74, -0] }
+        - { bone: cf_s_bust01, aim: cf_s_bnip01, side: [0.44, -0.87, 0.23] }
+      diameter: 0.8
+      depth: 1.5
+      strength: 0.35
+      tortuosity: 1.5
+      branches: 0.5
+    breast.radial.300:
+      label: 乳房浅静脉主支（外下，汇向腋窝）
+      network: breast
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, -0.37, 0.21] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.64, -0.66, 0.38] }
+        - { bone: cf_s_bust01, aim: cf_s_bnip01, side: [0.34, -0.81, 0.47] }
+        - { bone: cf_s_spine03, toward: cf_s_arm01, t: 0.6, side: [0.25, -0.3, 1] }
+      diameter: 1.1
+      depth: 1.6
+      strength: 0.85
+      tortuosity: 2.0
+      branches: 1.0
+      dive: 0.35
+    breast.radial.330:
+      label: 乳房浅静脉次支（外偏下，并入相邻主支）
+      network: breast
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.91, -0.21, 0.37] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.67, -0.37, 0.64] }
+        - { bone: cf_s_bust01, aim: cf_s_bnip01, side: [0.44, -0.23, 0.87] }
+      diameter: 0.8
+      depth: 1.5
+      strength: 0.35
+      tortuosity: 1.5
+      branches: 0.5
+      doc: 主支从乳晕环出发，按方位汇向腋窝、锁骨下或胸骨旁，沿途变粗（路径按血流方向写，起点细、终点粗）；次支走到乳房中外部，偏向相邻主支并入。估计。
+    breast.transverse.medial:
+      label: 乳房浅静脉主干（横向型，向内）
+      network: breast
+      patterns: [transverse]
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.85, -0.11, -0.52] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.57, -0.14, -0.81] }
+        - { bone: cf_s_bust01, aim: cf_s_bnip01, side: [0.28, -0.1, -0.96] }
+        - { bone: cf_s_spine03, side: [1, -0.15, 0.3] }
+      diameter: 1.6
+      depth: 1.8
+      strength: 1.0
+      tortuosity: 2.5
+      branches: 1.0
+    breast.transverse.lateral:
+      label: 乳房浅静脉主干（横向型，向外）
+      network: breast
+      patterns: [transverse]
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.85, 0.11, 0.52] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.57, 0.14, 0.81] }
+        - { bone: cf_s_bust01, aim: cf_s_bnip01, side: [0.28, 0.1, 0.96] }
+        - { bone: cf_s_spine03, toward: cf_s_arm01, t: 0.6, side: [0.25, -0.3, 1] }
+      diameter: 1.6
+      depth: 1.8
+      strength: 1.0
+      tortuosity: 2.5
+      branches: 1.0
+    breast.longitudinal.medial:
+      label: 乳房浅静脉主干（纵向型，内上）
+      network: breast
+      patterns: [longitudinal]
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.85, 0.39, -0.35] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.57, 0.63, -0.53] }
+        - { bone: cf_s_bust01, aim: cf_s_bnip01, side: [0.28, 0.78, -0.57] }
+        - { bone: cf_s_spine03, toward: cf_s_neck, t: 0.35, side: [1, 0.15, 0.7] }
+      diameter: 1.6
+      depth: 1.8
+      strength: 1.0
+      tortuosity: 2.5
+      branches: 1.0
+    breast.longitudinal.lateral:
+      label: 乳房浅静脉主干（纵向型，外上）
+      network: breast
+      patterns: [longitudinal]
+      path:
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.85, 0.5, 0.16] }
+        - { bone: cf_s_bust02, aim: cf_s_bnip01, side: [0.57, 0.77, 0.28] }
+        - { bone: cf_s_bust01, aim: cf_s_bnip01, side: [0.28, 0.88, 0.39] }
+        - { bone: cf_s_spine03, toward: cf_s_arm01, t: 0.6, side: [0.25, -0.3, 1] }
+      diameter: 1.6
+      depth: 1.8
+      strength: 1.0
+      tortuosity: 2.5
+      branches: 1.0
+      doc: 分型的主干：比主支粗、略偏开一点走，汇向同一个出口。横向型向内、向外两支；纵向型向内上、外上两支。估计。
+
+    # ---- 足、腿
+    foot.dorsalArch:
+      label: 足背静脉弓
+      path:
+        - { bone: cf_j_foot, toward: cf_j_toes, t: 0.35, side: [0, 0.4, -1] }
+        - { bone: cf_j_foot, toward: cf_j_toes, t: 0.7, side: [0, 1, -0.6] }
+        - { bone: cf_j_foot, toward: cf_j_toes, t: 0.8, side: [0, 1, 0] }
+        - { bone: cf_j_foot, toward: cf_j_toes, t: 0.7, side: [0, 1, 0.6] }
+        - { bone: cf_j_foot, toward: cf_j_toes, t: 0.35, side: [0, 0.4, 1] }
+      diameter: 2.5
+      depth: 1.1
+      strength: 1.0
+      tortuosity: 2.0
+      branches: 2.0
+      doc: 横过足背，内侧接大隐静脉，外侧接小隐静脉；脚趾来的跖背静脉作为分支汇入。深度是估计。
+    leg.greatSaphenous:
+      label: 大隐静脉
+      path:
+        - { bone: cf_j_foot, side: [0.6, 0, -0.8] }
+        - { bone: cf_s_leg03, side: [0.2, 0, -1] }
+        - { bone: cf_s_leg02, side: [0, 0, -1] }
+        - { bone: cf_s_leg01, side: [-0.3, 0, -1] }
+        - { bone: cf_s_thigh03, side: [-0.2, 0, -1] }
+        - { bone: cf_s_thigh02, side: [0.2, 0, -1] }
+        - { bone: cf_s_thigh01, side: [0.6, 0, -0.8] }
+      diameter: 3.5
+      depth: 2.5
+      strength: 0.8
+      tortuosity: 3.0
+      branches: 0.6
+      doc: 内踝前方起，沿小腿内侧、膝内后方、大腿内侧上行到腹股沟。年轻女性一般看不见（深于 1.9 mm），偏瘦、健壮时内踝和小腿段出现。估计。
+    leg.smallSaphenous:
+      label: 小隐静脉
+      path:
+        - { bone: cf_j_foot, side: [-0.7, 0, 0.7] }
+        - { bone: cf_s_leg03, side: [-1, 0, 0.3] }
+        - { bone: cf_s_leg02, side: [-1, 0, 0] }
+        - { bone: cf_s_leg01, side: [-1, 0, 0] }
+      diameter: 2.8
+      depth: 2.2
+      strength: 0.6
+      tortuosity: 2.5
+      branches: 0.6
+      doc: 外踝后方起，沿小腿后侧中线到腘窝。估计。
+
+    # ---- 颈、躯干
+    neck.externalJugular:
+      label: 颈外静脉
+      path:
+        - { bone: cf_s_head, side: [0.3, 0, 1] }
+        - { bone: cf_s_neck, side: [0.2, 0, 1] }
+        - { bone: cf_s_spine03, toward: cf_s_neck, t: 0.75, side: [0.5, 0.3, 1] }
+      diameter: 3.5
+      depth: 2.0
+      strength: 0.5
+      tortuosity: 1.5
+      branches: 0.3
+      doc: 颈侧斜下，平时几乎看不见，用力、发声时更明显。估计。
+    chest.thoracoepigastric:
+      label: 胸腹壁浅静脉
+      path:
+        - { bone: cf_s_spine03, side: [0.3, 0, 1] }
+        - { bone: cf_s_spine02, side: [0.3, 0, 1] }
+        - { bone: cf_s_spine01, side: [0.4, 0, 1] }
+        - { bone: cf_s_waist01, side: [0.6, 0, 0.8] }
+      diameter: 2.2
+      depth: 2.0
+      strength: 0.5
+      tortuosity: 3.0
+      branches: 0.8
+      doc: 胸侧壁向下到腰侧；皮肤白皙或乳房较大时更明显。估计。
+
+    # ---- 脸（脸部网格 cf_O_face：mesh: face，按脸部骨骼定上 / 左 / 前）。太阳穴的颞浅静脉试过：太阳穴在 KKS 脸部网格里
+    #      大多被头发区域占着，两根骨骼插值的位置落到了颧骨下方（像淤青），动漫角色那里也基本被头发盖住，去掉（2026-11-02）
+    face.lowerEyelid:
+      label: 下眼睑静脉
+      mesh: face
+      path:
+        - { bone: cf_J_Eye_rz, side: [0.8, -0.6, -0.4] }
+        - { bone: cf_J_Eye_rz, side: [0.8, -0.7, 0] }
+        - { bone: cf_J_Eye_rz, side: [0.7, -0.6, 0.5] }
+      diameter: 0.8
+      depth: 0.4
+      strength: 0.7
+      tortuosity: 0.8
+      branches: 2.0
+      doc: 下眼睑皮肤全身最薄（约 0.5 mm），其下的细静脉透出淡青色（东亚女性常见的“青色黑眼圈”多半来自这里）。估计。

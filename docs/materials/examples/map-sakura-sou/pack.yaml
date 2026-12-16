@@ -1,0 +1,24 @@
+# 例子：一张 mod 地图“桜荘”（さくら荘）随地图带的规则包。
+#
+# 装法：整个文件夹放进  BepInEx\plugins\<你的 mod 文件夹>\kksrt-rules\sakura-sou\
+# 校验：KKSRT.Tool validate rules\kksrt-default docs\materials\examples\map-sakura-sou
+#
+# 这张地图的材质都以 m_sks_ 开头、贴图以 t_sks_ 开头（sks = sakura-sou），规则只按这个前缀和各自的名字认，
+# 不会碰到别的地图；加的灯只在场景资源名是 sakura_sou 的地图上亮。
+#
+# lights.yaml 是 rules/1.1 的写法。还不认识 lights 的旧版桥接插件会警告一句“unknown key”，跳过灯，
+# 其余两份照常生效。
+
+kksrt: rules/1
+
+pack:
+  id: com.example.sakura-sou
+  name: 桜荘 地图材质
+  version: 1.0.0
+  authors: [例子作者]
+  description: 桜荘的地板、栏杆、漆器、灯笼、门的图集，和夜里的两盏灯。
+
+include:
+  - optics.yaml        # 按名字认材质
+  - atlas.yaml         # 门的贴图图集分区
+  - lights.yaml        # 加灯（rules/1.1）

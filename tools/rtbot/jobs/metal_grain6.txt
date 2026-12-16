@@ -1,0 +1,14 @@
+# 0.10.72 反射历史帧数从粗糙度 0.04 起就用满（原来 0.1）：金色比基尼高光边缘的细点，和 32 帧对比（metal_grain5：现状 0.055、32 帧 0.038、关反射 0.011，按亮度归一的颗粒）
+# metal_grain4（20261103_054815）：高光防走样开 / 关颗粒量一样（6.10 / 6.05），不是直接高光的走样
+# metal_grain3（20261103_052726）查明闪点不在反射里（过滤后的反射视图颗粒量 4.21 → 4.22，成品 5.9 → 6.3）
+name=metal_grain6
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_bnip01_L@0.25@-20@5
+sweep=Reflections|Frames for rough reflections|32

@@ -1,0 +1,13 @@
+# 皮肤线：噪点和等待时间的关系：与 skin_pore_face 同一脸部正面机位（离眼睛 0.3 m），毛孔关，切到机位后等 10 秒再拍（那边等 3 秒）
+name=skin_noise_wait10
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=10
+holdeye=1
+faceviews=front
+facedist=0.3
+set=Skin|Pore detail|0

@@ -1,0 +1,17 @@
+# 0.10.75 逆光头发加宽：hair_tt2 的群像背面镜头高 1.8 m 往下看，和下行的透射光差约 30 度，开 / 关看不出差别。这里用手动机位：
+# 平视（头高）和从腰下往上看（迎着穿过下垂头发、继续往下走的阳光），海滩傍晚正对落日，洁尔佩塔 / 忍冬背面；同一次渲染开 / 关
+name=hair_tt3
+mode=action
+map=4
+mapmatch=Beach
+door=
+cycle=Evening
+member=%CARDS%\2026-10新增\Koikatu_F_20260222124051149_安洁莉娜.png|4
+member=%CARDS%\2026-10新增\Vulpisfoglia.png|4
+shots=default
+portraits=
+settle=8
+pershot=3
+staybefore=8
+views=level:-118.9,1.45,-27.5>-121.8,1.45,-27.6|low:-119.4,0.8,-27.5>-121.8,1.45,-27.6
+sweep=Unified lighting|Hair light spread through the lock|false

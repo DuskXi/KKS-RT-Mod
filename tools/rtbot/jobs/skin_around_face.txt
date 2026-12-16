@@ -1,0 +1,15 @@
+# 皮肤线：间接光在皮下散射（一个核，红光的距离）关 / 开：自由H 泳装正午，全身、脸部正面近景（0.3 m）、左大腿特写；毛孔 0.6
+name=skin_around_face
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+faceviews=front
+facedist=0.3
+bodyviews=cf_s_thigh02_L@0.45@-30@35
+set=Skin|Pore detail|0.6
+sweep=Skin|Scatter the light around|false|true

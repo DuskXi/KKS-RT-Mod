@@ -1,0 +1,2742 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kksrt.invalid/schema/rules-1.json",
+  "title": "KKS RT Bridge rule pack file (kksrt: rules/1)",
+  "type": "object",
+  "description": "A rule pack file (kksrt: rules/1).",
+  "properties": {
+    "kksrt": {
+      "description": "Format and major version: rules/1.",
+      "type": "string",
+      "pattern": "^rules/[0-9]+(\\.[0-9]+)?$"
+    },
+    "pack": {
+      "description": "The pack's identity (in pack.yaml, or in a single-file pack).",
+      "$ref": "#/$defs/PackInfoModel"
+    },
+    "include": {
+      "description": "Files of this pack (relative to this file), read in order.",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "groups": {
+      "description": "Rule groups.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/GroupModel"
+      }
+    },
+    "shaders": {
+      "description": "Which shader a material's shader is switched to (shader families).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ShaderEntryModel"
+      }
+    },
+    "profiles": {
+      "description": "Named profiles (subsurface scattering, ...).",
+      "$ref": "#/$defs/ProfilesModel"
+    },
+    "lights": {
+      "description": "Lights the rules add to maps (where a map has none of its own).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LightModel"
+      }
+    },
+    "shaderGlobals": {
+      "description": "Shader global properties set by scene, over what the bridge sets (docs/materials/着色器参数手册.md).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ShaderGlobalModel"
+      }
+    }
+  },
+  "required": ["kksrt"],
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "PackInfoModel": {
+      "type": "object",
+      "description": "Who made the pack and how it is ordered among the others.",
+      "properties": {
+        "id": {
+          "description": "Unique id, lower case, e.g. com.example.mymap.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "name": {
+          "description": "Name shown to people.",
+          "type": "string"
+        },
+        "version": {
+          "description": "The pack's own version, e.g. 1.2.0.",
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+){0,2}([-+].*)?$"
+        },
+        "description": {
+          "type": "string"
+        },
+        "authors": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "homepage": {
+          "type": "string"
+        },
+        "priority": {
+          "description": "Load order: lower first, later ones override. Built-in 0, mods' packs 100, your own config folder 200.",
+          "type": "integer"
+        },
+        "naming": {
+          "description": "Parameter naming: gltf (the only one in rules/1; others later).",
+          "type": "string"
+        },
+        "requires": {
+          "description": "Versions needed: { bridge: \">=0.11.0\" }.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "scope": {
+          "description": "Conditions every rule of the pack takes as well (a card's own pack: { card: <its key> }). A scoped pack's shaders, lights, shader globals and profiles are not used: they are not one material's.",
+          "$ref": "#/$defs/conditions"
+        }
+      },
+      "required": ["id"],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "GroupModel": {
+      "type": "object",
+      "description": "Rules that decide one thing (a map material's optics, a character material's class...).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "label": {
+          "type": "string"
+        },
+        "doc": {
+          "type": "string"
+        },
+        "applies": {
+          "description": "Which materials the group looks at.",
+          "enum": ["any", "map", "character", "item"]
+        },
+        "select": {
+          "description": "first: the first matching rule only (default); all: every matching rule.",
+          "enum": ["first", "all"]
+        },
+        "names": {
+          "description": "Where 'names' conditions look, in order; the first of these that has a match decides (default material, texture, renderer).",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "order": {
+          "description": "When the group runs (default 100). A group can test what an earlier one decided.",
+          "type": "integer"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RuleModel"
+          }
+        }
+      },
+      "required": ["id"],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "RuleModel": {
+      "type": "object",
+      "description": "One rule: when the conditions hold, the parameters are offered at their layer.",
+      "properties": {
+        "id": {
+          "description": "Unique within the group; a later pack's rule with the same id replaces it.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "label": {
+          "description": "What the material is, for people and the log.",
+          "type": "string"
+        },
+        "doc": {
+          "type": "string"
+        },
+        "when": {
+          "description": "Conditions (all must hold). Missing = always.",
+          "$ref": "#/$defs/conditions"
+        },
+        "set": {
+          "description": "Parameters that correct the asset (beat its own standard values).",
+          "$ref": "#/$defs/params"
+        },
+        "default": {
+          "description": "Parameters used where the asset says nothing.",
+          "$ref": "#/$defs/params"
+        },
+        "force": {
+          "description": "Parameters that beat even the material's own _KKSRT_* values (personal overrides).",
+          "$ref": "#/$defs/params"
+        },
+        "tags": {
+          "description": "Free labels other rules, code and the inspector can look for.",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "before": {
+          "description": "Place this new rule before the rule with this id.",
+          "type": "string"
+        },
+        "after": {
+          "description": "Place this new rule after the rule with this id.",
+          "type": "string"
+        },
+        "disabled": {
+          "description": "true: take the rule with this id out.",
+          "type": "boolean"
+        }
+      },
+      "required": ["id"],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "ShaderEntryModel": {
+      "type": "object",
+      "description": "A shader family entry: materials with this shader are switched to another.",
+      "properties": {
+        "shader": {
+          "description": "The shader's full name, exactly (e.g. Shader Forge/main_skin).",
+          "type": "string"
+        },
+        "to": {
+          "description": "The shader it is switched to, full name (KKSUnified/SkinPlus, or a game shader).",
+          "type": "string"
+        },
+        "use": {
+          "description": "character (default), pbr, eye, sclera, face-overlay.",
+          "enum": ["character", "pbr", "eye", "sclera", "face-overlay"]
+        },
+        "family": {
+          "description": "kk, vplus, kkuts, pbr, eye... (rules can test it).",
+          "type": "string"
+        },
+        "doc": {
+          "type": "string"
+        },
+        "disabled": {
+          "description": "true: leave materials with this shader alone (removes an earlier pack's entry).",
+          "type": "boolean"
+        },
+        "copy": {
+          "description": "Values carried over at the switch: { the new shader's property: the original shader's property }, e.g. { _Color: _StockingColor, _Alpha: _MinAlpha }. A colour, vector, number or texture, as the original has it.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "queue": {
+          "description": "The render queue after the switch (absent or 0: the material's own); put back when the switch is undone.",
+          "type": "integer"
+        },
+        "values": {
+          "description": "Numbers set on the new shader's properties at the switch, e.g. { _KKSU_Lift: 0.0005 } (after copy).",
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      },
+      "required": ["shader", "to"],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "ProfilesModel": {
+      "type": "object",
+      "description": "Named profiles.",
+      "properties": {
+        "subsurface": {
+          "description": "Subsurface scattering profiles by name (skin.default drives the characters' skin).",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/SubsurfaceProfileModel"
+          }
+        },
+        "skinRegions": {
+          "description": "Regions of the characters' skin by the bones their vertices follow (Koikatsu's own finest parts), each with what differs there: hair follicles (pores), vellus hair, sebum, glabrous skin, thickness.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/SkinRegionModel"
+          }
+        },
+        "skinVeins": {
+          "description": "Superficial veins under the characters' skin (an anatomical model): each a path along bones, on a side of the limb, with its diameter and depth. Shown when [Skin] Visible veins is on.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/SkinVeinModel"
+          }
+        },
+        "skinVeinPatterns": {
+          "description": "The patterns a vein network can take (the back of the hand: arcuate, network, isolated) and how often each occurs.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/SkinVeinPatternModel"
+          }
+        },
+        "skinMucosa": {
+          "description": "Where the characters' skin turns into mucosa (the mouth, the vulva, the anus), found by the mesh's own shape: within reach of a bone, the surface recessed enough (the inside of an opening) is mucosa. Body meshes differ in which bones their vertices follow, so the regions' bones alone missed it on most of them.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/SkinMucosaModel"
+          }
+        },
+        "liquids": {
+          "description": "Liquid types for the liquid simulation by name (water, ...): density, viscosity, surface tension, optics.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/LiquidModel"
+          }
+        },
+        "wetting": {
+          "description": "How surfaces take liquid, by name (skin, cloth.cotton, ...): contact angles, absorption, drying, wet look. Materials pick one with the parameter kksrt.wetting.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/WettingModel"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "SubsurfaceProfileModel": {
+      "type": "object",
+      "description": "A subsurface scattering profile: how far light travels under the surface, per colour.",
+      "properties": {
+        "label": {
+          "description": "Name shown in the inspector.",
+          "type": "string"
+        },
+        "radius": {
+          "description": "Mean free path per channel, millimetres (Christensen-Burley). Skin about [3.7, 1.4, 1.1].",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "color": {
+          "description": "Albedo of the scattering (linear RGB).",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "ior": {
+          "description": "Index of refraction of the surface.",
+          "type": "number",
+          "minimum": 1
+        },
+        "anisotropy": {
+          "description": "Forward (positive) or backward scattering.",
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "absorption": {
+          "description": "Measured absorption coefficient sigma_a per channel, per millimetre (Jensen et al. 2001 skin1: [0.032, 0.17, 0.48]). Optional: with scattering, the light through thin parts (slab diffusion); the mean free path is 1 / sqrt(3 sigma_a (sigma_a + sigma_s')).",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "scattering": {
+          "description": "Measured reduced scattering coefficient sigma_s' per channel, per millimetre (skin1: [0.74, 0.88, 1.01]). Optional, with absorption.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "blood": {
+          "description": "The tissue's blood and how arousal changes it (hyperemia): its colour follows the change of its diffuse reflectance from haemoglobin absorption over the reduced scattering above (needs scattering). Absent: no change.",
+          "$ref": "#/$defs/TissueBloodModel"
+        },
+        "deep": {
+          "description": "skin.default only: the light that goes through the dermis into the tissue beneath (subcutaneous fat) and spreads there centimetres wide before it comes back out, reddened by the blood it passed twice - a second, wide component of the diffusion profile beside the skin's own. Absent: the skin's profile alone.",
+          "$ref": "#/$defs/SkinDeepModel"
+        },
+        "realColour": {
+          "description": "skin.default only: the measured gamut of real skin the characters' drawn skin colour is brought into - its lightness and hue kept, its chroma raised to real skin's at that lightness. Absent: the drawn colour as it is.",
+          "$ref": "#/$defs/SkinColourModel"
+        },
+        "doc": {
+          "description": "What it is for.",
+          "type": "string"
+        }
+      },
+      "required": ["radius"],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "TissueBloodModel": {
+      "type": "object",
+      "description": "A tissue's blood: its volume fraction and oxygen saturation at rest and at full arousal, and how fast it changes between them. The tissue's colour is taken as drawn at rest and scaled by the ratio of its diffuse reflectance (Jensen et al. 2001's dipole) with the aroused blood to that with the resting blood, per channel (650 / 550 / 450 nm).",
+      "properties": {
+        "volume": {
+          "description": "Blood volume fraction at rest (0.018: 1.8 %).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "saturation": {
+          "description": "Oxygen saturation of that blood at rest (0..1).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "arousedVolume": {
+          "description": "Blood volume fraction at full arousal (vasocongestion).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "arousedSaturation": {
+          "description": "Oxygen saturation at full arousal (faster flow can raise it, pooling lower it).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rise": {
+          "description": "Time constant of the build-up, seconds (first order).",
+          "type": "number",
+          "minimum": 0
+        },
+        "fall": {
+          "description": "Time constant of the resolution once arousal drops, seconds (first order).",
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "SkinDeepModel": {
+      "type": "object",
+      "description": "The deep component of skin's diffusion profile: what of the diffusely remitted light per channel came up from the tissue under the dermis (weight), and how far it spread there (Christensen-Burley shape distance d per channel). The profile is (1 - weight) x the skin's own + weight x this one, per channel.",
+      "properties": {
+        "distance": {
+          "description": "Burley shape distance d per channel, millimetres (90 % of the energy within about 6 d).",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "weight": {
+          "description": "Its share of the remitted light per channel, 0..1.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "SkinColourModel": {
+      "type": "object",
+      "description": "Real skin's colour gamut in CIELAB (D65): the chroma it has at a given lightness, and the hues that count as human skin. A character's drawn skin colour (its body's or face's texture, the median of its texels) keeps its lightness, and its hue within the skin's (hueSkin); where its chroma is below the table's at that lightness it is raised to it, faded out for hues outside the range (a blue or green fantasy skin stays as drawn).",
+      "properties": {
+        "lightness": {
+          "description": "CIELAB L* of the table's points, rising.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "chroma": {
+          "description": "Real skin's chroma C*ab at each of those lightnesses.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "lightnessRealistic": {
+          "description": "The lightness points of the table the realistic styles keep while their look is frozen; absent: lightness.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "chromaRealistic": {
+          "description": "The chroma at each of lightnessRealistic.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "lightnessEastAsian": {
+          "description": "The lightness points of East Asian skin's table (the anime style's option); absent: lightness.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "chromaEastAsian": {
+          "description": "The chroma at each of lightnessEastAsian.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "hueSkinEastAsian": {
+          "description": "[from, to]: hueSkin for East Asian skin; absent: hueSkin.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "hue": {
+          "description": "[from, to]: the hue angles h_ab (degrees) that count as human skin.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "hueSkin": {
+          "description": "[from, to]: the hue angles the skin of a person's body sites has on average; a hue that counts as human skin is brought into it. Absent: the drawn hue is kept.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "fade": {
+          "description": "Degrees outside that range over which the change fades out.",
+          "type": "number",
+          "minimum": 0
+        },
+        "strength": {
+          "description": "How far towards the table (1 all the way).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "SkinRegionModel": {
+      "type": "object",
+      "description": "A region of the skin: the bones whose vertices make it, and its skin's properties (dermatology's measured values where there are any).",
+      "properties": {
+        "label": {
+          "description": "Name shown in the inspector.",
+          "type": "string"
+        },
+        "mesh": {
+          "description": "body or face: which character mesh the bones belong to.",
+          "type": "string"
+        },
+        "bones": {
+          "description": "Bone names (prefixes; _L / _R both) whose vertices make the region: cf_s_spine03, cf_J_NoseBase...",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "follicles": {
+          "description": "Hair follicles per square centimetre, all of them: forehead about 285, calf about 16 (measured). Most openings are too small to see.",
+          "type": "number",
+          "minimum": 0
+        },
+        "pores": {
+          "description": "Visible (enlarged) pores per square centimetre, the ones drawn: on East Asian women's cheeks some 10 - 20 (measured). Default: the follicles.",
+          "type": "number",
+          "minimum": 0
+        },
+        "poreSize": {
+          "description": "Diameter of a drawn pore (orifice and its funnel), millimetres: visible facial pores 0.25 - 0.5 (measured).",
+          "type": "number",
+          "minimum": 0
+        },
+        "vellus": {
+          "description": "Vellus hair (peach fuzz) relative to the setting: 1 as set, 0 none.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "sebum": {
+          "description": "Oiliness: +1 the T-zone (a sharper highlight), -1 dry (palms, soles).",
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "blood": {
+          "description": "The dermis's blood here against the body's skin (skin.default's blood): the cheeks', the nose's, the ears' flush, 1 as the skin. Its colour by the same diffusion as the mucosa's hyperemia.",
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 4
+        },
+        "bloodRealistic": {
+          "description": "blood as the realistic styles keep it while their look is frozen ([Skin] Realistic styles take the newer skin colour off); absent: blood.",
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 4
+        },
+        "glabrous": {
+          "description": "No hair follicles at all (palms, soles, lips, the mouth's mucosa): no pores, no fuzz.",
+          "type": "boolean"
+        },
+        "mucosa": {
+          "description": "Mucosa (the mouth's lining, the genital mucosa): no horny layer, a film of mucus over it - a smooth, wet highlight with water's reflectance instead of skin's oil. Implies glabrous.",
+          "type": "boolean"
+        },
+        "thickness": {
+          "description": "Skin thickness, epidermis and dermis, millimetres (reference: eyelid about 0.5, back about 2.4).",
+          "type": "number",
+          "minimum": 0
+        },
+        "veins": {
+          "description": "How visible the superficial veins are here, typical adult (hand back 1, chest about 0.3).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "veinGroup": {
+          "description": "Which of the panel's vein strength sliders scales this region: hand, arm, torso, leg or face. Default: face on the face mesh, torso on the body.",
+          "type": "string"
+        },
+        "stretchThinning": {
+          "description": "How much the skin over the veins thins where a character's part is bigger than the mesh's own (its skin stretched over more): the veins' depth and spread x stretch^-k. Breasts 0.5, default 0.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "doc": {
+          "description": "What it is, and where its numbers come from.",
+          "type": "string"
+        }
+      },
+      "required": ["bones"],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "SkinVeinModel": {
+      "type": "object",
+      "description": "A superficial vein: a path of points along the body mesh's bones, each on a side of the limb, carried onto the skin in the bind pose.",
+      "properties": {
+        "label": {
+          "description": "Name shown in the inspector.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Points along the vein, in order (at least two).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SkinVeinPointModel"
+          }
+        },
+        "diameter": {
+          "description": "Diameter, millimetres (hand back about 2, cephalic and great saphenous 3 - 4).",
+          "type": "number",
+          "minimum": 0
+        },
+        "depth": {
+          "description": "Depth of its centre under the surface, millimetres (hand back about 1, thigh 2.5 and more).",
+          "type": "number",
+          "minimum": 0
+        },
+        "strength": {
+          "description": "How prominent it is relative to the others (1 typical).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "tortuosity": {
+          "description": "How far it winds to either side of its course, millimetres (default its diameter).",
+          "type": "number",
+          "minimum": 0
+        },
+        "branches": {
+          "description": "Side branches joining it, per 10 cm of its length (default 1): short tributaries that thin and sink.",
+          "type": "number",
+          "minimum": 0
+        },
+        "dive": {
+          "description": "The last share of its course over which it goes down to the deep veins and out of sight (default 0): no knot of thick veins where several meet at an exit.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "mesh": {
+          "description": "Which mesh it is on: body (default) or face (the face mesh's bones and texture coordinates).",
+          "type": "string"
+        },
+        "network": {
+          "description": "Veins of the same network (e.g. hand) get a few oblique connections between neighbours, different per hand.",
+          "type": "string"
+        },
+        "patterns": {
+          "description": "Only in these patterns of its network (skinVeinPatterns, e.g. arcuate, network, isolated); all when not given.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "doc": {
+          "description": "What it is, and where it runs.",
+          "type": "string"
+        }
+      },
+      "required": ["path"],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "SkinVeinPointModel": {
+      "type": "object",
+      "description": "A point of a vein's path: on the bone (or between it and another), towards a side of the limb.",
+      "properties": {
+        "bone": {
+          "description": "Body bone name without _L / _R (both sides are drawn): cf_s_wrist, cf_j_index01...",
+          "type": "string"
+        },
+        "toward": {
+          "description": "Another bone: the point lies between the two (t).",
+          "type": "string"
+        },
+        "t": {
+          "description": "Where between bone (0) and toward (1).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "side": {
+          "description": "Which side of the limb, in the body's frame: [front, up, out] (out = away from the body's middle). The vein lies on the skin there.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "aim": {
+          "description": "Another bone: the side's front points from bone at it, up and out turned with it (the breast's own axis: aim at cf_s_bnip01).",
+          "type": "string"
+        }
+      },
+      "required": ["bone"],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "SkinVeinPatternModel": {
+      "type": "object",
+      "description": "One pattern a vein network can take (e.g. the back of the hand: arcuate, network, isolated), drawn per hand by its weight.",
+      "properties": {
+        "label": {
+          "description": "Name shown in the inspector.",
+          "type": "string"
+        },
+        "network": {
+          "description": "The network it is a pattern of (the veins' network field).",
+          "type": "string"
+        },
+        "pattern": {
+          "description": "Its name, as the veins' patterns list it.",
+          "type": "string"
+        },
+        "weight": {
+          "description": "How often it occurs, relative to the network's other patterns.",
+          "type": "number",
+          "minimum": 0
+        },
+        "connections": {
+          "description": "Oblique connections between two neighbouring veins of the network: [fewest, most].",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "connectionReach": {
+          "description": "How far apart (millimetres on the skin) two veins of the network may be and still be joined. Default 30.",
+          "type": "number",
+          "minimum": 0
+        },
+        "doc": {
+          "description": "What it looks like, and where its frequency comes from.",
+          "type": "string"
+        }
+      },
+      "required": ["network", "pattern"],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "SkinMucosaModel": {
+      "type": "object",
+      "description": "A place where the skin turns into mucosa: near a bone, the vertices whose surroundings are closed enough (the inside of an opening, measured on the mesh in its bind pose) are mucosa, the open ones skin, a blend between.",
+      "properties": {
+        "label": {
+          "description": "Name shown in the inspector.",
+          "type": "string"
+        },
+        "mesh": {
+          "description": "body or face: which character mesh.",
+          "type": "string"
+        },
+        "centre": {
+          "description": "Bones, the first the mesh has: the place's centre is its position in the bind pose (cf_j_kokan, cf_s_ana, cf_J_MouthCavity).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "radius": {
+          "description": "How far from the centre, millimetres (the last fifth fades out).",
+          "type": "number",
+          "minimum": 0
+        },
+        "band": {
+          "description": "How far either side of the middle (the body's or the face's left-right axis through the centre), millimetres; 0 or none: no limit.",
+          "type": "number",
+          "minimum": 0
+        },
+        "beyond": {
+          "description": "Only past a bone along an axis of the body: [bone, axis, millimetres], axis front, back, up, down (the vulva in front of the anus: [cf_s_ana, front, 8]).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "openness": {
+          "description": "[mucosa below, skin above]: the share of the sky a vertex sees (rays over the hemisphere above it, cosine-weighted, that leave the mesh within reach); between the two a blend.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "reach": {
+          "description": "How far the rays look, millimetres (default 30).",
+          "type": "number",
+          "minimum": 0
+        },
+        "doc": {
+          "description": "What it is, and why these numbers.",
+          "type": "string"
+        }
+      },
+      "required": ["centre"],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "LiquidModel": {
+      "type": "object",
+      "description": "A liquid type for the bridge's liquid simulation (profiles.liquids).",
+      "properties": {
+        "label": {
+          "description": "Name shown in the inspector.",
+          "type": "string"
+        },
+        "basis": {
+          "description": "measured or estimated: where its main values (density, viscosity, surface tension) come from; the source in doc.",
+          "enum": ["measured", "estimated"]
+        },
+        "density": {
+          "description": "Density, kg/m3 (water at 20 C: 998.2).",
+          "type": "number",
+          "minimum": 1
+        },
+        "viscosity": {
+          "description": "Dynamic viscosity, Pa s: a Newtonian liquid's, or a shear-thinning one's at rest (water at 20 C: 0.001002).",
+          "type": "number",
+          "minimum": 0
+        },
+        "shearThinning": {
+          "description": "Only for liquids that thin under shear: { model: cross, viscosityInfinite, time, exponent }.",
+          "$ref": "#/$defs/ShearThinningModel"
+        },
+        "surfaceTension": {
+          "description": "Surface tension against air, N/m (water at 20 C: 0.0728).",
+          "type": "number",
+          "minimum": 0
+        },
+        "ior": {
+          "description": "Index of refraction (water 1.333). Also what a surface soaked with it darkens by.",
+          "type": "number",
+          "minimum": 1
+        },
+        "absorption": {
+          "description": "Absorption coefficient sigma_a per channel, per millimetre (linear RGB).",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "scattering": {
+          "description": "Reduced scattering coefficient sigma_s' per channel, per millimetre (0 for a clear liquid).",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "anisotropy": {
+          "description": "Scattering anisotropy g (the mean cosine of the scattering angle), one value or per channel: the scattering coefficient is sigma_s = sigma_s' / (1 - g). Near 1 (cells, small fibres) most light scatters forward by small angles, blurring what is seen through a drop rather than whitening it. Absent: 0.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "film": {
+          "description": "clear or turbid: the wetness atlas' film channel it goes into.",
+          "enum": ["clear", "turbid"]
+        },
+        "evaporation": {
+          "description": "How fast its volatile part evaporates from a thin film in still room air (20 C, 50 % humidity), micrometres of liquid per second (a measured mass loss rate over the density); with solids the film thins at evaporation / (1 - solids) and leaves its solids as residue.",
+          "type": "number",
+          "minimum": 0
+        },
+        "spacing": {
+          "description": "Particle spacing it asks for, millimetres: 2.5 or less puts it in the fine layer (small amounts of a thick liquid, simulated apart at [Liquid] Fine particle spacing); absent: the scene's.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "yieldStress": {
+          "description": "Yield stress, Pa (Bingham): a gel or paste does not flow until the stress on it exceeds this. A layer h thick on a vertical surface stays put while rho g h < yieldStress (1 mm of a water-dense gel: about 10 Pa). Absent: 0.",
+          "type": "number",
+          "minimum": 0
+        },
+        "elasticity": {
+          "description": "Only for gels with an elastic network: { shearModulus, relaxationTime, breakingStress } (design section 62). Absent: a purely viscous liquid.",
+          "$ref": "#/$defs/ElasticityModel"
+        },
+        "solids": {
+          "description": "Its non-volatile part as a volume fraction (0 or absent: none, as water): a film of it h thick leaves solids x h of dry residue when it evaporates (whole milk about 0.1).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "debugColor": {
+          "description": "Its colour in the debug views (linear RGB), not the liquid's own: the debug points coloured by liquid and the skin debug view 15 highlight. Keep the liquids apart.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "doc": {
+          "description": "What it is, and where its numbers come from.",
+          "type": "string"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "ShearThinningModel": {
+      "type": "object",
+      "description": "How a liquid thins under shear (a cream, a gel): the model and its constants.",
+      "properties": {
+        "model": {
+          "description": "cross (Cross 1965). Carreau and yield-stress models may come later.",
+          "enum": ["cross"]
+        },
+        "viscosityInfinite": {
+          "description": "Viscosity at very high shear, Pa s.",
+          "type": "number",
+          "minimum": 0
+        },
+        "time": {
+          "description": "The time constant K, s: it starts to thin at shear rates around 1/K.",
+          "type": "number",
+          "minimum": 0
+        },
+        "exponent": {
+          "description": "The exponent n: how sharply it thins (0.5 - 1 typical).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "ElasticityModel": {
+      "type": "object",
+      "description": "A gel's elastic network (design section 62): an upper-convected Maxwell stress beside the viscous one, with a breaking stress past which the network yields and flows. Small-amplitude oscillation then gives G' = G (w lambda)^2 / (1 + (w lambda)^2) and G'' = G w lambda / (1 + (w lambda)^2) + eta w.",
+      "properties": {
+        "shearModulus": {
+          "description": "The network's shear modulus G, Pa (the plateau of G'). 0 or absent: no elasticity.",
+          "type": "number",
+          "minimum": 0
+        },
+        "relaxationTime": {
+          "description": "Its Maxwell relaxation time lambda, s: how long the stored stress takes to fade. 0 or absent: it does not fade (only breaking undoes it).",
+          "type": "number",
+          "minimum": 0
+        },
+        "breakingStress": {
+          "description": "The stress at which the network breaks, Pa (von Mises, as a shear stress): past it the extra deformation is not stored (it flows). 0 or absent: it never breaks.",
+          "type": "number",
+          "minimum": 0
+        },
+        "coagulationTime": {
+          "description": "How long the network takes to form after the liquid leaves its source, s: it grows as 1 - exp(-age / t) (a liquid when shot, a gel seconds later). 0 or absent: there at once.",
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "WettingModel": {
+      "type": "object",
+      "description": "How a kind of surface takes liquid (profiles.wetting); materials name one with kksrt.wetting.",
+      "properties": {
+        "label": {
+          "description": "Name shown in the inspector.",
+          "type": "string"
+        },
+        "basis": {
+          "description": "measured or estimated: where its main values (the contact angles) come from; the source in doc.",
+          "enum": ["measured", "estimated"]
+        },
+        "contactAngle": {
+          "description": "Water's contact angle on it, degrees: [advancing, receding]. Their difference (hysteresis) holds drops in place.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "porosity": {
+          "description": "Fraction of its volume that is open pores (0: none).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "capacity": {
+          "description": "Liquid it holds when soaked, litres per square metre (0: it takes up nothing).",
+          "type": "number",
+          "minimum": 0
+        },
+        "sorptivity": {
+          "description": "How fast it soaks liquid up: the Lucas-Washburn sorptivity, millimetres per square root of a second.",
+          "type": "number",
+          "minimum": 0
+        },
+        "spreadAnisotropy": {
+          "description": "How much faster liquid spreads in it along its texture's u direction than along v (fibres, grain); 1 even.",
+          "type": "number",
+          "minimum": 0
+        },
+        "slipLength": {
+          "description": "Navier slip length, micrometres: how far under the surface a liquid sliding on it would reach zero speed. 0 (no slip) for ordinary surfaces; tens of micrometres on superhydrophobic or oil-infused ones, where a liquid layer slides instead of shearing.",
+          "type": "number",
+          "minimum": 0
+        },
+        "dryRate": {
+          "description": "How fast what it soaked up dries (20 C, 50 % humidity), micrometres of liquid per second.",
+          "type": "number",
+          "minimum": 0
+        },
+        "wetDarkening": {
+          "description": "Optional measured override: its diffuse albedo when soaked, as a fraction of dry. Absent: worked out physically from the liquid's ior, the albedo, the porosity and how soaked it is (Jensen et al. 1999, Lekner & Dorf 1988).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "wetTransparency": {
+          "description": "How much a thin layer of it lets through when soaked (thin light cotton: much), 0 none.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "filmRoughness": {
+          "description": "Roughness where a liquid film covers it (the film's own surface; near 0).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "doc": {
+          "description": "What it is, and where its numbers come from.",
+          "type": "string"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "LightModel": {
+      "type": "object",
+      "description": "A light added to a map.",
+      "properties": {
+        "id": {
+          "description": "Unique; a later pack's light with the same id replaces it.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "label": {
+          "description": "What it is, for people and the log.",
+          "type": "string"
+        },
+        "doc": {
+          "type": "string"
+        },
+        "when": {
+          "description": "Where and when: map, mapNo, mapAsset, time, night, indoors, mode. Missing = everywhere (rarely what you want).",
+          "$ref": "#/$defs/conditions"
+        },
+        "type": {
+          "description": "point (default) or spot. directional is reserved.",
+          "enum": ["point", "spot", "directional"]
+        },
+        "position": {
+          "description": "World position, metres: [x, y, z].",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "direction": {
+          "description": "Spot: where it shines, world: [x, y, z] (default straight down).",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "rotation": {
+          "description": "Spot: Unity Euler angles in degrees [x, y, z] instead of direction (the light shines along its forward).",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "intensity": {
+          "description": "Luminous intensity, candela (glTF). Or flux.",
+          "type": "number",
+          "minimum": 0
+        },
+        "flux": {
+          "description": "Luminous flux, lumens (a 60 W bulb about 800 lm). Or intensity.",
+          "type": "number",
+          "minimum": 0
+        },
+        "color": {
+          "description": "Linear RGB [r, g, b] (only the hue counts; brightness is intensity / flux). Or temperature.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "temperature": {
+          "description": "Colour temperature, kelvin (warm white 2700, daylight 6500).",
+          "type": "number",
+          "minimum": 1000,
+          "maximum": 40000
+        },
+        "outerConeAngle": {
+          "description": "Spot: half-angle of the cone, radians (glTF; default pi/4).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3.15
+        },
+        "outerConeDegrees": {
+          "description": "Spot: half-angle of the cone, degrees.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 180
+        },
+        "innerConeAngle": {
+          "description": "Spot: where the edge's falloff starts, radians (reserved).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3.15
+        },
+        "range": {
+          "description": "How far it reaches, metres (default 60).",
+          "type": "number",
+          "minimum": 0
+        },
+        "shadows": {
+          "description": "Casts ray-traced shadows (default true).",
+          "type": "boolean"
+        },
+        "nearPlane": {
+          "description": "Metres round the lamp its own fixture fills (not a shadow), default 0.1.",
+          "type": "number",
+          "minimum": 0
+        },
+        "disabled": {
+          "description": "true: take out an earlier pack's light with this id.",
+          "type": "boolean"
+        }
+      },
+      "required": ["id"],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "ShaderGlobalModel": {
+      "type": "object",
+      "description": "A shader global property set by a pack.",
+      "properties": {
+        "id": {
+          "description": "Unique; a later pack's entry with the same id replaces it.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "label": {
+          "description": "What it is for, for people and the log.",
+          "type": "string"
+        },
+        "doc": {
+          "type": "string"
+        },
+        "when": {
+          "description": "Where and when: map, mapNo, mapAsset, time, night, indoors, mode. Missing = always.",
+          "$ref": "#/$defs/conditions"
+        },
+        "name": {
+          "description": "The property, e.g. _KKSU_HairStrands (see the shader parameter manual).",
+          "type": "string",
+          "pattern": "^_[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "value": {
+          "description": "A number (a float property) or [x, y, z, w] (a vector property: two to four numbers).",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "x": {
+          "description": "A vector's x alone (the others as the bridge set them).",
+          "type": "number"
+        },
+        "y": {
+          "description": "A vector's y alone.",
+          "type": "number"
+        },
+        "z": {
+          "description": "A vector's z alone.",
+          "type": "number"
+        },
+        "w": {
+          "description": "A vector's w alone.",
+          "type": "number"
+        },
+        "disabled": {
+          "description": "true: take out an earlier pack's entry with this id.",
+          "type": "boolean"
+        }
+      },
+      "required": ["id", "name"],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": true
+    },
+    "conditions": {
+      "type": "object",
+      "description": "条件：每个键都要成立。不认识的条件会让规则停用（并警告）。",
+      "properties": {
+        "names": {
+          "description": "名字：按组的 names 顺序（默认先材质名、再贴图名、再物件名）（默认方式：words）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "material": {
+          "description": "材质名（默认方式：words）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "texture": {
+          "description": "主贴图名（默认方式：words）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "renderer": {
+          "description": "网格物体名（默认方式：words）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "map": {
+          "description": "场景名（默认方式：words）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "shader": {
+          "description": "现在的着色器（默认方式：glob）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "originalShader": {
+          "description": "换之前的着色器（默认方式：glob）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "target": {
+          "description": "换成的统一着色器（MainItemPlus…）（默认方式：glob）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "family": {
+          "description": "着色器族：kk vplus kkuts pbr（默认方式：glob）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "part": {
+          "description": "部位：face body other（默认方式：glob）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "kind": {
+          "description": "map character item（默认方式：glob）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "shading": {
+          "description": "physical anime（默认方式：glob）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "mode": {
+          "description": "title main freeh maker studio video（默认方式：glob）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "mod": {
+          "description": "mod 的 GUID（默认方式：glob）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "queue": {
+          "description": "渲染队列（\"> 0.5\"、\">= 0.75\"、\"== 0\"、exists、missing，或直接写数字）",
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\s*((>=|<=|==|!=|>|<|=)?\\s*[-+]?[0-9]*\\.?[0-9]+([eE][-+]?[0-9]+)?|exists|missing)\\s*$"
+            }
+          ]
+        },
+        "mapNo": {
+          "description": "地图编号（\"> 0.5\"、\">= 0.75\"、\"== 0\"、exists、missing，或直接写数字）",
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\s*((>=|<=|==|!=|>|<|=)?\\s*[-+]?[0-9]*\\.?[0-9]+([eE][-+]?[0-9]+)?|exists|missing)\\s*$"
+            }
+          ]
+        },
+        "overlay": {
+          "type": "boolean",
+          "description": "叠加层"
+        },
+        "time": {
+          "description": "游戏时段（Daytime、Evening、Night……，主线游戏）（默认方式：glob）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "mapAsset": {
+          "description": "地图的场景资源名，如 AquariumOutside（默认方式：glob）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "card": {
+          "description": "人物材质所属的角色卡的键（卡内规则包的范围，由桥填）（默认方式：glob）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "night": {
+          "type": "boolean",
+          "description": "桥接自己判断的夜晚"
+        },
+        "indoors": {
+          "type": "boolean",
+          "description": "室内地图"
+        },
+        "props": {
+          "type": "object",
+          "description": "材质属性: 比较",
+          "additionalProperties": {
+            "description": "属性值（\"> 0.5\"、\">= 0.75\"、\"== 0\"、exists、missing，或直接写数字）",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\s*((>=|<=|==|!=|>|<|=)?\\s*[-+]?[0-9]*\\.?[0-9]+([eE][-+]?[0-9]+)?|exists|missing)\\s*$"
+              }
+            ]
+          }
+        },
+        "asset": {
+          "type": "object",
+          "description": "PBR 卡换着色器前的值：metallic smoothness metallicMap",
+          "properties": {
+            "metallic": {
+              "description": "金属度（\"> 0.5\"、\">= 0.75\"、\"== 0\"、exists、missing，或直接写数字）",
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\s*((>=|<=|==|!=|>|<|=)?\\s*[-+]?[0-9]*\\.?[0-9]+([eE][-+]?[0-9]+)?|exists|missing)\\s*$"
+                }
+              ]
+            },
+            "smoothness": {
+              "description": "光滑度（\"> 0.5\"、\">= 0.75\"、\"== 0\"、exists、missing，或直接写数字）",
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\s*((>=|<=|==|!=|>|<|=)?\\s*[-+]?[0-9]*\\.?[0-9]+([eE][-+]?[0-9]+)?|exists|missing)\\s*$"
+                }
+              ]
+            },
+            "metallicMap": {
+              "description": "有没有金属贴图（\"> 0.5\"、\">= 0.75\"、\"== 0\"、exists、missing，或直接写数字）",
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\s*((>=|<=|==|!=|>|<|=)?\\s*[-+]?[0-9]*\\.?[0-9]+([eE][-+]?[0-9]+)?|exists|missing)\\s*$"
+                }
+              ]
+            }
+          },
+          "additionalProperties": {
+            "description": "值（\"> 0.5\"、\">= 0.75\"、\"== 0\"、exists、missing，或直接写数字）",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\s*((>=|<=|==|!=|>|<|=)?\\s*[-+]?[0-9]*\\.?[0-9]+([eE][-+]?[0-9]+)?|exists|missing)\\s*$"
+              }
+            ]
+          }
+        },
+        "fact": {
+          "type": "object",
+          "description": "任意事实: 文本匹配或比较（给以后的新事实）",
+          "additionalProperties": true
+        },
+        "keyword": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "启用的着色器关键字（都要有）"
+        },
+        "class": {
+          "description": "已定下的人物类别 cloth skin face hair leather metal gem sheer（默认方式：equals）",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "description": "按词：名字切成词、去掉词尾数字；关键字等于一个词，或（5 个字母以上）是词的一部分；含数字或 _ 的关键字在整个名字里找"
+                },
+                "contains": {
+                  "description": "名字里任意位置出现"
+                },
+                "equals": {
+                  "description": "整个名字相等"
+                },
+                "startsWith": {
+                  "description": "以它开头"
+                },
+                "glob": {
+                  "description": "通配符 * ?"
+                },
+                "regex": {
+                  "description": "正则表达式"
+                },
+                "caseSensitive": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "param": {
+          "type": "object",
+          "description": "已定下的参数: 文本匹配或比较",
+          "additionalProperties": true
+        },
+        "tagged": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "前面命中的规则带这个标签"
+        },
+        "any": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/conditions"
+          },
+          "description": "任一成立"
+        },
+        "all": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/conditions"
+          },
+          "description": "全部成立"
+        },
+        "not": {
+          "$ref": "#/$defs/conditions",
+          "description": "不成立"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": {
+        "description": "不认识的条件：规则会停用"
+      }
+    },
+    "params": {
+      "type": "object",
+      "description": "参数名: 值（参数表见 docs/materials/参数表.md）",
+      "properties": {
+        "baseColor": {
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "灰色"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 4
+            }
+          ],
+          "description": "基础色，乘在材质画出来的颜色上：桥把它作为统一着色器共用的颜色乘数（_KKSU_BaseTint，人物和房间都有，光追里也乘），只在有规则写了它时。（linear）"
+        },
+        "metallic": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = 非金属（漆、木、皮肤、玻璃），1 = 裸金属。"
+        },
+        "roughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "感知粗糙度：0 = 镜面，1 = 完全哑光。Unity 的光滑度 smoothness = 1 − roughness。（perceptual）"
+        },
+        "normalScale": {
+          "type": "number",
+          "minimum": 0,
+          "description": "法线贴图强度。 预留：暂不影响画面。"
+        },
+        "occlusionStrength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "烘焙遮蔽贴图的使用比例。 预留：暂不影响画面。"
+        },
+        "emissive": {
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "灰色"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "自发光颜色。（linear） 预留：暂不影响画面。"
+        },
+        "alphaCutoff": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "贴图透明度低于它的地方是镂空。 预留：暂不影响画面。"
+        },
+        "emissiveStrength": {
+          "type": "number",
+          "minimum": 0,
+          "description": "自发光倍率。"
+        },
+        "ior": {
+          "type": "number",
+          "minimum": 1,
+          "description": "折射率（水 1.33、玻璃 1.5、皮肤约 1.4、牙釉质 1.62）。人物材质在 kksrt.surfaceForShading 开着时，用它算正对时的反射率 ((n − 1) / (n + 1))²。"
+        },
+        "specular": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "非金属镜面反射强度。 预留：暂不影响画面。"
+        },
+        "specularColor": {
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "灰色"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "非金属正对时的镜面反射颜色。（linear） 预留：暂不影响画面。"
+        },
+        "transmission": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "直接透过的光的比例（透明或磨砂玻璃；磨砂程度由 roughness 决定）。"
+        },
+        "diffuseTransmission": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "散射着透过的光的比例（叶子、纸、薄布、蜡）。"
+        },
+        "diffuseTransmissionColor": {
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "灰色"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "散射透光的颜色。（linear） 预留：暂不影响画面。"
+        },
+        "thickness": {
+          "type": "number",
+          "minimum": 0,
+          "description": "表面下体积的厚度（0 = 薄壁）。（m） 预留：暂不影响画面。"
+        },
+        "attenuationDistance": {
+          "type": "number",
+          "minimum": 0,
+          "description": "光在体内衰减到 attenuationColor 的距离。（m） 预留：暂不影响画面。"
+        },
+        "attenuationColor": {
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "灰色"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "光在体内变成的颜色。（linear） 预留：暂不影响画面。"
+        },
+        "clearcoat": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "表面上的一层清漆（漆、清油、亮光漆）的强度。"
+        },
+        "clearcoatRoughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "清漆层的粗糙度。（perceptual）"
+        },
+        "sheenColor": {
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "灰色"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "布料绒光（天鹅绒、棉、帆布）的颜色，黑 = 没有。渲染器取最亮的通道当强度。（linear）"
+        },
+        "sheenRoughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "绒光的粗糙度。（perceptual）"
+        },
+        "anisotropyStrength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "拉丝金属、缎面、头发：高光被拉长的程度。 预留：暂不影响画面。"
+        },
+        "anisotropyRotation": {
+          "type": "number",
+          "description": "拉长方向（切线空间，弧度）。（rad） 预留：暂不影响画面。"
+        },
+        "iridescence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "薄膜干涉（肥皂泡、油膜、镭射布）。 预留：暂不影响画面。"
+        },
+        "iridescenceIor": {
+          "type": "number",
+          "minimum": 1,
+          "description": "薄膜的折射率。 预留：暂不影响画面。"
+        },
+        "iridescenceThicknessMinimum": {
+          "type": "number",
+          "minimum": 0,
+          "description": "薄膜最薄处。（nm） 预留：暂不影响画面。"
+        },
+        "iridescenceThicknessMaximum": {
+          "type": "number",
+          "minimum": 0,
+          "description": "薄膜最厚处。（nm） 预留：暂不影响画面。"
+        },
+        "dispersion": {
+          "type": "number",
+          "minimum": 0,
+          "description": "透射色散（宝石、棱镜）。 预留：暂不影响画面。"
+        },
+        "kksrt.class": {
+          "enum": ["cloth", "skin", "face", "hair", "leather", "metal", "gem", "sheer"],
+          "description": "人物材质的着色类别（布、皮肤、脸、头发、皮革、金属、宝石、薄纱）：决定用预设里的哪一行。"
+        },
+        "kksrt.atlasParts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["rect", "roughness"],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "rect": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4,
+                "description": "x0, y0, x1, y1：图片文件里的像素，从上往下数"
+              },
+              "size": {
+                "type": "number",
+                "description": "rect 所在的图片尺寸（默认 1024）"
+              },
+              "luminance": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "blueMinusRed": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "网格法线朝向那一面的粗糙度"
+              },
+              "backRoughness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "背面的粗糙度（不写 = 同正面）"
+              },
+              "metallic": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "transmission": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "description": "一张贴图图集里属于不同材质的区域（一张门的图集里有木板、玻璃、招牌）。"
+        },
+        "kksrt.emissiveLuminance": {
+          "type": "number",
+          "minimum": 0,
+          "description": "自发光的物理亮度（点亮的纸灯笼约 2000 cd/m²）。（cd/m²） 预留：暂不影响画面。"
+        },
+        "kksrt.subsurfaceProfile": {
+          "type": "string",
+          "description": "次表面散射配置的名字（规则包 profiles.subsurface 里定义）。 预留：暂不影响画面。"
+        },
+        "kksrt.subsurfaceThickness": {
+          "type": "number",
+          "minimum": 0,
+          "description": "散射层的典型厚度（耳朵 2 mm、脸颊 8 mm）。（mm） 预留：暂不影响画面。"
+        },
+        "kksrt.bodyRegion": {
+          "type": "string",
+          "description": "皮肤材质或部位遮罩的部位（脸、嘴唇、耳朵、手、身体……）。 预留：暂不影响画面。"
+        },
+        "kksrt.regionMask": {
+          "type": "string",
+          "description": "用各通道标记身体部位的贴图名。 预留：暂不影响画面。"
+        },
+        "kksrt.surfaceForShading": {
+          "type": "boolean",
+          "description": "人物材质用自己的表面（roughness、ior）着色，而不是所属类别的：光栅着色和光追用同一组值（口腔里的舌头、牙齿）。关：用类别的光滑度和反射率。"
+        },
+        "kksrt.reflectanceScale": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "和 kksrt.surfaceForShading 一起用：材质画出来的颜色乘这个数，回到它实际材料的实测反射率（卡面把牙齿画成接近纯白，约 0.9；天然牙实测 L* 70–80，反射率约 0.4–0.57）。1：按画的。"
+        },
+        "kksrt.glowIsLight": {
+          "type": "boolean",
+          "description": "材质的自发光是真的灯（灯、招牌），不是地图为了提亮加的。 预留：暂不影响画面。"
+        },
+        "kksrt.albedoMin": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "写实风格：这种材质实测的最低漫反射反照率（线性亮度；风化木 0.12、旧沥青 0.1、树叶 0.08）。贴图平均更暗时提到这个值。（linear）"
+        },
+        "kksrt.albedoMax": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "写实风格：这种材质实测的最高漫反射反照率（线性亮度；新木 0.42、石膏 0.45、白石膏板 0.85、树叶 0.18）。贴图平均更亮时降到这个值。（linear）"
+        },
+        "kksrt.relief": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "写实风格：没有法线贴图的表面起伏有多深（石头 4 mm、砖 2、木纹 0.5；漆、纸、塑料、金属 0）：贴图暗处比亮处低这么多。（mm）"
+        },
+        "kksrt.wetting": {
+          "type": "string",
+          "description": "浸润配置的名字（规则包 profiles.wetting 里定义）：桥的液体模拟里这个表面怎么接住液体（接触角、吸水、干燥、湿时外观）。默认规则包按类别给了缺省。 预留：暂不影响画面。"
+        },
+        "baseColorFactor": {
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "灰色"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 4
+            }
+          ],
+          "description": "glTF 全名，同 baseColor"
+        },
+        "metallicFactor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "glTF 全名，同 metallic"
+        },
+        "roughnessFactor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "glTF 全名，同 roughness"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0,
+          "description": "glTF 全名，同 normalScale"
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "glTF 全名，同 occlusionStrength"
+        },
+        "emissiveFactor": {
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "灰色"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "glTF 全名，同 emissive"
+        },
+        "specularFactor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "glTF 全名，同 specular"
+        },
+        "specularColorFactor": {
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "灰色"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "glTF 全名，同 specularColor"
+        },
+        "transmissionFactor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "glTF 全名，同 transmission"
+        },
+        "diffuseTransmissionFactor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "glTF 全名，同 diffuseTransmission"
+        },
+        "diffuseTransmissionColorFactor": {
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "灰色"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "glTF 全名，同 diffuseTransmissionColor"
+        },
+        "thicknessFactor": {
+          "type": "number",
+          "minimum": 0,
+          "description": "glTF 全名，同 thickness"
+        },
+        "clearcoatFactor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "glTF 全名，同 clearcoat"
+        },
+        "clearcoatRoughnessFactor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "glTF 全名，同 clearcoatRoughness"
+        },
+        "sheenColorFactor": {
+          "anyOf": [
+            {
+              "type": "number",
+              "description": "灰色"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "glTF 全名，同 sheenColor"
+        },
+        "sheenRoughnessFactor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "glTF 全名，同 sheenRoughness"
+        },
+        "iridescenceFactor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "glTF 全名，同 iridescence"
+        }
+      },
+      "additionalProperties": {
+        "description": "其他插件注册的参数（prefix.name）"
+      }
+    }
+  }
+}

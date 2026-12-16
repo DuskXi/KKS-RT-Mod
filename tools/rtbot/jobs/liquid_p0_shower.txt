@@ -1,0 +1,11 @@
+# 液体线 P0 验证（显卡空闲时再跑）：自由H 默认房间，泳装，头顶上方的测试发射器
+# 0.25 L/s 的水（5 mm 间距每秒 2000 粒，约 10 秒两万粒）淋到身体上。看 game.log 的 “Liquid:” 行（每秒一行）：
+#   still inside ≈ 0（不穿模）、floating ≈ 0（不悬空）、on surfaces 随时间增长、GPU ≤ 1 ms；截图里调试点：蓝自由、绿贴面、红刚推出。
+name=liquid_p0_shower
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+shots=default
+settle=14
+pershot=3
+set=Liquid|Liquid simulation|true ; Liquid|Test emitter|true ; Liquid|Test emitter rate (litres per second)|0.25 ; Liquid|Test emitter speed (m per s)|1 ; Liquid|Debug points|true ; Liquid|Verify|true ; Liquid|Statistics every (s)|1

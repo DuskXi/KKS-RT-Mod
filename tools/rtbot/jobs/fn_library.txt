@@ -1,0 +1,10 @@
+# 阶段一普查：Free H mod 地图 8114（0.10.4）
+name=fn_library
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+map=8114
+timezone=3
+shots=default
+settle=10
+pershot=3

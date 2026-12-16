@@ -1,0 +1,37 @@
+# 皮肤线（2026-11-03）：在 0.10.78 + 0.10.79 上实测，黍身上特定角度出现三角形的亮斑，忍冬脸和胸口的光影交界成了偏橙的阶梯 / 菱形，
+# 换个角度又没有（实测截图在会话里）。对照：每个机位依次切两个开关，各拍一张——
+#   Characters|Skip see-through card meshes in soft rays：false（0.10.78 方案 A，头发和衣服在遮蔽、间接光里逐纹素）/ true（旧的整块透明卡片）
+#   Skin|Light through thin skin：true / false（皮肤透光）
+# 阶梯跟着哪个开关消失就是哪一步；都不变就是直射阴影（头发卡片的透明测试，阴影射线）。场景：民宿自室，和实机测试同一时段，
+# 乳交跪姿（houshi 15，她正面是 180 度），全裸；机位从下往上看脸、平视胸口和左前方，像实机截图。
+name=skin_terminator_steps
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=1
+shots=bodyonly
+settle=6
+pershot=1
+holdeye=1
+pose=houshi/15
+malesilhouette=0.69
+set=Skin|Debug view|0
+bodyviews=cf_j_head@0.45@180@-25|cf_j_spine03@0.55@180@-20|cf_j_spine03@0.55@135@10|cf_j_head@0.4@200@5
+sweep=Characters|Skip see-through card meshes in soft rays|false|true ; Skin|Light through thin skin|true|false
+
+name=skin_terminator_steps_shu
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png
+outfit=1
+nude=1
+timezone=1
+shots=bodyonly
+settle=6
+pershot=1
+holdeye=1
+pose=aibu/0
+malesilhouette=0.69
+set=Skin|Debug view|0
+bodyviews=cf_j_spine03@0.8@0@0|cf_j_spine03@0.8@30@0|cf_j_spine03@0.8@-30@0|cf_j_spine02@0.9@0@10
+sweep=Characters|Skip see-through card meshes in soft rays|false|true ; Skin|Light through thin skin|true|false

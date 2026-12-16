@@ -1,0 +1,24 @@
+# 皮肤线（2026-11-03）：实机测试中看到忍冬胸口光影交界的菱形阶梯，用面板的"记录当前画面"导出了 5 个机位
+# （<RT2 副本>\UserData\kks_rt\repro_20261103_201042 ... 201107.txt）。当时在剧情模式（记录里时段 -1、卡名空），
+# 日志写着民宿自室的夜里：这里用自由 H 的夜间（3）和她的卡补上；她的根节点在两边都是 (1.48, 0, 0.29)，机位按根节点记录。
+# 每个机位依次切三个开关：
+#   Performance|Opacity micromaps（不透明微网格，0.9.78）：true / false —— 菱形 / 三角形像小三角拼出来的，先怀疑它
+#   Characters|Skip see-through card meshes in soft rays：false（方案 A）/ true（旧的整块透明卡片）
+#   Skin|Light through thin skin：true / false（皮肤透光）
+# 阶梯跟着哪个开关消失就是哪一步；都不变就是直射阴影的别处。
+name=skin_repro_steps_vulp
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=0
+nude=1
+map=18
+timezone=3
+shots=bodyonly
+settle=6
+pershot=1
+holdeye=1
+pose=aibu/0
+malesilhouette=0.68687
+set=Skin|Debug view|0
+cameraviews=v201042@0.02492,0.07879,2.01928@0.00106,-0.97029,-0.24192,-0.00423@23@2.28157|v201048@-0.90863,0.19209,1.85821@0.04823,-0.95175,-0.211,-0.21754@23@2.27449|v201055@-1.2049,0.10683,1.63441@0.07182,-0.92559,-0.22435,-0.29628@23@2.28683|v201100@-1.38818,0.50707,1.70028@0.04843,-0.93443,-0.13965,-0.32403@23@2.27943|v201107@-0.97734,1.56111,2.04874@-0.01572,-0.97329,0.07019,-0.218@23@2.26105
+sweep=Performance|Opacity micromaps|true|false ; Characters|Skip see-through card meshes in soft rays|false|true ; Skin|Light through thin skin|true|false

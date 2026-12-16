@@ -1,0 +1,17 @@
+# 0.10.54 辐射缓存（世界空间哈希网格）开 / 关 / 参考，同一曝光（由 pb_lobby 改）
+name=rc_lobby
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=12
+staybefore=12
+pershot=40
+set=Air|Light in the air (ray traced)|false
+sweep=Indirect light|Radiance cache (hash grid)|false ; Debug|Reference path tracing|true
+holdeye=1

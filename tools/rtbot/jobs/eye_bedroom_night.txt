@@ -1,0 +1,12 @@
+# 眼睛在夜里 / 逆光下出戏（2026-11-01）：自由H 卧室夜里，脸部特写 + 原版着色器普查
+name=eye_bedroom_night
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+map=7218
+timezone=3
+shots=default
+settle=10
+pershot=6
+faceviews=front|left|right|back3l|back3r
+survey=1

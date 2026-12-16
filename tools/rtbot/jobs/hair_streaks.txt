@@ -1,0 +1,15 @@
+# 0.10.54 头发对光线透光（遮蔽、间接光按透过率随机放行，阴影光线按透过率衰减）前后：皮肤线的脸部正面近景（太阳穴两侧和头发
+# 平行的红条纹），加拍间接光（1）、遮蔽（2）、主灯可见性（3）
+name=hair_streaks
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+faceviews=front
+facedist=0.3
+debugshot=*
+debugviews=1,2,3

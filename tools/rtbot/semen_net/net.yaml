@@ -1,0 +1,112 @@
+# 精液弹性网络的经验调试（皮肤线，2026-11-04）。未测的参数按普遍经验，
+# 用高速连拍加宏观感受调。网络的模量 G、弛豫时间 λ、断裂应力 τb 都没有实测。液体线 §67：低于 τb 站住，超过 τb
+# 按以 τb 为屈服应力的 Bingham 膜流；竖直皮肤上能挂住的厚度约 τb/(ρg)。除 elasticity 外与 semen 完全相同。
+
+kksrt: rules/1.2
+
+profiles:
+  liquids:
+    semen.net.t4:
+      label: 精液网络 t4
+      basis: estimated
+      spacing: 1.5
+      density: 1020
+      viscosity: 30
+      yieldStress: 3.9
+      shearThinning:
+        model: cross
+        viscosityInfinite: 0.05
+        time: 20
+        exponent: 0.8
+      elasticity:
+        shearModulus: 20
+        relaxationTime: 100
+        breakingStress: 4
+      surfaceTension: 0.060
+      ior: 1.344
+      absorption: [0.00034, 0.00006, 0.00076]
+      scattering: [1.10, 1.20, 1.32]
+      anisotropy: [0.55, 0.55, 0.55]
+      film: turbid
+      evaporation: 0.08
+      solids: 0.055
+      debugColor: [1.0, 0.1, 0.9]
+      doc: Semen network variant t4 (G 20 Pa, lambda 100 s, breaking 4 Pa - the liquid line's starting point); otherwise as semen. Test only.
+    semen.net.t15:
+      label: 精液网络 t15
+      basis: estimated
+      spacing: 1.5
+      density: 1020
+      viscosity: 30
+      yieldStress: 3.9
+      shearThinning:
+        model: cross
+        viscosityInfinite: 0.05
+        time: 20
+        exponent: 0.8
+      elasticity:
+        shearModulus: 20
+        relaxationTime: 100
+        breakingStress: 15
+      surfaceTension: 0.060
+      ior: 1.344
+      absorption: [0.00034, 0.00006, 0.00076]
+      scattering: [1.10, 1.20, 1.32]
+      anisotropy: [0.55, 0.55, 0.55]
+      film: turbid
+      evaporation: 0.08
+      solids: 0.055
+      debugColor: [1.0, 0.1, 0.9]
+      doc: Semen network variant t15 (G 20 Pa, lambda 100 s, breaking 15 Pa); otherwise as semen. Test only.
+    semen.net.t40:
+      label: 精液网络 t40
+      basis: estimated
+      spacing: 1.5
+      density: 1020
+      viscosity: 30
+      yieldStress: 3.9
+      shearThinning:
+        model: cross
+        viscosityInfinite: 0.05
+        time: 20
+        exponent: 0.8
+      elasticity:
+        shearModulus: 30
+        relaxationTime: 100
+        breakingStress: 40
+      surfaceTension: 0.060
+      ior: 1.344
+      absorption: [0.00034, 0.00006, 0.00076]
+      scattering: [1.10, 1.20, 1.32]
+      anisotropy: [0.55, 0.55, 0.55]
+      film: turbid
+      evaporation: 0.08
+      solids: 0.055
+      debugColor: [1.0, 0.1, 0.9]
+      doc: Semen network variant t40 (G 30 Pa, lambda 100 s, breaking 40 Pa - a 3 to 5 mm bead held on vertical skin); otherwise as semen. Test only.
+    semen.net.t40g20:
+      label: 精液网络 t40g20
+      basis: estimated
+      spacing: 1.5
+      density: 1020
+      viscosity: 30
+      yieldStress: 3.9
+      shearThinning:
+        model: cross
+        viscosityInfinite: 0.05
+        time: 20
+        exponent: 0.8
+      elasticity:
+        shearModulus: 20
+        relaxationTime: 100
+        breakingStress: 40
+      surfaceTension: 0.060
+      ior: 1.344
+      absorption: [0.00034, 0.00006, 0.00076]
+      scattering: [1.10, 1.20, 1.32]
+      anisotropy: [0.55, 0.55, 0.55]
+      film: turbid
+      evaporation: 0.08
+      solids: 0.055
+      debugColor: [1.0, 0.1, 0.9]
+      doc: Semen network variant t40g20 (G 20 Pa, lambda 100 s, breaking 40 Pa - whether the emitter's shortfall comes from G or the breaking stress); otherwise as semen. Test only.

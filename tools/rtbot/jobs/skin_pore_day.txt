@@ -1,0 +1,12 @@
+# 皮肤线：白天近景的毛孔（0 / 0.5 / 1）、头发在脸上的投影、手背和肘部细节：自由H 比基尼正午
+name=skin_pore_day
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=2
+holdeye=1
+bodyviews=cf_J_CheekUp_s_L@0.12@-35@5|cf_J_CheekUp_s_L@0.22@-10@5|cf_s_hand_L@0.2@-80@30|cf_s_elbo_L@0.3@-30@10
+sweep=Skin|Pore detail|0|0.5|1

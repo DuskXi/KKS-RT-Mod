@@ -1,0 +1,12 @@
+# 混合 / 参考 只比直射光：混合关反弹光、反射与自发光照明，参考 0 次反弹（0.10.31）
+name=dir_music_room
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+map=7207
+timezone=1
+shots=default
+settle=10
+pershot=40
+set=Eye adaptation|Eye adaptation (as in games)|false ; Air|Light in the air (ray traced)|false ; Room lighting|Bounce strength|0 ; Reflections|Ray-traced reflections|false ; Indirect light|Glowing surfaces as lights|false ; Debug|Reference: bounces|0
+sweep=Debug|Reference path tracing|true

@@ -1,0 +1,15 @@
+# 合宿所自室天花板白带：不同机位（仰视、平视、俯视）判断是画面顶部的屏幕空间问题还是世界里的光
+name=ix_camp_ceiling
+mode=action
+map=22
+mapmatch=
+door=0
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=12
+pershot=3
+staybefore=12
+views=same:0.49,0.87,-0.09>0.49,0.87,5|high:0.49,1.6,-0.09>0.49,2.2,5

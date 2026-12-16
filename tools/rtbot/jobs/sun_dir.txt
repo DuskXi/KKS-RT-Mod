@@ -1,0 +1,15 @@
+# 0.10.65 太阳方向统一：民宿外景早上 / 白天 / 傍晚，绕人一圈；阴影方向和受光方向是否一致、白平衡（日志）是否按太阳纠正
+name=sun_dir
+mode=action
+map=1
+mapmatch=MinsyukuOutside
+spawn=1.61,0,-62.27
+door=19|18
+cycle=Morning|Daytime|Evening
+member=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png|4
+member=%CARDS%\2026-10新增\Koikatu_F_20260222124051149_安洁莉娜.png|4
+member=%CARDS%\2026-10新增\Vulpisfoglia.png|4
+shots=group
+settle=8
+pershot=4
+staybefore=8

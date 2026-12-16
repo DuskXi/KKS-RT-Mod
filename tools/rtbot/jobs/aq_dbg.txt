@@ -1,0 +1,15 @@
+# 0.9.95 细缝检测验证 / 水族馆人物发白排查
+name=aq_dbg
+mode=action
+map=29
+mapmatch=
+door=0
+cycle=Daytime
+debugshot=default
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=10
+pershot=4
+staybefore=8

@@ -1,0 +1,14 @@
+# 0.10.53 DI：光追反射里看得到发光面（MirroredLight 含 SurfaceEmission），第 4 盏以后 / 发光面的高光又画一遍，是否重复？
+# 反射门槛提到 0.6（木头 0.25、灰泥 0.15 都不再追反射）为底：DI 开 / DI 关 / 参考
+name=di_noon18_refl
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=25
+holdeye=1
+outfit=1
+timezone=1
+map=18
+set=Reflections|Least smoothness|0.6
+sweep=Indirect light|Reuse light samples (ReSTIR DI)|false ; Debug|Reference path tracing|true

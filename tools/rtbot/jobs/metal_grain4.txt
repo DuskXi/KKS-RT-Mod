@@ -1,0 +1,13 @@
+# 0.10.72 金色比基尼的细碎闪点：高光按像素内法线变化加宽（Highlights filtered over the pixel）开 / 关，同一次渲染、曝光固定
+# metal_grain3（20261103_052726）查明闪点不在反射里（过滤后的反射视图颗粒量 4.21 → 4.22，成品 5.9 → 6.3）
+name=metal_grain4
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_bnip01_L@0.25@-20@5
+sweep=Unified lighting|Highlights filtered over the pixel|false

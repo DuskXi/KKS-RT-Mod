@@ -1,0 +1,14 @@
+# 0.10.53 DI 偏亮拆分 3：DI 关（旧做法）为底，同一曝光下：候选 32、DI 开、发光面不当灯（只靠间接光线碰到）、参考。
+# 候选 32 变亮 = 旧做法每次的上限在削；发光面不当灯接近参考 = 发光面直射这条路本身对右墙多给了光
+name=di_noon18_nee
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=25
+holdeye=1
+outfit=1
+timezone=1
+map=18
+set=Indirect light|Reuse light samples (ReSTIR DI)|false
+sweep=Indirect light|Glow samples per texel|32 ; Indirect light|Reuse light samples (ReSTIR DI)|true ; Indirect light|Glowing surfaces as lights|false ; Debug|Reference path tracing|true

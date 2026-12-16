@@ -1,0 +1,28 @@
+# KKS RT Bridge 材质检查器生成的规则：地图材质 "m_kn_pool_tile01"（2026-11-01 15:00，规则集 0142acb535）
+# 用法：改下面 set: 里的数值，存到 BepInEx\config\kks.rtbridge.materials\my-overrides.yaml，在游戏里按 Ctrl+Shift+R 重新读取（不用重开游戏）。
+# 那个文件已经有了的话，只把 “- id: my.m-kn-pool-tile01-0035e7” 这一条加进它同名组（map-optics）的 rules: 里；一个文件只能有一个 pack: 段。
+# 叫这个名字的材质都会用这条规则。数值是检查器里现在的最终值：roughness 0 = 镜面、1 = 完全哑光；metallic 0 = 非金属、1 = 金属。
+#
+# （例子说明：上面四行和下面的内容是检查器“复制为规则”原样给的，只把 roughness 从 0.15 改成了 0.3。
+#   存成 BepInEx\config\kks.rtbridge.materials\my-overrides.yaml 就能用。）
+kksrt: rules/1
+pack:
+  id: my.overrides
+  name: 我的材质覆盖
+  version: 1.0.0
+  priority: 200
+groups:
+  - id: map-optics
+    rules:
+      - id: my.m-kn-pool-tile01-0035e7
+        label: "m_kn_pool_tile01"
+        when: { material: { equals: "m_kn_pool_tile01" } }
+        set:
+          metallic: 0                   # 现在：规则覆盖 (set) · 规则 map.glazed-pool-tile · 包 kksrt.default · map-optics.yaml:116 · 按关键字 'tile'（在材质名里）
+          roughness: 0.3                # 现在：规则覆盖 (set) · 规则 map.glazed-pool-tile · 包 kksrt.default · map-optics.yaml:116 · 按关键字 'tile'（在材质名里）
+          # transmission: 0             # 现在没有值；去掉行首的 # 才生效
+          # diffuseTransmission: 0      # 现在没有值；去掉行首的 # 才生效
+          # clearcoat: 0                # 现在没有值；去掉行首的 # 才生效
+          # clearcoatRoughness: 0       # 现在没有值；去掉行首的 # 才生效
+          # sheenColor: [0, 0, 0]       # 现在没有值；去掉行首的 # 才生效
+          # sheenRoughness: 0           # 现在没有值；去掉行首的 # 才生效

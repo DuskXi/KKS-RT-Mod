@@ -1,0 +1,21 @@
+# 皮肤线：户外硬太阳光下的皮肤（高光形状、双层高光、明暗交界的散射、高光抗锯齿）：民宿外景白天，面向太阳（facelight=0），
+# 脸部正面 / 左侧 0.4 m（第一个成员），Vulpisfoglia、庄方宜；高光抗锯齿关 / 开
+name=skin_hard_sun
+mode=action
+map=1
+mapmatch=MinsyukuOutside
+spawn=1.61,0,-62.27
+door=19|18
+cycle=Daytime
+member=%CARDS%\2026-10新增\Vulpisfoglia.png|3
+member=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png|3
+shots=group
+groupviews=front
+portraits=0
+settle=8
+pershot=5
+facelight=0
+faceviews=front|left
+facedist=0.4
+holdeye=1
+sweep=Skin|Specular antialiasing|false|true

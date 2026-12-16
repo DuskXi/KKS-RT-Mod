@@ -1,0 +1,14 @@
+# 皮肤线：比基尼挡住的部位核对（必须脱衣，nude=1）：乳晕的光泽滑条映射（Vulpisfoglia 乳头光泽 2 → 0.60）、私处黏膜（mucosa：
+# 光滑度 0.70、调试视图 3 里品红）。自由H 正午；乳晕近景、私处近景；普通画面、调试视图 3、10
+name=skin_covered_check
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_s_bnip01_L@0.25@-20@5|cf_j_kokan@0.35@0@-25
+sweep=Skin|Debug view|0|3|10

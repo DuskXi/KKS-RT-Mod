@@ -1,0 +1,14 @@
+# 皮肤线：黏膜的黏液水膜（口腔内侧，规则包 mucosa）：自由H 比基尼，嘴张开 0.8，嘴部正面 / 略从下往上 0.13 m，正午、夜晚；
+# 普通画面和部位调试视图 3（品红 = 黏膜）
+name=skin_mucosa
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+mouth=0.8
+bodyviews=cf_J_MouthMove@0.13@0@0|cf_J_MouthMove@0.13@-20@-15
+sweep=Skin|Debug view|0|3

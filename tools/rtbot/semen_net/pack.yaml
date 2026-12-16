@@ -1,0 +1,18 @@
+# 精液弹性网络的经验调试规则包（皮肤线，2026-11-04）：只在试验时装进 RT2 的 BepInEx\config\kks.rtbridge.materials\semen-net\，
+# 跑完拆掉。不进默认规则包，不随插件安装。
+
+kksrt: rules/1
+
+pack:
+  id: kksrt.skin.semen-net
+  name: 精液弹性网络调试（试验）
+  version: 0.1.0
+  priority: 10
+  naming: gltf
+  authors: [KKS RT Bridge skin line]
+  description: >-
+    Semen network variants (the liquid types semen.net.*): the same as semen, plus the gel network of the attached columns
+    (liquid design sections 67 and 71). Test only.
+
+include:
+  - net.yaml

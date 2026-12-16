@@ -1,0 +1,13 @@
+# 探针取样点偏移（DDGI 2021 法线 + 朝观察者）前后：卧室白天，混合 / 参考同一曝光
+name=pb_bedroom
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+map=7218
+timezone=1
+shots=default
+settle=10
+pershot=40
+set=Air|Light in the air (ray traced)|false
+sweep=Debug|Reference path tracing|true
+holdeye=1

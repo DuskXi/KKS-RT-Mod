@@ -1,0 +1,13 @@
+# 皮肤线：乳晕静脉环是否以乳头为中心（比基尼挡着乳晕，这里必须脱衣）：忍冬，静脉图调试视图 + 真实渲染
+name=skin_vein_areola_vulp
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=1
+shots=default
+settle=10
+pershot=2
+holdeye=1
+bodyviews=cf_s_bust02_L@0.4@-15@5|cf_s_spine03@0.6@0@5
+sweep=Skin|Debug view|9|0

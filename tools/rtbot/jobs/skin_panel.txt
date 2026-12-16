@@ -1,0 +1,13 @@
+# 皮肤线：面板截图（皮肤一栏的新开关“高光抗锯齿”、调试视图 10 / 11 的按钮）：自由H 比基尼正午，默认机位
+name=skin_panel
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+panel=1
+debugshot=default
+debugviews=14

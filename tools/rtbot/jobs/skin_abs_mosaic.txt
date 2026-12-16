@@ -1,0 +1,14 @@
+# 皮肤线：白天腹部的灰蓝斑块（马赛克格子）从哪里来：“间接光也在皮下散射”关 / 开，加间接光、方向间接光、法线、画出的阴影、第 4 盏以后的灯的调试视图
+name=skin_abs_mosaic
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=2
+holdeye=1
+bodyviews=cf_s_spine01@0.45@0@0
+sweep=Skin|Scatter the light around|false|true
+debugshot=*
+debugviews=1,13,15,16,18

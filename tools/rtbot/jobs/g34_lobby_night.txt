@@ -1,0 +1,16 @@
+# 0.10.34 夜景大厅 灯罩只发光：混合 / 参考 / 旧做法
+name=g34_lobby_night
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Night
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=12
+staybefore=12
+pershot=40
+set=Eye adaptation|Eye adaptation (as in games)|false ; Air|Light in the air (ray traced)|false
+sweep=Debug|Reference path tracing|true ; Indirect light|Lamp glass: glow only|false

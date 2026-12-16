@@ -1,0 +1,12 @@
+# 正午日式房间：默认 / 关发光面照明 / 参考（同一曝光），发光面（白天纸门、偏蓝灯片）是否算错
+name=rf_swim_noon
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=40
+holdeye=1
+outfit=1
+timezone=1
+sweep=Indirect light|Glowing surfaces as lights|false ; Debug|Reference path tracing|true
+map=18

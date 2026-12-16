@@ -1,0 +1,118 @@
+# 例子：条件词汇，一条规则演示一种（《写规则》第 4 节）。
+#
+# 这个包不设任何参数：每条规则成立时只在检查器 / resolve 的输出里留下一行 “hit demo.conditions: …”。
+# 装上它不会改变画面，可以拿来试“我的条件到底成不成立”。
+# 校验：KKSRT.Tool validate docs\materials\examples\rules-conditions.yaml
+
+kksrt: rules/1
+
+pack:
+  id: demo.conditions
+  name: 条件演示
+  version: 1.0.0
+
+groups:
+  - id: demo.conditions
+    label: 条件演示（只记录命中，不设参数）
+    select: all            # 每条成立的都记下来（默认 first 只取第一条）
+    order: 300             # 排在默认规则和内置读取之后，可以看到它们定下的值
+    rules:
+      # ---- 名字（按词）
+      - id: words.whole-word
+        doc: "tatami 是一个完整的词：m_tatami_00 成立；ami（4 个字母）只能等于一个词，所以 tatami 里的 ami 不算"
+        when: { names: [ami] }
+      - id: words.part-of-word
+        doc: "5 个字母以上可以是词的一部分：kawara 能匹配 m_ks_kawarayane00 里的 kawarayane"
+        when: { names: [kawara] }
+      - id: words.with-underscore
+        doc: "带 _ 或数字的关键字在整个名字里找：m00_tile00 匹配 m_kn_m00_tile00_00"
+        when: { names: [m00_tile00] }
+
+      # ---- 名字（别的匹配方式）
+      - id: text.contains
+        doc: 任意位置出现（人物类别就是这样认 metal 的：metalbelt 也算）
+        when: { material: { contains: metal } }
+      - id: text.equals
+        doc: 整个名字相等（不区分大小写）
+        when: { texture: { equals: t_ks_m01_door00_00 } }
+      - id: text.starts-with
+        doc: 以它开头
+        when: { material: { startsWith: m_ks_ } }
+      - id: text.glob
+        doc: 通配符：* 任意多个字符，? 一个字符；要匹配整个名字
+        when: { renderer: { glob: "o_ks_m01_*" } }
+      - id: text.regex
+        doc: 正则表达式（YAML 里用单引号，反斜杠不用双写）
+        when: { material: { regex: '^m_.*_(kabe|wall)\d+$' } }
+      - id: text.case-sensitive
+        doc: 区分大小写（默认不区分）
+        when: { target: { contains: Alpha, caseSensitive: true } }
+
+      # ---- 着色器和人物的事实（默认是通配符）
+      - id: fact.shader
+        when: { shader: "KKSUnified/*" }
+      - id: fact.original-shader
+        when: { originalShader: ["Shader Forge/main_*", "Koikano/main_clothes_*"] }
+      - id: fact.target-family-part
+        when: { target: "MainItem*", family: [kk, vplus], part: other }
+      - id: fact.kind-shading-mode
+        when: { kind: character, shading: physical, mode: [freeh, studio] }
+
+      # ---- 现在所在的地图
+      - id: fact.map-number
+        doc: 地图编号（mod 地图从 1000 起）；日志 “Map:” 行里有
+        when: { mapNo: ">= 1000" }
+      - id: fact.map-asset
+        doc: 地图的场景资源名（通配符）
+        when: { mapAsset: "Aquarium*" }
+
+      # ---- 数、开关、材质属性
+      - id: number.queue
+        doc: 渲染队列在 2450 以下（不透明）
+        when: { queue: "< 2450" }
+      - id: flag.overlay
+        doc: >-
+          不是叠加层。开关只能写 true / false，不能写 yes / no。注意 overlay 只有人物材质才有：地图材质上
+          overlay: false 不成立；想说“不是叠加层（包括没有这回事的）”写 not: { overlay: true }
+        when: { overlay: false }
+      - id: props.ramp
+        doc: 材质属性比较；读过的属性会登记成缓存依赖，属性一变就重新解析
+        when: { props: { _AnotherRampFull: "> 0.5" } }
+      - id: props.exists
+        doc: exists / missing：材质有没有这个属性
+        when: { props: { _KKSU_Pbr: exists, _Glossiness: missing } }
+      - id: asset.pbr
+        doc: PBR 卡换着色器之前自带的值（asset.metallic / asset.smoothness / asset.metallicMap）
+        when: { asset: { metallic: ">= 0.5", metallicMap: false } }
+      - id: fact.any-key
+        doc: 任意事实（给以后的新事实留的口子）：值像比较就按数比，否则按通配符
+        when: { fact: { classSlot: ">= 4", target: "*Alpha*" } }
+      - id: keyword.normal-map
+        doc: 材质启用的着色器关键字，列出的都要有
+        when: { keyword: [_NORMALMAP] }
+
+      # ---- 前面已经定下的东西
+      - id: decided.class
+        doc: 已解析的类别（character-class 组定的），默认按相等比
+        when: { class: [leather, metal] }
+      - id: decided.param
+        doc: 已解析的任意参数：数按比较，文本按相等
+        when: { param: { roughness: "< 0.3", kksrt.class: gem } }
+      - id: decided.tagged
+        doc: 前面命中的规则带这个标签（默认包给窗玻璃、纸门、灯、招牌打了 glow-is-light）
+        when: { tagged: glow-is-light }
+
+      # ---- 组合
+      - id: combine.any
+        doc: 任一成立
+        when:
+          any:
+            - { part: body }
+            - { target: "Skin*" }
+      - id: combine.all-not
+        doc: all 全部成立；not 取反
+        when:
+          all:
+            - { kind: map }
+            - { names: [door] }
+          not: { names: [glass, garasu] }

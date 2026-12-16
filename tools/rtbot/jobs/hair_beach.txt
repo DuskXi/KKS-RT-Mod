@@ -1,0 +1,18 @@
+# 0.10.66 头发沿发丝的环境反射（天使环）在开阔天空下：海滩白天，手动机位（wx_beach_sea 的 front / wide），安洁莉娜（双马尾）、
+# 忍冬（金长发）、庄方宜（黑长发）；2026-11-03：机位改成正对人群（人站在出生点 (-121.8, 0, -27.6)、面朝 -x），旧机位来自 wx_beach_sea，人不在画里；同一次渲染开 / 关（sweep），sweep 之前不拍调试视图（曝光会被带偏）
+name=hair_beach
+mode=action
+map=4
+mapmatch=Beach
+door=
+cycle=Daytime
+member=%CARDS%\2026-10新增\Koikatu_F_20260222124051149_安洁莉娜.png|4
+member=%CARDS%\2026-10新增\Vulpisfoglia.png|4
+member=%CARDS%\2026-10新增\庄方宜\庄方宜01[F].png|4
+shots=default
+portraits=0|1|2
+settle=8
+pershot=4
+staybefore=8
+views=front:-125.3,1.55,-27.6>-121.8,1.35,-27.6|face:-123.3,1.6,-27.4>-121.78,1.45,-27.62|three:-124.6,2.2,-25.4>-121.8,1.3,-27.6
+sweep=Unified lighting|Hair reflects along its fibres|false

@@ -1,0 +1,23 @@
+# 皮肤线（2026-11-03）：复现实机测试的乳交射精（houshi 11 パイズリ）。看到的是：胶状精液在下巴、脖子落点放射状甩成一圈圆点（5–10 cm），
+# 不是连着的一条再挂成糊；实测日志最快 29.7 m/s。液体线 13530e3（只认身体外侧、去掉"在体内放掉"）合入后的对照。
+# houshi 的结束动作状态名没核实过（M_OUT_Start 是 sonyu 的），所以用"H liquids test semen"：直接让他的 Obi 发射器按游戏的方式发射，姿势是乳交循环里的。
+# 全裸：看落在胸口、脖子上的形状。男方 alpha 0.69 剪影（和实机测试一样）。皮肤调试视图 15 高亮液体。
+name=skin_semen_houshi11_sil_nude
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=1
+shots=bodyonly
+settle=6
+pershot=1
+holdeye=1
+pose=houshi/11
+malesilhouette=0.69
+set=Liquid|Statistics every (s)|0.5 ; Skin|Debug view|15 ; Liquid|Hidden characters let the liquid through|true
+sweepburst=1
+burstonly=1
+burstsize=1920x1080
+bursttimes=0-3/0.1,3.5-6/0.5,8,10
+bodyviews=cf_j_spine03@0.55@0@55|cf_j_spine03@0.6@90@10
+sweep=Skin|H liquids test semen|true

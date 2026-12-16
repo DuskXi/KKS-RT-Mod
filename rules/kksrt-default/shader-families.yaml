@@ -1,0 +1,96 @@
+# 着色器族：人物材质的着色器换成哪个统一着色器（KKSUnified）。
+#
+# use: character  恋活原版、Vanilla Plus（xukmi）、KKUTS 的人物着色器 → 同属性布局的统一着色器
+#      pbr        PBR 卡片着色器（Az/Standard*）→ 统一着色器，并把 _Color / _Metallic / _Glossiness / 金属贴图翻译过去
+#      eye        虹膜（以及 PBR 的眼白，换回游戏自己的眼白着色器）
+#      sclera     眼白渲染器（cf_Ohitomi_L / R）上的眼白
+# 规则以外的特殊处理仍在代码里：KKUTS / KKUSS 的皮肤（只换皮肤本体，不换透明变体和叠加层）、脸上的附属部件
+# （眼影、眉毛等保持原样）、头发上的光泽层（统一着色时不画）。见 COMPAT.md。
+
+kksrt: rules/1
+
+shaders:
+  # 恋活原版（Shader Swapper 的列表，同 Graphics Port）
+  - { shader: "Shader Forge/main_skin", to: KKSUnified/SkinPlus, family: kk }
+  - { shader: "Koikano/main_skin", to: KKSUnified/SkinPlus, family: kk }
+  - { shader: "Shader Forge/main_hair", to: KKSUnified/HairPlus, family: kk }
+  - { shader: "Koikano/hair_main_sun", to: KKSUnified/HairPlus, family: kk }
+  - { shader: "Shader Forge/main_hair_front", to: KKSUnified/HairFrontPlus, family: kk }
+  - { shader: "Koikano/hair_main_sun_front", to: KKSUnified/HairFrontPlus, family: kk }
+  - { shader: "Shader Forge/main_opaque", to: KKSUnified/MainOpaquePlus, family: kk }
+  - { shader: "Shader Forge/main_opaque2", to: KKSUnified/MainOpaquePlus, family: kk }
+  - { shader: "Koikano/main_clothes_opaque", to: KKSUnified/MainOpaquePlus, family: kk }
+  - { shader: "Shader Forge/main_alpha", to: KKSUnified/MainAlphaPlus, family: kk }
+  - { shader: "Koikano/main_clothes_alpha", to: KKSUnified/MainAlphaPlus, family: kk }
+  - { shader: "Shader Forge/main_item", to: KKSUnified/MainItemPlus, family: kk }
+  - { shader: "Koikano/main_clothes_item", to: KKSUnified/MainItemPlus, family: kk }
+  # Vanilla Plus（xukmi 的 KKShadersPlus）：同名
+  - { shader: xukmi/SkinPlus, to: KKSUnified/SkinPlus, family: vplus }
+  - { shader: xukmi/SkinPlusReflect, to: KKSUnified/SkinPlusReflect, family: vplus }
+  - { shader: xukmi/SkinPlusTess, to: KKSUnified/SkinPlusTess, family: vplus }
+  - { shader: xukmi/SkinPlusTessReflect, to: KKSUnified/SkinPlusTessReflect, family: vplus }
+  - { shader: xukmi/HairPlus, to: KKSUnified/HairPlus, family: vplus }
+  - { shader: xukmi/HairFrontPlus, to: KKSUnified/HairFrontPlus, family: vplus }
+  - { shader: xukmi/MainOpaquePlus, to: KKSUnified/MainOpaquePlus, family: vplus }
+  - { shader: xukmi/MainOpaquePlusTess, to: KKSUnified/MainOpaquePlusTess, family: vplus }
+  - { shader: xukmi/MainAlphaPlus, to: KKSUnified/MainAlphaPlus, family: vplus }
+  - { shader: xukmi/MainAlphaPlusTess, to: KKSUnified/MainAlphaPlusTess, family: vplus }
+  - { shader: xukmi/MainItemPlus, to: KKSUnified/MainItemPlus, family: vplus }
+  - { shader: xukmi/MainItemAlphaPlus, to: KKSUnified/MainItemAlphaPlus, family: vplus }
+  # 0.5.3：带反射的 V+ 头发（卡里用 ME 设的：导出的材质里 820 个）和工作室道具着色器（飞霄的发饰）
+  - { shader: xukmi/HairPlusReflect, to: KKSUnified/HairPlus, family: vplus }
+  - { shader: xukmi/HairFrontPlusReflect, to: KKSUnified/HairFrontPlus, family: vplus }
+  - { shader: "Shader Forge/main_item_studio", to: KKSUnified/MainItemPlus, family: kk }
+  - { shader: "Shader Forge/main_item_studio_alpha", to: KKSUnified/MainItemAlphaPlus, family: kk }
+  # 0.5.3：KKUTS（恋活着色器 + Unity-Chan Toon Shader 光照），贴图和颜色同恋活
+  - { shader: KKUTShair, to: KKSUnified/HairPlus, family: kkuts }
+  - { shader: KKUTS, to: KKSUnified/MainItemPlus, family: kkuts }
+  - { shader: KKUTSalpha, to: KKSUnified/MainItemAlphaPlus, family: kkuts }
+
+  # 0.5.4：Az/Standard*（Acezen 的 PBR 着色器，卡片用 ME 设：黍的衣服、庄方宜的头发）
+  - { shader: Az/Standard, to: KKSUnified/MainItemPlus, use: pbr, family: pbr }
+  - { shader: Az/StandardCutoff, to: KKSUnified/MainItemPlus, use: pbr, family: pbr }
+  - { shader: Az/StandardItem, to: KKSUnified/MainItemPlus, use: pbr, family: pbr }
+  - { shader: Az/StandardItemCutout, to: KKSUnified/MainItemPlus, use: pbr, family: pbr }
+  # 0.10.36：某些衣服 mod 自带的 IBL_Shader_*（属性和 Standard 一样：_Color、_MainTex、_Metallic、_Glossiness、_NormalMap）；
+  # 留在自己的着色器上时不受场景光，自由H 卧室女主角的颈饰夜里是一圈发白的条纹
+  - { shader: IBL_Shader_alpha, to: KKSUnified/MainItemAlphaPlus, use: pbr, family: pbr }
+  - { shader: IBL_Shader_cutoff, to: KKSUnified/MainItemPlus, use: pbr, family: pbr }
+  - { shader: IBL_Shader, to: KKSUnified/MainItemPlus, use: pbr, family: pbr }
+  - { shader: Az/StandardCloth, to: KKSUnified/MainItemPlus, use: pbr, family: pbr }
+  # 0.10.59（阶段二衣服）：卡片自带的丝袜着色器（庄方宜：颜色 _StockingColor 0.05、正对时最低不透明度 _MinAlpha 0.485，
+  # 自己按菲涅尔变不透明、matcap 高光，不受场景光）。换成薄纱：丝的颜色当底色（PBR 色调），_MinAlpha 当正对时的遮盖，
+  # 斜看的遮盖由统一着色器按纱层路径算（KKSUCloth.cginc）；表面（尼龙）在 character-surface 的 surface.stockings。
+  # 层次照卡片原样：它和连体打底是同一网格，队列 2400，先画；打底（画着紧身衣和肉色腿，2450）后画在同一深度上把它盖住。
+  # 卡片在自己着色器下的样子（renders\20261102_115054 sheer_orig，统一着色关）就是肉色亮面丝袜 + 绿色紧身衣，黑丝看不见。
+  # 试过把它露出来：沿法线外推 0.5 毫米（values: { _KKSU_Lift: 0.0005 }）挡掉了整个打底（紧身衣一起没了）；排到打底之后
+  # （queue: 2451）黑丝盖住了紧身衣——都改了卡片的设计，不用
+  - { shader: Custom/MatCapStockingsFresnel_DoubleNormal_Safe, to: KKSUnified/MainItemAlphaPlus, use: pbr, family: pbr, copy: { _Color: _StockingColor, _Alpha: _MinAlpha } }
+  - { shader: Az/StandardClothCutout, to: KKSUnified/MainItemPlus, use: pbr, family: pbr }
+  - { shader: Az/StandardHair, to: KKSUnified/MainItemPlus, use: pbr, family: pbr }
+  - { shader: Az/StandardAlpha, to: KKSUnified/MainItemAlphaPlus, use: pbr, family: pbr }
+  - { shader: Az/StandardItemAlpha, to: KKSUnified/MainItemAlphaPlus, use: pbr, family: pbr }
+  - { shader: Az/StandardClothAlpha, to: KKSUnified/MainItemAlphaPlus, use: pbr, family: pbr }
+
+  # 眼睛：所有虹膜换到统一的 EyePlus（和脸一起按头部朝向受光，卡里的高光层保持全亮）；PBR 眼白换回游戏的
+  - { shader: Az/StandardEye, to: KKSUnified/EyePlus, use: eye, family: pbr }
+  - { shader: Koikano/main_eye, to: KKSUnified/EyePlus, use: eye, family: kk }
+  - { shader: xukmi/EyePlus, to: KKSUnified/EyePlus, use: eye, family: vplus }
+  - { shader: "Shader Forge/toon_eye_lod0", to: KKSUnified/EyePlus, use: eye, family: kk }
+  - { shader: Az/StandardEyeW, to: Koikano/main_eyew, use: eye, family: pbr }
+  # 0.6.5：眼白渲染器上的眼白（不论卡给的是哪个着色器）
+  - { shader: Koikano/main_eyew, to: KKSUnified/EyeWPlus, use: sclera, family: kk }
+  - { shader: Az/StandardEyeW, to: KKSUnified/EyeWPlus, use: sclera, family: pbr }
+  - { shader: xukmi/EyeWPlus, to: KKSUnified/EyeWPlus, use: sclera, family: vplus }
+  - { shader: "Shader Forge/toon_eyew_lod0", to: KKSUnified/EyeWPlus, use: sclera, family: kk }
+  # 0.10.35：脸上的叠层（眼线、眉毛、眼线阴影）：游戏用眼白着色器画它们；留在卡的着色器上时吃的是游戏原来的光，
+  # 夜里被曝光放大成白线。换到 FaceOverlayPlus：按脸在那一点受的光着色，按贴图透明度混合，保留眼白的模板（眉毛照样透过刘海）
+  - { shader: Koikano/main_eyew, to: KKSUnified/FaceOverlayPlus, use: face-overlay, family: kk }
+  - { shader: "Shader Forge/toon_eyew_lod0", to: KKSUnified/FaceOverlayPlus, use: face-overlay, family: kk }
+  - { shader: xukmi/EyeWPlus, to: KKSUnified/FaceOverlayPlus, use: face-overlay, family: vplus }
+  - { shader: Az/StandardEyeW, to: KKSUnified/FaceOverlayPlus, use: face-overlay, family: pbr }
+  # 有的卡用半透明物品着色器画眼线 / 眼影（V+ 的 MainAlphaPlus(Tess)、KK 的 main_alpha、KKS 的 main_clothes_alpha）：颜色就是贴图
+  - { shader: xukmi/MainAlphaPlus, to: KKSUnified/FaceOverlayPlus, use: face-overlay, family: vplus }
+  - { shader: xukmi/MainAlphaPlusTess, to: KKSUnified/FaceOverlayPlus, use: face-overlay, family: vplus }
+  - { shader: "Shader Forge/main_alpha", to: KKSUnified/FaceOverlayPlus, use: face-overlay, family: kk }
+  - { shader: Koikano/main_clothes_alpha, to: KKSUnified/FaceOverlayPlus, use: face-overlay, family: kk }

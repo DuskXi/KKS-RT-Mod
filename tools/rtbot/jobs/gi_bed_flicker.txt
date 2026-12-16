@@ -1,0 +1,13 @@
+# 0.10.53 ReSTIR GI 时间复用修正（权重 0 的蓄水池也计入候选数）后，极暗卧室的画面是否随时间忽明忽暗：同一镜头每 3 秒一张，共 8 张
+# （sweep 只为连拍：文件名带设置值，值要各不相同；这间卧室夜里没有发光面，候选数不影响画面。不开调试视图，免得切视图打断历史）
+name=gi_bed_flicker
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=3
+holdeye=1
+outfit=4
+timezone=3
+map=7218
+sweep=Indirect light|Glow samples per texel|9|10|11|12|13|14|15

@@ -1,0 +1,15 @@
+# 0.10.57 第 4 盏以后的灯 / 发光面的滤波半径（房间）3.5 / 2 / 1.25 对参考：大厅夜里花盆腿的投影、平坦地面的噪点
+name=mf_lobby_night
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Night
+shots=default
+portraits=
+settle=12
+staybefore=12
+pershot=30
+holdeye=1
+set=Air|Light in the air (ray traced)|false
+sweep=Indirect light|Lights beyond four: filter radius (room)|2|1.25 ; Debug|Reference path tracing|true

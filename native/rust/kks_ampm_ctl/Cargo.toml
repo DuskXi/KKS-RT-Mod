@@ -1,0 +1,23 @@
+[package]
+name = "kks_ampm_ctl"
+description = "Host side of the adaptive MPM liquid: dynamic grid controller, particle resampling, relayout clock (port of mucus.fused.relayout)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+# no libtest unit-test executable for the library (the checks are the plain program below)
+[lib]
+test = false
+doctest = false
+
+# std only (no dependencies): the workspace builds --offline --locked
+[dependencies]
+
+# the checks against the Python reference's fixtures: a plain program, no test harness (the harness brings process
+# spawning in, which an anti-virus' heuristic flags)
+[[test]]
+name = "fixtures"
+path = "tests/fixtures/main.rs"
+harness = false

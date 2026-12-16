@@ -1,0 +1,16 @@
+# 室内白天普查：发光灯具和 Unity 灯（白天室内没开灯 / 灯具没有对应光源）
+name=pf_minshuku_slit
+mode=action
+map=19
+mapmatch=
+door=1
+cycle=Daytime
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=12
+pershot=3
+staybefore=12
+timing=8
+timingsweep=Unified lighting|Seams let no sky in (cm)|3|0|3

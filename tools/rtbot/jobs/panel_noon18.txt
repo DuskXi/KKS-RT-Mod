@@ -1,0 +1,14 @@
+# 0.10.49 面板（Ctrl+Shift+End）宽度：内容固定在面板宽度内、长开关换行；同 bl_swim_noon18 场景，最后打开面板截屏（顶部、滚到底）
+name=panel_noon18
+mode=freeh
+outfit=1
+timezone=1
+map=18
+shots=default
+settle=10
+pershot=10
+holdeye=1
+debugshot=default
+debugviews=18
+panel=1
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png

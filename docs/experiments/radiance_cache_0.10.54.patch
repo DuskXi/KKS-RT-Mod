@@ -1,0 +1,589 @@
+﻿diff --git a/managed/RtBridgePlugin.cs b/managed/RtBridgePlugin.cs
+index 4d2afbc..42bcc43 100644
+--- a/managed/RtBridgePlugin.cs
++++ b/managed/RtBridgePlugin.cs
+@@ -30,7 +30,7 @@ namespace KKSRTBridge
+     public class RtBridgePlugin : BaseUnityPlugin
+     {
+         public const string GUID = "kks.rtbridge";
+-        public const string Version = "0.10.53";
++        public const string Version = "0.10.54";
+ 
+         // must match RenderEvent / BridgeState in RTBridge.cpp
+         private const int EventInit = 1, EventFrame = 2, EventShutdown = 3;
+@@ -197,6 +197,7 @@ namespace KKSRTBridge
+         private ConfigEntry<bool> _manyLights; // 0.10.29
+         private ConfigEntry<bool> _directReuse; // 0.10.53: ReSTIR DI
+         private ConfigEntry<int> _directNeighbours, _directFrames; // 0.10.53
++        private ConfigEntry<bool> _radianceCache; // 0.10.54
+         private ConfigEntry<int> _emitterCandidates;
+         private ConfigEntry<float> _glareStrength, _glareTail;
+         private ConfigEntry<float> _sunMorning, _sunDay, _sunEvening, _sunHeight, _sunTurn;
+@@ -369,6 +370,11 @@ namespace KKSRTBridge
+             _directFrames = Config.Bind("Indirect light", "Reuse light samples: frames kept", 20, new ConfigDescription(
+                 "0.10.53: how many frames' candidates a reservoir carries on at most (temporal reuse); 1: this frame's only.",
+                 new AcceptableValueRange<int>(1, 64)));
++            _radianceCache = Config.Bind("Indirect light", "Radiance cache (hash grid)", true,
++                "0.10.54: the light arriving at surfaces, kept in small cells over the world (their size growing with the distance, " +
++                "one per side a surface faces), measured where the indirect light's rays land; the second bounce takes the bounces " +
++                "after it from there, the probes only where a cell has nothing yet. Under eaves and in doorways the probes in the open " +
++                "air answered for surfaces that see little of the sky. Off: the probes alone (0.10.32 - 0.10.53).");
+             _emitterCandidates = Config.Bind("Indirect light", "Glow samples per texel", 8, new ConfigDescription(
+                 "Candidate points on the glowing pieces per texel, resampled by what each gives there (one shadow ray for the one kept).",
+                 new AcceptableValueRange<int>(1, 32)));
+@@ -1062,6 +1068,7 @@ namespace KKSRTBridge
+                 Native.RTB_SetLampGlass(_lampGlassGlowOnly.Value ? 1 : 0); // 0.10.34
+                 Native.RTB_SetManyLights(_manyLights.Value && UnifiedActive ? 1 : 0); // 0.10.29
+                 Native.RTB_SetDI(_directReuse.Value ? 1 : 0, _directFrames.Value, _directNeighbours.Value, 12f); // 0.10.53
++                Native.RTB_SetRadianceCache(_radianceCache.Value ? 1 : 0, 0.15f, 256f); // 0.10.54
+                 // 0.9.47: the debug view (the render bot's _KKSU_RoomDebug) for the bridge's own passes too
+                 Native.RTB_SetDebugView(Mathf.RoundToInt(Shader.GetGlobalVector(RoomDebugId).x));
+                 // 0.9.41: the room's shader takes the traced reflection only on surfaces at least this smooth
+@@ -6575,17 +6582,35 @@ namespace KKSRTBridge
+             // managed\Materials\BuiltinStages.cs), resolved once per material and cached
+             MaterialHooks.CharacterSurface(material, cls, _physicalChara.Value, out float smoothness, out float metallic);
+             LogCharacterMaterial(material, cls);
+-            float key = smoothness + metallic * 10f;
++            float transmission = cls == UnifiedShading.ClassHair ? HairTransmission(material) : 0f; // 0.10.54
++            float key = smoothness + metallic * 10f + transmission * 100f;
+             if (_charaSurfaceSent.TryGetValue(id, out float sent) && Mathf.Abs(sent - key) < 1e-4f)
+                 return;
+             _charaSurfaceSent[id] = key;
+-            Native.RTB_SetMaterialSurface(id, smoothness, metallic, 0f);
++            Native.RTB_SetMaterialSurface(id, smoothness, metallic, transmission);
++            if (transmission > 0f)
++                Logger.LogInfo("Character hair: '" + material.name + "' lets " + transmission.ToString("0.00") + " of the light through to the rays");
+             // 0.9.45: what each character material is to the rays (to check a card's gloss against what the user sees)
+             if (smoothness > 0f)
+                 Logger.LogInfo("Character surface: '" + material.name + "' class " + cls + ", smoothness " + smoothness.ToString("0.00") +
+                                ", metallic " + metallic.ToString("0.00"));
+         }
+ 
++        // 0.10.54: how much light a lock of hair (one card) lets through to the rays: the gaps between its strands and what the
++        // fibres pass on, more the lighter the hair (blonde fibres pass much of the light, dark ones absorb it): 0.15 for black,
++        // about 0.5 for blonde (its _Color's linear luminance 0.8). The shadow rays pass it by that share each layer, the
++        // occlusion's and indirect light's rays go on with that chance (RtShaders.hlsl HitInGap)
++        private static float HairTransmission(Material material)
++        {
++            float lum = 0.5f;
++            if (material.HasProperty("_Color"))
++            {
++                Color c = material.GetColor("_Color").linear;
++                lum = Mathf.Clamp01(0.2126f * c.r + 0.7152f * c.g + 0.0722f * c.b);
++            }
++            return Mathf.Clamp(0.15f + 0.45f * lum, 0.15f, 0.55f);
++        }
++
+         private void SendMaterialColor(Material material)
+         {
+             int id = material.GetInstanceID();
+@@ -6971,6 +6996,7 @@ namespace KKSRTBridge
+             _restir.Value = PanelToggle(_restir.Value, " 样本复用（ReSTIR GI：跨帧、跨邻居共享间接光样本，阴影里细节更多）"); // 0.10.15
+             _emitters.Value = PanelToggle(_emitters.Value, " 发光面当光源（灯罩、亮窗、招牌直接照亮周围，带阴影）"); // 0.10.21
+             _directReuse.Value = PanelToggle(_directReuse.Value, " 直射样本复用（ReSTIR DI：第 4 盏以后的灯和发光面跨帧、跨邻居共享样本，噪点更少）"); // 0.10.53
++            _radianceCache.Value = PanelToggle(_radianceCache.Value, " 辐射缓存（世界空间哈希网格：第三次以后的反弹，屋檐下 / 门洞不再被露天探针照亮）"); // 0.10.54
+             PanelIntSlider("复用时每点光线数", _restirRays, 1, 16);
+             PanelSlider("复用：保留帧数", _restirHistory, 1f, 30f, "0");
+             PanelIntSlider("复用：邻居数", _restirNeighbours, 0, 8);
+@@ -9073,6 +9099,7 @@ namespace KKSRTBridge
+         [DllImport(Dll)] internal static extern void RTB_SetLampGlass(int glowOnly); // 0.10.34
+         [DllImport(Dll)] internal static extern void RTB_SetManyLights(int on); // 0.10.29
+         [DllImport(Dll)] internal static extern void RTB_SetDI(int on, float history, int neighbours, float reach); // 0.10.53
++        [DllImport(Dll)] internal static extern void RTB_SetRadianceCache(int on, float nearestCell, float samples); // 0.10.54
+         [DllImport(Dll)] internal static extern IntPtr RTB_GetManyLightView(out int width, out int height); // 0.10.29
+         [DllImport(Dll)] internal static extern void RTB_SetSkinTransmission(int on, float dRed, float dGreen, float dBlue); // stage 2 (the skin line)
+         [DllImport(Dll)] internal static extern void RTB_SetSkinSlab(float z0Red, float z0Green, float z0Blue, float zbRed, float zbGreen, float zbBlue); // stage 2
+diff --git a/native/RTBridge.cpp b/native/RTBridge.cpp
+index e06b03a..9df9345 100644
+--- a/native/RTBridge.cpp
++++ b/native/RTBridge.cpp
+@@ -156,6 +156,8 @@ namespace
+     constexpr int MaxRoomLights = 16; // 0.7.1: Lights[] in RtShaders.hlsl (4 float4 each); 0.9.88: 16 (was 8)
+     constexpr UINT64 GIReservoirBytes = 48; // 0.10.15: GIReservoir in RtShaders.hlsl
+     constexpr UINT64 DIReservoirBytes = 44; // 0.10.53: DIReservoir in RtShaders.hlsl
++    constexpr UINT CacheSlots = 1u << 20;   // 0.10.54: the radiance cache's slots (CacheSlots in RtShaders.hlsl), 40 bytes each
++    constexpr UINT64 CacheBytes = static_cast<UINT64>(CacheSlots) * 40u;
+     constexpr UINT MaxEmitters = 256; // 0.10.21: glowing ranges listed as lights (EmitterRange in RtShaders.hlsl, 64 bytes)
+     struct EmitterRangeCpu
+     {
+@@ -558,6 +560,7 @@ namespace
+     float g_perfParams[4] = {1.0f, 0.0f, 0.0f, 0.0f};     // 0.10.18 (g_sceneMutex)
+     float g_emitterParams[4] = {0.0f, 1.0f, 8.0f, 0.0f};  // 0.10.21 (g_sceneMutex): y on, z candidates
+     float g_diParams[4] = {1.0f, 20.0f, 4.0f, 12.0f};     // 0.10.53 (g_sceneMutex): ReSTIR DI on, history cap (M), neighbours, reach
++    float g_cacheParams[4] = {1.0f, 0.15f, 0.0f, 256.0f}; // 0.10.54 (g_sceneMutex): the radiance cache on, nearest cell size, -, samples held
+     std::atomic<void*> g_fogSrv{nullptr};
+     std::atomic<int> g_fogWidth{0}, g_fogHeight{0};
+     std::atomic<void*> g_manySrv{nullptr}; // 0.10.29
+@@ -623,6 +626,7 @@ namespace
+         float skinParams[4];     // stage 2 (the skin line): x the light through thin skin on, yzw the diffuse mean free path (mm)
+         float skinSlab[8];       // stage 2: xyz z0 per channel (mm), then xyz zb per channel (mm): the slab diffusion's depths
+         float diParams[4];       // 0.10.53: ReSTIR DI: x 0 off / 1 on, no history yet / 2 on; y the history's cap (M), z neighbours, w reach
++        float cacheParams[4];    // 0.10.54: the radiance cache: x on, y the nearest cells' size (m), z 1 the frame it starts afresh, w samples held
+     };
+     static_assert(sizeof(FrameConstants) <= ConstantsSize, "constants must fit their block");
+ 
+@@ -801,6 +805,9 @@ namespace
+         ComPtr<ID3D12Resource> giReservoirs12[2];
+         UINT64 giReservoirFrames = 0;
+         ComPtr<ID3D12Resource> diReservoirs12[2]; // 0.10.53: ReSTIR DI's reservoirs (lights 4 - 15, the glowing pieces)
++        ComPtr<ID3D12Resource> radianceCache12;   // 0.10.54: the radiance cache (hash grid, u34)
++        bool cacheWasOn = false;                  // 0.10.54: it ran last frame (else it starts afresh)
++        D3D12_GPU_VIRTUAL_ADDRESS cacheResolveRayGenRecord = 0; // 0.10.54
+         UINT64 diReservoirFrames = 0;
+         D3D12_GPU_VIRTUAL_ADDRESS manySpatialRayGenRecord = 0; // 0.10.53
+         D3D12_GPU_VIRTUAL_ADDRESS giSpatialRayGenRecord = 0;
+@@ -1474,7 +1481,7 @@ namespace
+         ranges[14].BaseShaderRegister = 1;
+         ranges[14].RegisterSpace = 10;
+         ranges[14].OffsetInDescriptorsFromTableStart = HeapSkinTrans;
+-        D3D12_ROOT_PARAMETER parameters[12] = {};
++        D3D12_ROOT_PARAMETER parameters[13] = {};
+         parameters[0].ParameterType = D3D12_ROOT_PARAMETER_TYPE_DESCRIPTOR_TABLE;
+         parameters[0].DescriptorTable.NumDescriptorRanges = 15;
+         parameters[0].DescriptorTable.pDescriptorRanges = ranges;
+@@ -1516,6 +1523,10 @@ namespace
+             parameters[p].Descriptor.ShaderRegister = 32 + (p - 10);
+             parameters[p].ShaderVisibility = D3D12_SHADER_VISIBILITY_ALL;
+         }
++        // 0.10.54: [12] u34 the radiance cache (root UAV: a raw buffer)
++        parameters[12].ParameterType = D3D12_ROOT_PARAMETER_TYPE_UAV;
++        parameters[12].Descriptor.ShaderRegister = 34;
++        parameters[12].ShaderVisibility = D3D12_SHADER_VISIBILITY_ALL;
+         D3D12_STATIC_SAMPLER_DESC sampler = {};
+         sampler.Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR;
+         sampler.AddressU = sampler.AddressV = sampler.AddressW = D3D12_TEXTURE_ADDRESS_MODE_WRAP;
+@@ -1524,7 +1535,7 @@ namespace
+         sampler.ShaderRegister = 0;
+         sampler.ShaderVisibility = D3D12_SHADER_VISIBILITY_ALL;
+         D3D12_ROOT_SIGNATURE_DESC rootDesc = {};
+-        rootDesc.NumParameters = 12;
++        rootDesc.NumParameters = 13;
+         rootDesc.pParameters = parameters;
+         rootDesc.NumStaticSamplers = 1;
+         rootDesc.pStaticSamplers = &sampler;
+@@ -1572,20 +1583,20 @@ namespace
+         }
+ 
+         // ray tracing pipeline state object
+-        const wchar_t* exportNames[33] = {L"RayGen", L"BadgeRayGen", L"ShadowRayGen", L"AORayGen", L"AOTemporalRayGen", L"AOBlurRayGen",
++        const wchar_t* exportNames[34] = {L"RayGen", L"BadgeRayGen", L"ShadowRayGen", L"AORayGen", L"AOTemporalRayGen", L"AOBlurRayGen",
+                                           L"AOFilter2RayGen", L"AOFilter4RayGen", L"GIRayGen", L"Miss", L"ShadowMiss", L"ClosestHit", L"BadgeHit",
+                                           L"SceneAnyHit", L"ReflectionRayGen", L"ReflTemporalRayGen", L"ReflFilterRayGen", L"ProbeRayGen",
+                                           L"ProbeStateRayGen", L"ProbeIrradianceRayGen", L"ProbeDistanceRayGen", L"LightTemporalRayGen",
+                                           L"FogRayGen", L"GISpatialRayGen", L"CloudMapRayGen", L"EmitterPowerRayGen", L"EmitterCdfRayGen",
+                                           L"FogFilterRayGen", L"ReferenceRayGen", L"ManyLightRayGen", L"ManyFilterRayGen",
+-                                          L"SkinTransmissionRayGen", L"ManySpatialRayGen"};
+-        D3D12_EXPORT_DESC exports[33] = {};
+-        for (int i = 0; i < 33; i++)
++                                          L"SkinTransmissionRayGen", L"ManySpatialRayGen", L"CacheResolveRayGen"};
++        D3D12_EXPORT_DESC exports[34] = {};
++        for (int i = 0; i < 34; i++)
+             exports[i].Name = exportNames[i];
+         D3D12_DXIL_LIBRARY_DESC library = {};
+         library.DXILLibrary.pShaderBytecode = g_RtShaders;
+         library.DXILLibrary.BytecodeLength = sizeof(g_RtShaders);
+-        library.NumExports = 33;
++        library.NumExports = 34;
+         library.pExports = exports;
+ 
+         // the scene's hit group: its any-hit shader only runs for non-opaque (cut-out) geometry
+@@ -1648,21 +1659,23 @@ namespace
+         // 0.10.29: + lights 4 - 15 direct and its filter at 24, 25 x 64; misses at 26 x 64, hit groups at 27 x 64
+         // stage 2 (the skin line): + the light through thin skin at 26 x 64; misses at 27 x 64, hit groups at 28 x 64
+         // 0.10.53: + ReSTIR DI's spatial reuse at 27 x 64; misses at 28 x 64, hit groups at 29 x 64
+-        const wchar_t* names[32] = {L"RayGen", L"BadgeRayGen", L"ShadowRayGen", L"AORayGen", L"AOTemporalRayGen", L"AOBlurRayGen",
++        // 0.10.54: + the radiance cache's resolve at 28 x 64; misses at 29 x 64, hit groups at 30 x 64
++        const wchar_t* names[33] = {L"RayGen", L"BadgeRayGen", L"ShadowRayGen", L"AORayGen", L"AOTemporalRayGen", L"AOBlurRayGen",
+                                     L"AOFilter2RayGen", L"AOFilter4RayGen", L"GIRayGen", L"ReflectionRayGen", L"ReflTemporalRayGen", L"ReflFilterRayGen",
+                                     L"ProbeRayGen", L"ProbeStateRayGen", L"ProbeIrradianceRayGen", L"ProbeDistanceRayGen", L"LightTemporalRayGen",
+                                     L"FogRayGen", L"GISpatialRayGen", L"CloudMapRayGen", L"EmitterPowerRayGen", L"EmitterCdfRayGen",
+                                     L"FogFilterRayGen", L"ReferenceRayGen", L"ManyLightRayGen", L"ManyFilterRayGen",
+-                                    L"SkinTransmissionRayGen", L"ManySpatialRayGen", L"Miss", L"ShadowMiss", L"HitGroup", L"BadgeHitGroup"};
+-        const UINT64 offsets[32] = {0, TableAlignment, 2 * TableAlignment, 3 * TableAlignment, 4 * TableAlignment, 5 * TableAlignment,
++                                    L"SkinTransmissionRayGen", L"ManySpatialRayGen", L"CacheResolveRayGen", L"Miss", L"ShadowMiss", L"HitGroup",
++                                    L"BadgeHitGroup"};
++        const UINT64 offsets[33] = {0, TableAlignment, 2 * TableAlignment, 3 * TableAlignment, 4 * TableAlignment, 5 * TableAlignment,
+                                     6 * TableAlignment, 7 * TableAlignment, 8 * TableAlignment, 9 * TableAlignment, 10 * TableAlignment,
+                                     11 * TableAlignment, 12 * TableAlignment, 13 * TableAlignment, 14 * TableAlignment, 15 * TableAlignment,
+                                     16 * TableAlignment, 17 * TableAlignment, 18 * TableAlignment, 19 * TableAlignment, 20 * TableAlignment,
+                                     21 * TableAlignment, 22 * TableAlignment, 23 * TableAlignment, 24 * TableAlignment,
+-                                    25 * TableAlignment, 26 * TableAlignment, 27 * TableAlignment, 28 * TableAlignment,
+-                                    28 * TableAlignment + RecordSize, 29 * TableAlignment, 29 * TableAlignment + RecordSize};
+-        unsigned char table[30 * TableAlignment] = {};
+-        for (int i = 0; i < 32; i++)
++                                    25 * TableAlignment, 26 * TableAlignment, 27 * TableAlignment, 28 * TableAlignment, 29 * TableAlignment,
++                                    29 * TableAlignment + RecordSize, 30 * TableAlignment, 30 * TableAlignment + RecordSize};
++        unsigned char table[31 * TableAlignment] = {};
++        for (int i = 0; i < 33; i++)
+         {
+             const void* id = properties->GetShaderIdentifier(names[i]);
+             if (!id)
+@@ -1703,8 +1716,9 @@ namespace
+         b.manyFilterRayGenRecord = base + 25 * TableAlignment;
+         b.skinTransRayGenRecord = base + 26 * TableAlignment; // stage 2 (the skin line)
+         b.manySpatialRayGenRecord = base + 27 * TableAlignment; // 0.10.53
+-        b.missTable = base + 28 * TableAlignment;
+-        b.hitTable = base + 29 * TableAlignment;
++        b.cacheResolveRayGenRecord = base + 28 * TableAlignment; // 0.10.54
++        b.missTable = base + 29 * TableAlignment;
++        b.hitTable = base + 30 * TableAlignment;
+         return true;
+     }
+ 
+@@ -1815,6 +1829,12 @@ namespace
+         // 0.10.21: the emitters listed (mapped for good) and their power
+         if (!CreateUavBuffer(b.dev12.Get(), static_cast<UINT64>(MaxEmitters * 2 + 4) * 4u, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, b.emitterPower12))
+             return false;
++        // 0.10.54: the radiance cache (40 MB; failing leaves the probes alone for the third bounce on)
++        if (!CreateUavBuffer(b.dev12.Get(), CacheBytes, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, b.radianceCache12))
++        {
++            Log("the radiance cache could not be created: the probes alone hold the bounces after the second");
++            b.radianceCache12.Reset();
++        }
+         for (UINT s = 0; s < FrameSlots; s++)
+         {
+             if (!CreateUploadBuffer(b.dev12.Get(), static_cast<UINT64>(MaxEmitters) * sizeof(EmitterRangeCpu), b.emitters[s]))
+@@ -4149,7 +4169,11 @@ bool UpdateMesh(Bridge& b, UINT slot, int id, const SceneMesh& source, const std
+                 constants.skinSlab[c] = g_skinSlab[c];
+                 constants.skinSlab[4 + c] = g_skinSlab[4 + c];
+                 constants.diParams[c] = g_diParams[c]; // 0.10.53
++                constants.cacheParams[c] = g_cacheParams[c]; // 0.10.54
+             }
++            // 0.10.54: the radiance cache with its buffer and unified lighting; cleared the frame it comes (back) on
++            constants.cacheParams[0] = constants.cacheParams[0] > 0.5f && b.radianceCache12 && g_unified ? 1.0f : 0.0f;
++            constants.cacheParams[2] = constants.cacheParams[0] > 0.5f && !b.cacheWasOn ? 1.0f : 0.0f;
+             if (!b.skinTrans12)
+                 constants.skinParams[0] = 0.0f;
+             // 0.10.29: lights 4 - 15 direct only with their textures (else they stay with the indirect light)
+@@ -4315,6 +4339,7 @@ bool UpdateMesh(Bridge& b, UINT slot, int id, const SceneMesh& source, const std
+         b.list->SetComputeRootUnorderedAccessView(9, b.emitterPower12->GetGPUVirtualAddress());
+         b.list->SetComputeRootUnorderedAccessView(10, (b.diReservoirs12[0] ? b.diReservoirs12[0] : b.counters)->GetGPUVirtualAddress()); // 0.10.53
+         b.list->SetComputeRootUnorderedAccessView(11, (b.diReservoirs12[1] ? b.diReservoirs12[1] : b.counters)->GetGPUVirtualAddress());
++        b.list->SetComputeRootUnorderedAccessView(12, (b.radianceCache12 ? b.radianceCache12 : b.counters)->GetGPUVirtualAddress()); // 0.10.54
+         b.list->SetPipelineState1(b.pipeline.Get());
+ 
+         D3D12_DISPATCH_RAYS_DESC dispatch = {};
+@@ -4420,6 +4445,18 @@ bool UpdateMesh(Bridge& b, UINT slot, int id, const SceneMesh& source, const std
+             }
+         }
+         b.list->EndQuery(b.timestamps.Get(), D3D12_QUERY_TYPE_TIMESTAMP, stampBase + 4);
++        // 0.10.54: the radiance cache: last frame's samples into its cells' means, before the indirect light reads them
++        if (occlusion && b.radianceCache12 && constants.cacheParams[0] > 0.5f)
++        {
++            dispatch.RayGenerationShaderRecord.StartAddress = b.cacheResolveRayGenRecord;
++            dispatch.Width = 1024;
++            dispatch.Height = CacheSlots / 1024;
++            b.list->DispatchRays(&dispatch);
++            b.list->ResourceBarrier(1, &stepDone);
++            b.cacheWasOn = true;
++        }
++        else
++            b.cacheWasOn = false;
+         if (occlusion)
+         {
+             // 0.8.4: the indirect light's rays, a step of their own (timed apart from the occlusion's)
+@@ -5878,6 +5915,16 @@ RTB_API void RTB_SetDI(int on, float history, int neighbours, float reach)
+     g_diParams[3] = std::isfinite(reach) ? (std::min)((std::max)(reach, 1.0f), 64.0f) : 12.0f;
+ }
+ 
++// 0.10.54: the radiance cache (hash grid) for the bounces after the second: on, the nearest cells' size (m), samples a
++// cell's mean holds at most
++RTB_API void RTB_SetRadianceCache(int on, float nearestCell, float samples)
++{
++    std::lock_guard<std::mutex> lock(g_sceneMutex);
++    g_cacheParams[0] = on != 0 ? 1.0f : 0.0f;
++    g_cacheParams[1] = std::isfinite(nearestCell) ? (std::min)((std::max)(nearestCell, 0.02f), 2.0f) : 0.15f;
++    g_cacheParams[3] = std::isfinite(samples) ? (std::min)((std::max)(samples, 16.0f), 4096.0f) : 256.0f;
++}
++
+ // stage 2 (the skin line): the light through thin skin: on, the diffuse mean free path per channel (mm, 1 / the transport
+ // coefficient)
+ RTB_API void RTB_SetSkinTransmission(int on, float dRed, float dGreen, float dBlue)
+diff --git a/native/RtShaders.hlsl b/native/RtShaders.hlsl
+index fcab00b..01cda82 100644
+--- a/native/RtShaders.hlsl
++++ b/native/RtShaders.hlsl
+@@ -173,6 +173,8 @@ cbuffer Frame : register(b0)
+     float4 SkinSlab1;      // stage 2: xyz the extrapolated boundary zb = 2 A D per channel (mm)
+     float4 DIParams;       // 0.10.53: ReSTIR DI for lights 4 - 15 and the glowing pieces: x 0 off / 1 on, no history yet / 2 on;
+                            // y the history's cap (M), z neighbours, w their reach (texels)
++    float4 CacheParams;    // 0.10.54: the radiance cache (hash grid): x 1 on, y the nearest cells' size (m), z 1 the frame it starts
++                           // afresh (cleared), w the samples a cell's mean remembers at most
+ };
+ 
+ // 0.10.16: the cloud layer, the same code the visible sky (PhysicalSky.shader) draws it with
+@@ -358,6 +360,9 @@ float3 RoomAmbientAt(float3 n);
+ float3 ProbeIrradianceAt(float3 position, float3 normal, float3 incoming);
+ float3 ProbeIrradianceAtLive(float3 position, float3 normal, float3 incoming);
+ float3 ProbeIrradianceCover(float3 position, float3 normal, float3 incoming, out float covered, bool filtered = true);
++float3 CacheIrradiance(float3 position, float3 normal, out float covered); // 0.10.54
++uint HashTexel(uint2 p);                                                 // 0.10.54: HitInGap
++void CacheAdd(float3 position, float3 normal, float3 incoming);           // 0.10.54
+ uint KeyBlockers();
+ float3 HalfTexelWorld(uint2 index, out float distance, out uint2 texel, out uint2 depthDims); // 0.10.47: AOFilter4RayGen
+ 
+@@ -385,6 +390,17 @@ bool HitInGap(Payload p)
+     if (p.T < 0.0)
+         return false;
+     GeometryRecord g = Geometries[p.Record];
++    // 0.10.54: a character's surface that lets light through (hair: its class, by its colour) lets the ray on by its share,
++    // as the shadow rays pass it (PassesLight): one lock of hair dims, several overlapping darken. Decided per hit (where the
++    // ray landed, the frame), averaged by the histories. Met as solid (0.9.2 - 0.10.53), a strand lying on the cheek cut a
++    // black line into the occlusion and a dark patch into the indirect light beside it, and the skin's scattering filled it
++    // red: streaks along the hair at the temples (the skin line's noon close-up, 2026-11-02)
++    if ((g.Kind & 1u) == 0u && g.Transmission > 0.0 && PerfParams.x > 0.5)
++    {
++        uint h = HashTexel(uint2(asuint(p.T) ^ (p.Primitive * 0x9E3779B9u), asuint(p.Bary.x) ^ asuint(p.Bary.y) ^ (uint(AOParams.w) * 0x85EBCA6Bu)));
++        if (float(h & 0xFFFFu) / 65536.0 < g.Transmission)
++            return true;
++    }
+     if (g.Texture == NoTexture || g.MeshSlot == NoTexture)
+         return false;
+     uint3 corners = MeshIndices[NonUniformResourceIndex(g.MeshSlot)].Load3((g.FirstIndex + p.Primitive * 3u) * 4u);
+@@ -2020,7 +2036,8 @@ void AORayGen()
+         float r = sqrt(u);
+         float3 direction = tangent * (r * cos(phi)) + bitangent * (r * sin(phi)) + normal * sqrt(max(0.0, 1.0 - u));
+         // 0.8.3: through see-through parts as the indirect light's rays (a ray starting inside a head of hair stopped at every card)
+-        open += VisibleIndirect(origin, normalize(direction), 0.001, AOParams.x, MaskSeen) ? 1.0 : 0.0;
++        // 0.10.54: what gets through (a lock of hair passes part of it), not passed / blocked
++        open += TransmittanceIndirect(origin, normalize(direction), 0.001, AOParams.x, MaskSeen);
+     }
+     AORaw[index] = open / float(rays);
+ }
+@@ -2149,10 +2166,13 @@ float3 SecondBounce(Payload p, RayDesc ray, uint giHash, uint j)
+         // 0.10.32: probes from the third bounce (ProbeParams.x 2): the light arriving where this ray landed from everything
+         // else (the probes: the third bounce on), in place of the series. The probes' own errors (their light leaking under
+         // a thin roof: the minshuku's eaves 5 times the reference's light) then reach the picture one reflectance weaker
+-        if (ProbeParams.x > 1.5)
++        // 0.10.54: the radiance cache's cell there first, the probes where it has nothing yet
++        if (ProbeParams.x > 1.5 || CacheParams.x > 0.5)
+         {
+             float covered;
+-            float3 around = ProbeIrradianceCover(qPosition, qn, second.Direction, covered);
++            float3 around = CacheIrradiance(qPosition, qn, covered);
++            if (covered < 0.5 && ProbeParams.x > 1.5)
++                around = ProbeIrradianceCover(qPosition, qn, second.Direction, covered);
+             if (covered > 0.5)
+             {
+                 lit += around * Bounce.w;
+@@ -2160,12 +2180,19 @@ float3 SecondBounce(Payload p, RayDesc ray, uint giHash, uint j)
+             }
+         }
+         float3 further = BounceAlbedo(q) * lit + BounceGlow(q, qPosition); // 0.10.34: BounceGlow
++        // 0.10.54: what arrived at the first hit from this direction, into its cell (the room's surfaces only: a character
++        // moves on and leaves its cells behind)
++        if ((Geometries[p.Record].Kind & 1u) != 0u)
++            CacheAdd(hitPosition, hn, further);
+         return min(BounceAlbedo(p) * further * series * Bounce.w, Unified.z);
+     }
+     // 0.8.7: the sky lighting what the first ray landed on (0.10.32: with the probes, nothing after it)
+-    if (ProbeParams.x > 1.5)
++    if (ProbeParams.x > 1.5 || CacheParams.x > 0.5)
+         series = 1.0;
+-    return min(BounceAlbedo(p) * EscapedSky(second.Origin, second.Direction, hn) * series * Bounce.w, Unified.z);
++    float3 sky = EscapedSky(second.Origin, second.Direction, hn);
++    if ((Geometries[p.Record].Kind & 1u) != 0u)
++        CacheAdd(hitPosition, hn, sky); // 0.10.54
++    return min(BounceAlbedo(p) * sky * series * Bounce.w, Unified.z);
+ }
+ 
+ // the texel's candidates (its own rays) into a reservoir, then last frame's reservoir where this surface was
+@@ -2295,14 +2322,18 @@ void ReSTIRCandidates(uint2 index, float3 origin, float3 normal, float3 tangent,
+             {
+                 GIReservoir prev = PreviousReservoir(ReservoirIndex(uint2(previous)), odd);
+                 float distance = length(origin - CameraPos.xyz);
+-                if (prev.ReceiverNormal != 0u && all(isfinite(prev.Receiver)) && isfinite(prev.W) && prev.W > 0.0 &&
++                // 0.10.54: a reservoir whose rays found no light (W 0) counts its candidates too (the 1/M weights; DI's
++                // temporal step had the same flaw and doubled a wall's light beside door posts, 0.10.53): taking last frame's
++                // only when it held light let a dark texel's rare bright find carry on undiluted
++                if (prev.ReceiverNormal != 0u && all(isfinite(prev.Receiver)) && isfinite(prev.W) && prev.W >= 0.0 &&
++                    ReservoirM(prev) > 0.0 &&
+                     length(prev.Receiver - thenOrigin) < 0.02 + 0.02 * distance && dot(UnpackNormal(prev.ReceiverNormal), normal) > 0.9)
+                 {
+                     float prevM = min(ReservoirM(prev), max(ReSTIRParams.y, 1.0) * m);
+                     float pd;
+                     float3 direction = ReservoirDirection(prev, origin, pd);
+                     float3 prevLight = ReservoirRadiance(prev);
+-                    float target = GITarget(prevLight, direction, normal);
++                    float target = prev.W > 0.0 ? GITarget(prevLight, direction, normal) : 0.0;
+                     float wPrev = target * prev.W * prevM;
+                     float total = wSum + wPrev;
+                     float pick = float(HashTexel(uint2(giHash, 0x3C6EF372u)) & 0xFFFFu) / 65536.0;
+@@ -4866,6 +4897,177 @@ float3 ProbeIrradianceCover(float3 position, float3 normal, float3 incoming, out
+     return float3(0.0, 0.0, 0.0);
+ }
+ 
++// ---- 0.10.54: the world's radiance cache, a hash grid (Binder, Fricke, Keller 2019, "Massively Parallel Path Space
++// Filtering": cells of a size growing with the distance from the camera, found by hashing their coordinates; the same idea
++// as the world-space caches of the path-traced games, written from the paper). The probes (0.9.2, DDGI) hold the light at
++// points 0.6 - 3 m apart and interpolate between them; under the minshuku's eaves and in its doorway the open air's probes
++// answered for surfaces that see little of the sky (0.9 - 1.3 stops over the reference; probes off: on it). Here a cell
++// holds what arrived at the surfaces inside it facing one way (six bins by the normal's main axis), measured where the
++// indirect light's rays landed: each texel's second bounce is a cosine sample of the light arriving at its first hit (the
++// surface it met, lit by the lights, the sky, and this cache where it lands: every bounce on, as the frames go by). The
++// second bounce asks the cell where it lands for the bounces after it, the probes where the cell has nothing yet.
++// One raw buffer (u34): keys (4 bytes a slot, 0 free), this frame's sums (4 x 4: rgb in fixed point, the count), the cell's
++// running mean (4 x 4: rgb, the samples it holds), its age (4: frames since a sample). CacheResolveRayGen folds the sums in
++// at the start of a frame
++RWByteAddressBuffer RadianceCache : register(u34);
++static const uint CacheSlots = 1u << 20;
++static const uint CacheProbes = 8u;          // slots looked at past the hashed one
++static const uint CacheSumsAt = CacheSlots * 4u;
++static const uint CacheMeansAt = CacheSlots * 20u;
++static const uint CacheAgesAt = CacheSlots * 36u;
++
++uint CacheMix(uint h, uint v)
++{
++    v *= 0xcc9e2d51u;
++    v = (v << 15) | (v >> 17);
++    v *= 0x1b873593u;
++    h ^= v;
++    h = (h << 13) | (h >> 19);
++    return h * 5u + 0xe6546b64u;
++}
++
++uint CacheFinal(uint h)
++{
++    h ^= h >> 16;
++    h *= 0x85ebca6bu;
++    h ^= h >> 13;
++    h *= 0xc2b2ae35u;
++    return h ^ (h >> 16);
++}
++
++// the fixed point of the sums: a sample at the rays' cap (Unified.z) is 2^19, so 1024 of them fit 32 bits
++float CacheScale()
++{
++    return 524288.0 / max(Unified.z, 1e-3);
++}
++
++// the cell holding a surface point with normal n: its slot's hash and the key stored there (never 0)
++void CacheCell(float3 position, float3 n, out uint h, out uint key)
++{
++    float d = length(position - CameraPos.xyz);
++    float nearest = max(CacheParams.y, 0.02);
++    // one cell about 2.5 % of the distance across (a few dozen half-size texels), in steps of two
++    float level = clamp(ceil(log2(max(d * 0.025 / nearest, 1.0))), 0.0, 12.0);
++    float size = nearest * exp2(level);
++    // a quarter cell off the surface along its normal: a floor lying on a cell boundary stays in one cell
++    int3 c = int3(floor((position + n * (0.25 * size)) / size));
++    float3 a = abs(n);
++    uint axis = a.x > a.y ? (a.x > a.z ? 0u : 2u) : (a.y > a.z ? 1u : 2u);
++    uint bin = axis * 2u + ((axis == 0u ? n.x : axis == 1u ? n.y : n.z) < 0.0 ? 1u : 0u);
++    uint tag = uint(level) | (bin << 8);
++    h = CacheFinal(CacheMix(CacheMix(CacheMix(CacheMix(0x9747b28cu, asuint(c.x)), asuint(c.y)), asuint(c.z)), tag));
++    key = CacheFinal(CacheMix(CacheMix(CacheMix(CacheMix(0x5bd1e995u, asuint(c.z)), tag), asuint(c.x)), asuint(c.y))) | 1u;
++}
++
++// the light arriving at a surface point with normal n from everything around (the probes' units: the cosine-weighted mean),
++// as the cache holds it; covered 0 where the cell has fewer than 4 samples
++float3 CacheIrradiance(float3 position, float3 n, out float covered)
++{
++    covered = 0.0;
++    if (CacheParams.x < 0.5)
++        return float3(0.0, 0.0, 0.0);
++    uint h, key;
++    CacheCell(position, n, h, key);
++    [loop]
++    for (uint k = 0u; k <= CacheProbes; k++)
++    {
++        uint slot = (h + k) & (CacheSlots - 1u);
++        uint stored = RadianceCache.Load(slot * 4u);
++        if (stored == 0u)
++            return float3(0.0, 0.0, 0.0);
++        if (stored == key)
++        {
++            float4 mean = asfloat(RadianceCache.Load4(CacheMeansAt + slot * 16u));
++            if (!(mean.w >= 4.0) || !all(isfinite(mean.rgb)))
++                return float3(0.0, 0.0, 0.0);
++            covered = 1.0;
++            return max(mean.rgb, 0.0);
++        }
++    }
++    return float3(0.0, 0.0, 0.0);
++}
++
++// one cosine sample of the light arriving at a surface point with normal n, into its cell (taking a free slot for it)
++void CacheAdd(float3 position, float3 n, float3 incoming)
++{
++    if (CacheParams.x < 0.5 || !all(isfinite(incoming)))
++        return;
++    uint h, key;
++    CacheCell(position, n, h, key);
++    [loop]
++    for (uint k = 0u; k <= CacheProbes; k++)
++    {
++        uint slot = (h + k) & (CacheSlots - 1u);
++        uint prior;
++        RadianceCache.InterlockedCompareExchange(slot * 4u, 0u, key, prior);
++        if (prior != 0u && prior != key)
++            continue;
++        uint at = CacheSumsAt + slot * 16u, count;
++        RadianceCache.InterlockedAdd(at + 12u, 1u, count);
++        if (count < 1024u)
++        {
++            uint3 q = uint3(min(max(incoming, 0.0), Unified.z) * CacheScale() + 0.5);
++            RadianceCache.InterlockedAdd(at, q.r);
++            RadianceCache.InterlockedAdd(at + 4u, q.g);
++            RadianceCache.InterlockedAdd(at + 8u, q.b);
++        }
++        return;
++    }
++}
++
++// at the start of a frame, over every slot: last frame's samples into the cell's mean (it forgets 5 % a frame, holds at most
++// CacheParams.w samples), the sums cleared; a cell no sample reached for 120 frames, or every cell on a new map (the probes'
++// fresh frame) or when the cache comes on, freed
++[shader("raygeneration")]
++void CacheResolveRayGen()
++{
++    uint2 index = DispatchRaysIndex().xy;
++    uint slot = index.y * DispatchRaysDimensions().x + index.x;
++    if (slot >= CacheSlots)
++        return;
++    uint sumsAt = CacheSumsAt + slot * 16u, meanAt = CacheMeansAt + slot * 16u, ageAt = CacheAgesAt + slot * 4u;
++    // every slot, used or not (the buffer's first contents are not promised to be zero)
++    if (ProbeParams.w > 0.5 || CacheParams.z > 0.5)
++    {
++        RadianceCache.Store(slot * 4u, 0u);
++        RadianceCache.Store4(sumsAt, uint4(0u, 0u, 0u, 0u));
++        RadianceCache.Store4(meanAt, uint4(0u, 0u, 0u, 0u));
++        RadianceCache.Store(ageAt, 0u);
++        return;
++    }
++    uint key = RadianceCache.Load(slot * 4u);
++    if (key == 0u)
++        return;
++    uint4 sums = RadianceCache.Load4(sumsAt);
++    RadianceCache.Store4(sumsAt, uint4(0u, 0u, 0u, 0u));
++    float4 mean = asfloat(RadianceCache.Load4(meanAt));
++    if (!all(isfinite(mean)))
++        mean = float4(0.0, 0.0, 0.0, 0.0);
++    mean.rgb *= HistoryScale(); // the eye's light scale this frame against the last
++    uint age = RadianceCache.Load(ageAt);
++    uint n = min(sums.w, 1024u);
++    if (n > 0u)
++    {
++        // the sums were made last frame: its light scale too
++        float3 fresh = float3(sums.xyz) / (CacheScale() * float(n)) * HistoryScale();
++        float held = min(mean.w * 0.95, max(CacheParams.w, 16.0));
++        mean.rgb = (mean.rgb * held + fresh * float(n)) / (held + float(n));
++        mean.w = held + float(n);
++        age = 0u;
++    }
++    else
++        age++;
++    if (age > 120u)
++    {
++        RadianceCache.Store(slot * 4u, 0u);
++        RadianceCache.Store4(meanAt, uint4(0u, 0u, 0u, 0u));
++        RadianceCache.Store(ageAt, 0u);
++        return;
++    }
++    RadianceCache.Store4(meanAt, asuint(mean));
++    RadianceCache.Store(ageAt, age);
++}
++
+ [shader("miss")]
+ void Miss(inout Payload payload)
+ {

@@ -1,0 +1,24 @@
+{
+  "common": [["Unified shading", "Face: flatten shading", "0"], ["Unified shading", "Face: keep cast shadows off", "0"]],
+  "1": {
+    "h25": [["Skin", "Skin reflectance scale", "1"], ["Skin", "Skin colour saturation", "1"], ["Skin", "Skin colour hue shift", "-25"],
+            ["Skin", "Scattering distance scale", "3"], ["Skin", "Skin surface film", "0.8"], ["Skin", "Skin surface film smoothness", "0.8"],
+            ["Skin", "Peach fuzz", "0.3"]],
+    "h35": [["Skin", "Skin colour hue shift", "-35"]],
+    "h35s08": [["Skin", "Skin colour saturation", "0.8"]]
+  },
+  "2": {
+    "h15": [["Skin", "Skin reflectance scale", "0.7"], ["Skin", "Skin colour saturation", "1.8"], ["Skin", "Skin colour hue shift", "-15"],
+            ["Skin", "Scattering distance scale", "3"], ["Skin", "Skin surface film", "0.15"], ["Skin", "Skin surface film smoothness", "0.55"],
+            ["Skin", "Peach fuzz", "0.6"]],
+    "h25": [["Skin", "Skin colour hue shift", "-25"]],
+    "h25s22": [["Skin", "Skin colour saturation", "2.2"]]
+  },
+  "3": {
+    "h25": [["Skin", "Skin reflectance scale", "0.9"], ["Skin", "Skin colour saturation", "2"], ["Skin", "Skin colour hue shift", "-25"],
+            ["Skin", "Scattering distance scale", "2.5"], ["Skin", "Skin surface film", "1"], ["Skin", "Skin surface film smoothness", "0.93"],
+            ["Skin", "Peach fuzz", "0.3"]],
+    "h35": [["Skin", "Skin colour hue shift", "-35"]],
+    "h35s24": [["Skin", "Skin colour saturation", "2.4"]]
+  }
+}

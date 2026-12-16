@@ -1,0 +1,26 @@
+# 例子：用 PBR 着色器（Az/Standard*）做饰品的卡，让金属度高的饰品走“金属”类别。
+#
+# 默认规则只按名字认金属（metal / 金属）；PBR 饰品的金属度会用在光追反射里，但类别仍是“布”，
+# 预设里金属那一行（颜色、高光）就用不上。这条规则只管 mika_ 开头的材质。
+#
+# 装法（现在）：放进  BepInEx\config\kks.rtbridge.materials\
+# 校验：KKSRT.Tool validate rules\kksrt-default docs\materials\examples\card-pbr-metal.yaml
+
+kksrt: rules/1
+
+pack:
+  id: com.example.card-mika
+  name: Mika 的饰品
+  version: 1.0.0
+
+groups:
+  - id: character-class
+    rules:
+      - id: mika.pbr-metal
+        label: "Mika: PBR accessories with metallic >= 0.5"
+        # family: pbr = 原来是 PBR 着色器；asset.metallic = 卡里写的金属度（换着色器之前读的）
+        when:
+          material: { startsWith: mika_ }
+          family: pbr
+          asset: { metallic: ">= 0.5" }
+        set: { kksrt.class: metal }

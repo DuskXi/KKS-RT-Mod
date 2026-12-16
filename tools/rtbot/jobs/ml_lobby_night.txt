@@ -1,0 +1,17 @@
+# 0.10.29 多光源直射：夜景大厅 开 / 关 + 计时
+name=ml_lobby_night
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Night
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=12
+pershot=3
+staybefore=12
+sweep=Indirect light|Lights beyond four: direct|false
+timing=8
+timingsweep=Indirect light|Lights beyond four: direct|true|false|true

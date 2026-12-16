@@ -1,0 +1,41 @@
+/* 文档站的样式补充：系统字体（中文优先）、主题色、正文行宽与表格 */
+:root {
+  --md-text-font: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Hiragino Sans GB", system-ui, sans-serif;
+  --md-code-font: "Cascadia Code", "JetBrains Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+}
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #1f3a5f;
+  --md-primary-fg-color--light: #35557f;
+  --md-primary-fg-color--dark: #16294a;
+  --md-accent-fg-color: #c2572b;
+  --md-typeset-a-color: #2a5d9f;
+}
+[data-md-color-scheme="slate"] {
+  --md-hue: 218;
+  --md-primary-fg-color: #18243a;
+  --md-primary-fg-color--light: #2a3b5c;
+  --md-primary-fg-color--dark: #101a2c;
+  --md-accent-fg-color: #f0935f;
+  --md-typeset-a-color: #8fb8ee;
+}
+body, input { font-family: var(--md-text-font); }
+code, pre, kbd { font-family: var(--md-code-font); }
+.md-typeset { font-size: 0.78rem; line-height: 1.75; }
+.md-typeset h1 { font-weight: 650; letter-spacing: 0; }
+.md-typeset h2 { font-weight: 620; margin-top: 2em; padding-bottom: 0.25em; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset h3 { font-weight: 600; }
+.md-typeset table:not([class]) { font-size: 0.72rem; display: table; width: 100%; }
+.md-typeset table:not([class]) th { white-space: nowrap; }
+.md-typeset code { word-break: break-word; }
+.md-grid { max-width: 76rem; }
+
+/* 首页的分类卡片 */
+.kks-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.8rem; margin: 1.2em 0 2em; }
+.kks-cards > a {
+  display: block; padding: 0.9rem 1rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.5rem;
+  color: var(--md-default-fg-color); background: var(--md-default-bg-color); transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.kks-cards > a:hover { border-color: var(--md-accent-fg-color); box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.08); transform: translateY(-1px); }
+.kks-cards > a strong { display: block; font-size: 0.82rem; margin-bottom: 0.25rem; color: var(--md-typeset-a-color); }
+.kks-cards > a span { display: block; font-size: 0.7rem; line-height: 1.55; color: var(--md-default-fg-color--light); }
+.kks-lead { font-size: 0.9rem; line-height: 1.8; color: var(--md-default-fg-color--light); max-width: 46rem; }

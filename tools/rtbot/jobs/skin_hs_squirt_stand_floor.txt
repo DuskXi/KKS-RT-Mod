@@ -1,0 +1,19 @@
+# 皮肤线高速连拍（2026-11-03）：站立姿势，潮吹（游戏粒子 2 LiquidSio，液体模拟接管，squirt 实测物性，30 mL / 3 s，3 m/s）；完整着色。
+# 镜头：脚边地面，斜上 40 度，看落地后的铺展、溅射和水坑。从设值那一刻起按游戏时间连拍 1920x1080（0-2 s 每 0.1 s，之后每 0.5 s 到 6 s，再 7、8、10 s），
+# 不拍 4K（会卡游戏约 2 s，模拟时间不走）。每个镜头单独一个任务，场景干净。液体统计每 0.5 s 一行。
+name=skin_hs_squirt_stand_floor
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=bodyonly
+settle=10
+pershot=1
+holdeye=1
+set=Liquid|Statistics every (s)|0.5 ; Liquid|Surface terms|All
+sweepburst=1
+burstonly=1
+burstsize=1920x1080
+bursttimes=0-2/0.1,2.5-6/0.5,7,8,10
+bodyviews=cf_j_foot_L@1.0@20@40
+sweep=Skin|H liquids test particle|2

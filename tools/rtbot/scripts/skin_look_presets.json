@@ -1,0 +1,176 @@
+{
+ "doc": "Anime-plus skin looks after three reference pictures (<notes>/reports/skin_look_refs), matched by eye and by numbers over 8 iterations (<notes>/reports/skin_look_final.jpg; tools/rtbot/scripts/skin_match_day.py). Tuned under soft light (an overcast sky: Clouds Coverage 1); the references are soft-lit, and under the hard sun the terminator stays a cliff whatever the skin. Common: the head shaded as the body. The camera's white balance and film curve are the main line's (being changed). 2026-11-11 (iteration 14-15, the body back in the rays): look 1 creamier (film 0.2 / 0.68, highlight haze 0.6 x3), look 2 paler and creamy (saturation 0.9, hue -30, haze 0.5 x2.5), look 3 saturation 1.4: with the body in the rays its own bounce light and the creases warm the skin. Iteration 17 (the user: oily sheen for references 1 and 3): look 1 an oil film over all of the skin (film 1, smoothness 0.85); the sweat film alone came out duller (its smoothness 0.65, and it covers the oily film), and look 3 shows no sheen on the beach view at all (the belly faces the dark ground under an overcast sky: nothing bright to mirror). Iteration 26 (2026-11-12; the user: reference 4 oily and fleshy, ours a glaze): the glaze is the highlight's hard edge (log-luminance gradient on the highlight's outline: reference 1 0.029, ours 0.08 - 0.15); look 1's film smoothness 0.85 -> 0.72 and haze 0.6 -> 0.8 halve it under the room's lamps (0.084 -> 0.043); an uneven applied oil sharpens it again (its patches' edges), so none. Visible veins (the user's own setting, off by default) draw bluish lines over a lean card's breasts that read as marble: off, the same skin reads softer (not part of the looks).",
+ "common": [
+  [
+   "Unified shading",
+   "Face: flatten shading",
+   "0"
+  ],
+  [
+   "Unified shading",
+   "Face: keep cast shadows off",
+   "0"
+  ]
+ ],
+ "1 porcelain pink": [
+  [
+   "Skin",
+   "Skin reflectance scale",
+   "1"
+  ],
+  [
+   "Skin",
+   "Skin colour saturation",
+   "1"
+  ],
+  [
+   "Skin",
+   "Skin colour hue shift",
+   "-40"
+  ],
+  [
+   "Skin",
+   "Scattering distance scale",
+   "3"
+  ],
+  [
+   "Skin",
+   "Skin surface film",
+   "1"
+  ],
+  [
+   "Skin",
+   "Skin surface film smoothness",
+   "0.72"
+  ],
+  [
+   "Skin",
+   "Peach fuzz",
+   "0.3"
+  ],
+  [
+   "Skin",
+   "Drawn shade colour",
+   "1.5"
+  ],
+  [
+   "Skin",
+   "Deep tissue scattering",
+   "2"
+  ],
+  [
+   "Skin",
+   "Skin highlight haze",
+   "0.8"
+  ],
+  [
+   "Skin",
+   "Skin highlight haze width",
+   "3"
+  ]
+ ],
+ "2 warm peach satin": [
+  [
+   "Skin",
+   "Skin reflectance scale",
+   "0.8"
+  ],
+  [
+   "Skin",
+   "Skin colour saturation",
+   "0.9"
+  ],
+  [
+   "Skin",
+   "Skin colour hue shift",
+   "-30"
+  ],
+  [
+   "Skin",
+   "Scattering distance scale",
+   "3"
+  ],
+  [
+   "Skin",
+   "Skin surface film",
+   "0.3"
+  ],
+  [
+   "Skin",
+   "Skin surface film smoothness",
+   "0.65"
+  ],
+  [
+   "Skin",
+   "Peach fuzz",
+   "0.6"
+  ],
+  [
+   "Skin",
+   "Drawn shade colour",
+   "2"
+  ],
+  [
+   "Skin",
+   "Deep tissue scattering",
+   "2"
+  ],
+  [
+   "Skin",
+   "Skin highlight haze",
+   "0.5"
+  ],
+  [
+   "Skin",
+   "Skin highlight haze width",
+   "2.5"
+  ]
+ ],
+ "3 wet glossy": [
+  [
+   "Skin",
+   "Skin reflectance scale",
+   "0.9"
+  ],
+  [
+   "Skin",
+   "Skin colour saturation",
+   "1.4"
+  ],
+  [
+   "Skin",
+   "Skin colour hue shift",
+   "-30"
+  ],
+  [
+   "Skin",
+   "Scattering distance scale",
+   "2.5"
+  ],
+  [
+   "Skin",
+   "Skin surface film",
+   "1"
+  ],
+  [
+   "Skin",
+   "Skin surface film smoothness",
+   "0.95"
+  ],
+  [
+   "Skin",
+   "Peach fuzz",
+   "0.3"
+  ],
+  [
+   "Skin",
+   "Drawn shade colour",
+   "1.5"
+  ],
+  [
+   "Skin",
+   "Deep tissue scattering",
+   "2"
+  ]
+ ]
+}

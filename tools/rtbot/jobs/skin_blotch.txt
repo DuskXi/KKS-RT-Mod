@@ -1,0 +1,15 @@
+# 皮肤线：近景脸上淡青 / 粉的斑驳（skin_gloss_sweat0 嘴部 0.15 m，20261102_102232；出汗 0 也有）拆来源：
+# 间接光也走皮下散射关 / 开，之后的房间调试视图 1（间接光）、4（反射）
+name=skin_blotch
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\庄方宜\庄方宜01[F].png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=3
+holdeye=1
+bodyviews=cf_J_MouthMove@0.15@-35@5
+sweep=Skin|Scatter the light around|false|true
+debugshot=MouthMove_-35
+debugviews=1,4

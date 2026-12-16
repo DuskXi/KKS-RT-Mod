@@ -1,0 +1,20 @@
+# 0.10.79 头发普查第二组（见 hair_survey1）：海滩白天，每人一张肖像，同一次渲染开 / 关 "Hair strands in depth"
+name=hair_survey2
+mode=action
+map=4
+mapmatch=Beach
+door=
+cycle=Daytime
+member=%CARDS%\源于动画\LoveLive\LoveLive aqours - 国木田花丸.png|1
+member=%CARDS%\虚拟形象\Hololive\Hololive - 兔田佩克拉.png|1
+member=%CARDS%\其他类型\原创角色\原创角色 - アマリル シャニリア.png|1
+member=%CARDS%\崩坏3 - 识之律者.png|1
+member=%CARDS%\黑天鹅.png|1
+member=%CARDS%\Franka.png|1
+shots=group
+groupviews=front
+portraits=0|1|2|3|4|5
+sweep=Unified lighting|Hair strands in depth|false
+settle=8
+pershot=3
+staybefore=8

@@ -1,0 +1,26 @@
+# 桜荘：玄关门的贴图图集 t_sks_door_atlas（2048 × 2048）里有四种材质。
+#
+# 坐标是“图片文件里的像素”：左上角是 (0, 0)，往右 x 变大，往下 y 变大（用看图软件或 Photoshop 量出来的就是这个）。
+# rect: [x0, y0, x1, y1]。图片不是 1024 的，写 size（这张是 2048）。
+# 一个像素按顺序找第一块包含它的区域；最后一块盖满整张图，当“其余部分”。
+# 区域里没写 transmission 的就是不透光；没写 metallic 的就是非金属。
+
+kksrt: rules/1
+
+groups:
+  - id: map-atlas-parts
+    rules:
+      - id: sks.door-atlas
+        label: t_sks_door_atlas
+        doc: 桜荘玄关门的图集
+        when: { texture: { equals: t_sks_door_atlas } }
+        set:
+          kksrt.atlasParts:
+            # 磨砂玻璃：外面光滑、里面磨砂（日本的磨砂玻璃磨砂面朝里）。backRoughness 是网格背面那一侧
+            - { label: "frosted glass (smooth face out)", size: 2048, rect: [120, 200, 900, 1400], roughness: 0.08, backRoughness: 0.7, transmission: 0.5 }
+            # 黄铜把手：裸金属
+            - { label: "brass handle", size: 2048, rect: [960, 700, 1080, 900], roughness: 0.35, metallic: 1 }
+            # 门牌：只要图里比较亮的像素（sRGB 亮度 0.6 以上的白漆字），暗的底子留给下一块
+            - { label: "name plate (white paint)", size: 2048, rect: [1200, 100, 1900, 400], luminance: [0.6, 2], roughness: 0.5 }
+            # 其余：刨光的木框
+            - { label: "planed wood frame", size: 2048, rect: [0, 0, 2048, 2048], roughness: 0.7 }

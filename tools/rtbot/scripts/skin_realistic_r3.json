@@ -1,0 +1,27 @@
+{
+ "common": [],
+ "realistic": [
+  [
+   "Style",
+   "Rendering style",
+   "Realistic"
+  ],
+  [
+   "Skin",
+   "Debug view",
+   "0"
+  ]
+ ],
+ "anime": [
+  [
+   "Style",
+   "Rendering style",
+   "Anime"
+  ],
+  [
+   "Skin",
+   "Debug view",
+   "0"
+  ]
+ ]
+}

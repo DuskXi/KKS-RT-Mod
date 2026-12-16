@@ -1,0 +1,14 @@
+# 0.10.54 极暗卧室：先拍调试视图（间接光、第 4 盏以后的灯）再每 3 秒连拍 7 张，看切完视图后变暗是一时的还是一直的
+name=gi_bed_dbgrec
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=3
+holdeye=1
+outfit=4
+timezone=3
+map=7218
+sweep=Indirect light|Glow samples per texel|9|10|11|12|13|14|15
+debugshot=default
+debugviews=1,18

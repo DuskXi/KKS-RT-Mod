@@ -1,0 +1,7 @@
+# the C++ DLL links the static CRT (/MT): so does the Rust code linked into it
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+# build products next to the rest (obj\ is not in git)
+[build]
+target-dir = "../../obj/rust"

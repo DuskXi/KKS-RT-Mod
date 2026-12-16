@@ -1,0 +1,15 @@
+# 极暗场景降噪：大厅夜里（同一曝光 holdeye；调试视图 1 = 间接光）
+name=dn_lobby_night
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Night
+shots=default
+portraits=
+settle=12
+pershot=6
+staybefore=12
+holdeye=1
+debugshot=default
+debugviews=1

@@ -1,0 +1,12 @@
+# 0.10.50 灯罩规则只认物理灯：自由H 3 号房间正午，混合对参考（同一曝光）
+name=fh_noon_m3
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=30
+holdeye=1
+outfit=1
+timezone=1
+map=3
+sweep=Debug|Reference path tracing|true

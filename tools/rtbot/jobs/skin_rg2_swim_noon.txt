@@ -1,0 +1,10 @@
+# 皮肤线 部位区分复查：调试视图 3（乳晕改为贴图 alpha × 颜色 alpha）+ 透光调试视图 4
+name=skin_rg2_swim_noon
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=default
+settle=10
+pershot=8
+sweep=Skin|Debug view|3 ; Skin|Debug view|4

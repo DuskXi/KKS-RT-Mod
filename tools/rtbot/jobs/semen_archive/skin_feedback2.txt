@@ -1,0 +1,38 @@
+# 皮肤线（2026-11-03 晚，第二轮）：开脚正常位（sonyu/1），帧末读骨骼的机位。
+# 1 小腹上的精液（体外射精）：液体引擎液膜的新表面（按厚度起伏）和液层下皮肤的两个界面，[Skin] Liquid layer with its surfaces 关 / 开
+# 2 私处：黏膜的细节图（512 x 512 只画黏膜那一小块纹理），区域（调试 7）、光滑度（10）
+name=skin_fb2_semen
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=1
+shots=bodyonly
+settle=6
+pershot=1
+holdeye=1
+pose=sonyu/1
+malesilhouette=0.69
+set=Liquid|Statistics every (s)|0.5 ; Skin|Debug view|0 ; Liquid|Hidden characters let the liquid through|true
+sweepburst=1
+burstonly=1
+burstsize=1920x1080
+bursttimes=4,8
+bodyviews=cf_j_spine01@0.45@0@70|cf_j_spine01@0.4@-35@40
+sweep=Skin|H liquids test finish|true ; Skin|Liquid layer with its surfaces|false|true
+
+name=skin_fb2_vulva
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=1
+shots=bodyonly
+settle=8
+pershot=1
+holdeye=1
+pose=sonyu/1
+malesilhouette=0.69
+set=Skin|Debug view|0
+bodyviews=cf_j_kokan@0.25@0@70|cf_j_kokan@0.18@0@55
+sweep=Skin|Debug view|7|10

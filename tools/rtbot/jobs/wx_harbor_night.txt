@@ -1,0 +1,16 @@
+# 码头夜里混凝土台阶侧墙均匀发白（主线普查 20261031_221514）：调试视图
+name=wx_harbor_night
+mode=action
+map=3
+mapmatch=Harbor
+door=
+cycle=Night
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=default
+portraits=
+settle=8
+pershot=3
+staybefore=8
+views=stairs:-12.8,2.36,-15.0>-19.8,0.96,-22.0
+debugshot=view_stairs

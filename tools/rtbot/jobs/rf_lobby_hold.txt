@@ -1,0 +1,15 @@
+# 大厅白天混合 / 参考（同一曝光 holdeye，关体积光）：0.10.39 稀疏光降噪前后，混合相对参考的偏差
+name=rf_lobby_hold
+mode=action
+map=11
+mapmatch=
+door=0
+cycle=Daytime
+shots=default
+portraits=
+settle=12
+staybefore=12
+pershot=40
+holdeye=1
+set=Air|Light in the air (ray traced)|false
+sweep=Debug|Reference path tracing|true

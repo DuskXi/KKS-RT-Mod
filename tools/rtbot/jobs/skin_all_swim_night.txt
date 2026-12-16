@@ -1,0 +1,10 @@
+# 皮肤线：整套皮肤（散射、透光、双层高光、绒毛、反射收集）夜里灯光下的检查：自由H 夜，泳装，环拍；正面再拍 反射收集关 / 次表面散射关
+name=skin_all_swim_night
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+shots=ring
+settle=10
+pershot=3
+holdeye=1
+sweep=Skin|Gather rough skin reflection|false ; Skin|Subsurface scattering|false

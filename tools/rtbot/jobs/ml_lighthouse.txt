@@ -1,0 +1,14 @@
+# 主线阶段一普查：画质与光影（0.9.95，2026-10-31：室内做完后开始主线循环）
+name=ml_lighthouse
+mode=action
+map=6
+mapmatch=LightHouse
+door=0
+cycle=Daytime|Evening|Night
+member=%CARDS%\2026-10新增\[carrotgeball] 祀 v1.2.png|4
+member=%CARDS%\2026-10新增\黍\Shu(1.5)_PITB[F].png|3
+shots=group
+portraits=
+settle=8
+pershot=3
+staybefore=8

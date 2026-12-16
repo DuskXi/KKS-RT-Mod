@@ -1,0 +1,405 @@
+# 皮肤部位（皮肤线，阶段 2）：按 KKS 网格顶点跟随的骨骼分区（游戏自己最细的分类），每个部位一行皮肤性质。
+#
+# 插件从身体网格（o_body_a）和脸部网格（cf_O_face）读每个顶点权重最大的骨骼，按下面 bones 的前缀归到部位
+# （_L / _R 都算），再画进贴图坐标里的部位图（SkinRegionMap.cs）。手掌、脚底另由“手 / 脚骨骼 + 绑定姿势朝下”判定，
+# 一律无毛、干燥。
+#
+# 字段：
+#   follicles  每平方厘米的毛囊总数。人体实测（氰基丙烯酸酯表面活检，各部位均值）：额头 285、颈 47、上臂 46、前臂 40、胸 28、
+#              下背 25、大腿 21、下腹 17、小腿 16（额头最密，小腿最稀但单个开口最大）。其余部位是估计（标“估”）。
+#   pores      看得见的（撑大的）毛孔每平方厘米多少个：画出来的就是这些。毛囊大多开口太小、看不见（< 0.25 mm“几乎看不见”）。
+#              脸按东亚女性的人体实测（脸颊皮肤镜）：可见毛孔直径 0.25–0.5 mm、密度 10–80 个 / cm²，中国、日本女性面积
+#              0.06–0.18 mm²（直径约 0.28–0.48 mm）、密度最低；东亚女性脸颊的毛孔最明显。具体每个部位的密度是估计。不写时按 follicles（身体：开口约 0.06–0.1 mm，任何机位都小于一个像素，看不见，和真实一样）。
+#   poreSize   画出来的毛孔直径（毫米，开口和漏斗状凹陷）。
+#   vellus     绒毛（桃子绒毛）相对设置值的倍数：1 照设置，0 没有。估计（脸颊、前臂最多）。
+#   sebum      皮脂：+1 T 区（高光更锐），0 普通，-1 干（手掌脚底）。
+#   blood      真皮的血相对全身皮肤（profiles.subsurface.skin.default.blood）的倍数，1 同皮肤（2026-11-12：脸颊、鼻子、耳朵、
+#              手指更红；2026-12-13：乳房、躯干、腰腹、大腿原来估成 0.85–0.9，逐部位实测的 a* 是下腹 8.9、臀 8.6、大腿前 9.6、
+#              胸上 9.7，不低于全身均值 8.6，改回 1；只有上臂内侧低（6.8），上臂 0.95；颜色按血红蛋白吸收的扩散近似，TissueFlush.cs）。各部位的倍数是估计：按皮肤发红的
+#              常见分布定性给出，没有逐部位的血容量实测。
+#   bloodRealistic  写实、拟真两种风格在外观冻结期间沿用的 blood（2026-12-14：拟真冻结、写实 v1 锁定，12-13 的改动对它们默认关；
+#              [Skin] Realistic styles take the newer skin colour 打开后用 blood）。没写的部位同 blood。
+#   glabrous   无毛皮肤（没有毛囊）：不画毛孔、没有绒毛。
+#   mucosa     黏膜（口腔内侧、私处黏膜）：没有角质层，表面一层连续的黏液水膜——高光按水膜（光滑度 0.85、反射率 0.02），不按皮脂；
+#              同时算无毛。
+#   thickness  皮肤厚度（表皮 + 真皮，毫米），参考值（眼睑约 0.5 最薄、背约 2.4 最厚）；现在只记录，透光按真实几何厚度算。
+#   veins      皮下浅静脉在这里的可见度（手背 0.8、前臂 0.8、胸 0.3；静脉的走向在 skin-veins.yaml）。估计；手背按实时观察
+#              （2026-11-02，强度 1 整体合适、手背稍强）从 1 调到 0.8。
+
+kksrt: rules/1
+
+profiles:
+  skinRegions:
+    # ---- 脸（cf_O_face 的骨骼）
+    face.forehead:
+      label: 额头
+      mesh: face
+      bones: [cf_J_FaceUp_ty, cf_J_FaceUp_tz]
+      follicles: 285
+      pores: 15
+      poreSize: 0.26
+      vellus: 1.0
+      sebum: 1.0
+      thickness: 1.8
+      veins: 0.2
+      doc: T 区。毛囊总数实测（额头 285 ± 84，全身最密），其中看得见的毛孔少：可见毛孔密度、直径按东亚女性估计（见文件头）。
+    face.nose:
+      label: 鼻子
+      mesh: face
+      bones: [cf_J_NoseBase]
+      follicles: 250
+      pores: 15
+      poreSize: 0.28
+      vellus: 0.6
+      sebum: 1.0
+      blood: 1.3
+      thickness: 2.0
+      veins: 0.1
+      doc: T 区，皮脂腺大。中国人群的毛孔评分里鼻子低于脸颊（东亚女性的特点），可见毛孔密度、直径估计。
+    face.eyes:
+      label: 眼周和眼睑
+      mesh: face
+      bones: [cf_J_Eye_rz, cf_J_Eye02_s]
+      follicles: 150
+      pores: 2
+      poreSize: 0.12
+      vellus: 0.4
+      sebum: 0.0
+      blood: 1.15
+      thickness: 0.5
+      veins: 0.4
+      doc: 全身最薄的皮肤（眼睑约 0.5 mm）。估。
+    face.cheeks:
+      label: 脸颊
+      mesh: face
+      bones: [cf_J_CheekUp_s, cf_J_CheekLow_s]
+      follicles: 200
+      pores: 20
+      poreSize: 0.32
+      vellus: 1.0
+      sebum: 0.0
+      blood: 1.3
+      thickness: 1.7
+      veins: 0.1
+      doc: 脸颊：东亚女性毛孔最明显的地方。可见毛孔直径按中国、日本女性的实测 0.06–0.18 mm²（约 0.28–0.48 mm），密度低（估计 20 个 / cm²）。桃子绒毛也最明显。
+    face.chin:
+      label: 下巴
+      mesh: face
+      bones: [cf_J_Chin_s, cf_J_ChinLow]
+      follicles: 200
+      pores: 15
+      poreSize: 0.26
+      vellus: 0.8
+      sebum: 0.7
+      blood: 1.1
+      thickness: 2.2
+      veins: 0.1
+      doc: T 区的下端。估。
+    face.mouth:
+      label: 嘴周（含嘴唇）
+      mesh: face
+      bones: [cf_J_MouthMove]
+      follicles: 150
+      pores: 8
+      poreSize: 0.20
+      vellus: 0.8
+      sebum: 0.3
+      blood: 1.15
+      thickness: 2.4
+      veins: 0.1
+      doc: 嘴唇本身另由口红叠加层判定（无绒毛、湿润）。估。
+    face.mouthCavity:
+      label: 口腔内侧
+      mesh: face
+      bones: [cf_J_MouthCavity]
+      mucosa: true
+      vellus: 0.0
+      sebum: 0.0
+      thickness: 1.0
+      veins: 0.0
+      doc: 黏膜，无毛囊、无角质层，表面一层连续的唾液 / 黏液水膜（高光光滑度 0.85、水的反射率 0.02）。
+    face.ears:
+      label: 耳朵
+      mesh: face
+      bones: [cf_J_EarBase_ry, cf_J_EarLow]
+      follicles: 100
+      pores: 3
+      poreSize: 0.15
+      vellus: 0.7
+      sebum: 0.2
+      blood: 1.4
+      thickness: 1.0
+      veins: 0.2
+      doc: 软骨上的薄皮。估。
+    face.rest:
+      label: 脸的其余部分（太阳穴、下颌两侧）
+      mesh: face
+      bones: [cf_J_FaceRoot]
+      follicles: 150
+      pores: 10
+      poreSize: 0.24
+      vellus: 0.8
+      sebum: 0.0
+      thickness: 1.7
+      veins: 0.3
+      doc: 估。
+
+    # ---- 身体（o_body_a 的骨骼）
+    body.neck:
+      label: 颈
+      mesh: body
+      bones: [cf_s_neck, cf_s_head]
+      follicles: 47
+      poreSize: 0.06
+      vellus: 0.6
+      sebum: 0.0
+      thickness: 1.5
+      veins: 0.4
+      veinGroup: face
+      doc: 估。
+    body.breast:
+      label: 乳房
+      mesh: body
+      bones: [cf_s_bust, cf_d_bust, cf_j_bust, cf_s_bnip, cf_d_bnip, cf_j_bnip]
+      follicles: 20
+      poreSize: 0.06
+      vellus: 0.5
+      sebum: 0.0
+      bloodRealistic: 0.85
+      thickness: 1.5
+      veins: 1.0
+      stretchThinning: 0.5
+      doc: 女性网格的乳房（胸部骨骼 cf_s_bust00–03、乳头 cf_s_bnip…；之前约 2500 个顶点没有归属）。皮肤较薄，皮肤白皙或乳房较大时
+        浅静脉可见（静脉走向在 skin-veins.yaml 的 breast.*）。乳晕另由叠加层判定。估。
+    body.chest:
+      label: 胸（上胸、锁骨下）
+      mesh: body
+      bones: [cf_s_spine03]
+      follicles: 28
+      poreSize: 0.07
+      vellus: 0.4
+      sebum: 0.2
+      thickness: 1.6
+      veins: 0.5
+      doc: 毛囊密度实测（胸 28 ± 6）。乳晕另由叠加层判定。
+    body.trunk:
+      label: 躯干中段（上腹、背中）
+      mesh: body
+      bones: [cf_s_spine01, cf_s_spine02]
+      follicles: 21
+      poreSize: 0.08
+      vellus: 0.4
+      sebum: 0.2
+      bloodRealistic: 0.9
+      thickness: 2.0
+      veins: 0.15
+      doc: 下背 25、下腹 17 之间（实测）。
+    body.waist:
+      label: 腰腹
+      mesh: body
+      bones: [cf_s_waist01, cf_s_waist02]
+      follicles: 17
+      poreSize: 0.08
+      vellus: 0.4
+      sebum: 0.0
+      bloodRealistic: 0.9
+      thickness: 1.9
+      veins: 0.15
+      doc: 估。
+    body.buttocks:
+      label: 臀
+      mesh: body
+      bones: [cf_s_siri]
+      follicles: 15
+      poreSize: 0.08
+      vellus: 0.3
+      sebum: 0.0
+      thickness: 2.0
+      veins: 0.1
+      doc: 估。
+    body.genitalMucosa:
+      label: 外阴和肛周（改版身体网格的骨骼）
+      mesh: body
+      bones: [cf_J_Vagina, cf_j_ana]
+      follicles: 50
+      poreSize: 0.08
+      vellus: 0.0
+      sebum: 0.0
+      thickness: 1.5
+      veins: 0.0
+      doc: 改版身体网格（9823 顶点）私处的骨骼 cf_J_Vagina_*、cf_j_ana（之前约 900 个顶点没有归属）。2026-11-03 起不再整片按黏膜：这些骨骼
+        也带着大阴唇外侧和肛周的皮肤；别的改版网格的私处顶点又跟着腰、胯的骨骼走（9 种网格分到 2 - 908 个顶点）。哪里是黏膜改由
+        下面的 skinMucosa 按网格的形状判定；这里按胯下的皮肤（终毛区，不画毛囊和绒毛）。
+    body.groin:
+      label: 胯下
+      mesh: body
+      bones: [cf_j_kokan, cf_s_ana]
+      follicles: 50
+      poreSize: 0.08
+      vellus: 0.0
+      sebum: 0.0
+      thickness: 1.5
+      veins: 0.2
+      doc: 终毛区（阴毛由恋活的 overtex2 叠加层画），没有桃子绒毛。画出来的毛是平面图，这里不加任何毛囊或毛发效果。估。
+    body.shoulders:
+      label: 肩
+      mesh: body
+      bones: [cf_s_shoulder02]
+      follicles: 46
+      poreSize: 0.08
+      vellus: 0.5
+      sebum: 0.1
+      thickness: 1.8
+      veins: 0.2
+      veinGroup: arm
+      doc: 按上臂（实测）。
+    body.upperArm:
+      label: 上臂和肘
+      mesh: body
+      bones: [cf_s_arm01, cf_s_arm02, cf_s_arm03, cf_s_elbo]
+      follicles: 46
+      poreSize: 0.08
+      vellus: 0.6
+      sebum: 0.0
+      blood: 0.95
+      bloodRealistic: 0.9
+      thickness: 1.4
+      veins: 0.5
+      veinGroup: arm
+      doc: 毛囊密度实测（上臂 46 ± 15）。
+    body.forearm:
+      label: 前臂和腕
+      mesh: body
+      bones: [cf_s_forearm01, cf_s_forearm02, cf_s_wrist]
+      follicles: 40
+      poreSize: 0.08
+      vellus: 1.0
+      sebum: 0.0
+      thickness: 1.3
+      veins: 0.8
+      veinGroup: arm
+      doc: 毛囊密度实测（前臂 40 ± 15，另两组 135 人 37–40）；手臂汗毛较明显。
+    body.hand:
+      label: 手背
+      mesh: body
+      bones: [cf_s_hand]
+      follicles: 15
+      poreSize: 0.07
+      vellus: 0.6
+      sebum: 0.0
+      blood: 1.2
+      thickness: 1.2
+      veins: 0.8
+      veinGroup: hand
+      doc: 手掌另由“手骨骼 + 朝下”判定为无毛。估。
+    # 2026-12-16 膝盖、肘尖的血色（SkinBodyMask.cs JointBlood）：没有骨骼（没有哪根骨骼的权重在这里领先），按游戏自带的
+    # a_n_knee / a_n_elbo 挂点定位，只用 blood。关节伸侧皮肤绷紧、血色更显（估；参考图里膝、肘比四肢粉）。写实、拟真冻结期间不变
+    body.knee:
+      label: 膝盖
+      mesh: body
+      bones: []
+      blood: 1.3
+      bloodRealistic: 1.0
+      doc: 只有 blood 生效。估。
+    body.elbow:
+      label: 肘尖
+      mesh: body
+      bones: []
+      blood: 1.3
+      bloodRealistic: 1.0
+      doc: 只有 blood 生效。估。
+    body.fingers:
+      label: 手指
+      mesh: body
+      bones: [cf_j_thumb, cf_j_index, cf_j_middle, cf_j_ring, cf_j_little]
+      follicles: 10
+      poreSize: 0.06
+      vellus: 0.3
+      sebum: 0.0
+      blood: 1.3
+      thickness: 1.2
+      veins: 0.4
+      veinGroup: hand
+      doc: 指腹算在手掌（无毛）。估。
+    body.thigh:
+      label: 大腿
+      mesh: body
+      bones: [cf_s_thigh01, cf_s_thigh02, cf_s_thigh03]
+      follicles: 21
+      poreSize: 0.09
+      vellus: 0.6
+      sebum: 0.0
+      bloodRealistic: 0.9
+      thickness: 1.6
+      veins: 0.3
+      veinGroup: leg
+      doc: 毛囊密度实测（大腿 21 ± 8）。
+    body.leg:
+      label: 小腿和膝
+      mesh: body
+      bones: [cf_s_leg01, cf_s_leg02, cf_s_leg03]
+      follicles: 16
+      poreSize: 0.10
+      vellus: 0.8
+      sebum: 0.0
+      thickness: 1.5
+      veins: 0.6
+      veinGroup: leg
+      doc: 毛囊密度实测（小腿 16 ± 4：最稀，单个开口最大）。
+    body.foot:
+      label: 脚背和脚趾
+      mesh: body
+      bones: [cf_j_foot, cf_j_toes]
+      follicles: 10
+      poreSize: 0.07
+      vellus: 0.3
+      sebum: 0.0
+      blood: 1.2
+      thickness: 1.5
+      veins: 0.9
+      veinGroup: leg
+      doc: 脚底另由“脚骨骼 + 朝下”判定为无毛。估。
+
+  # ---- 黏膜的位置（2026-11-03，docs/skin/黏膜.md 第 3 节）：不按骨骼（各改版网格的私处顶点跟的骨骼不同），按网格自己的形状。
+  # 黏膜长在开口的内侧（口腔、外阴前庭和小阴唇内侧、肛管），所以在一块地方里，绑定姿势下四周被网格自己围住的表面是黏膜，
+  # 敞开的是皮肤。开阔度：顶点朝外的半球按余弦分布打 48 条固定方向的射线，在 reach 之内没碰到网格的比例（平地 1）。
+  # openness [a, b]：低于 a 全是黏膜，高于 b 是皮肤，之间过渡。宁可漏（按皮肤着色，和以前一样）不可错（皮肤上出现黏液水膜的高光），
+  # 阈值取得偏严；三处的实际分布写在日志 "Skin: mucosa ..." 里（10% / 中位 / 90% 的开阔度、骨骼的相对位置），调试视图 9 存 PLY 核对。
+  skinMucosa:
+    mouth:
+      label: 口腔
+      mesh: face
+      centre: [cf_J_MouthCavity, cf_J_MouthBase_tr, cf_J_MouthMove]
+      radius: 30
+      beyond: [cf_J_NoseBase, down, 4]
+      openness: [0.20, 0.40]
+      reach: 25
+      doc: 口腔内侧（唇内侧、颊、腭）。标准头部网格另有 face.mouthCavity 按骨骼判定，这里补上所有顶点都只跟 cf_J_FaceBase 的改版头部。
+        闭嘴的绑定姿势下唇内侧贴着口腔，开阔度低；唇红在外面，开阔。鼻孔在鼻底骨骼以上，排除。
+    vulva:
+      label: 外阴前庭和小阴唇内侧
+      mesh: body
+      centre: [cf_j_kokan]
+      radius: 45
+      band: 12
+      beyond: [cf_s_ana, front, 8]
+      openness: [0.20, 0.50]
+      reach: 30
+      doc: 前庭和小阴唇内侧是黏膜（无角质层，表面一层黏液）；大阴唇和小阴唇外侧是皮肤，交界（小阴唇上的过渡线）比唇红的边界窄。
+        只在身体中线两侧 12 mm 内（大小阴唇之间的沟在更外侧，是皮肤）、肛门之前 8 mm 以外（臀沟也很深，但它是皮肤）。
+        阈值按合成形状的实测（CPU 上同一算法）：宽 3 mm、深 10 mm 的裂隙底 0.15、壁中段 0.04、壁顶 0.42，紧挨裂隙的外表面 1.0；
+        宽 5 mm、深 5 mm 的浅凹底 0.44。
+        2026-11-03 第一次实测（RT2，改版身体网格 o_body_a）：这块地方 1413 个顶点，开阔度 10% 0.02 / 中位 0.33 / 90% 0.81；
+        按 0.15 / 0.35 判出的黏膜多在看不见的深处，看得见的前庭、小阴唇内侧（约 0.3–0.5）几乎都判成了皮肤，用户看不出区别。
+        放宽到 0.20 / 0.50：0.3 处约 0.74 是黏膜、0.4 处约 0.35。每次运行每种网格存一份 PLY（KKS_RTBridge_dump），离线核对。
+    # 肛管：先不开。只有肛管里面是黏膜，肛周的放射状皱褶是有色素的皮肤；而站姿下臀沟两侧贴在一起，开阔度和肛管一样接近 0
+    # （合成形状实测：闭合的管道 0.00–0.02），光靠开阔度分不开。等调试视图 9 存出的 PLY 看清改版网格上肛管和臀沟的形状、
+    # cf_s_ana 在哪，再定范围（例如只取肛门骨骼往体内一侧）。
+    # anus:
+    #   label: 肛管
+    #   mesh: body
+    #   centre: [cf_s_ana, cf_j_ana]
+    #   radius: 12
+    #   band: 12
+    #   openness: [0.08, 0.20]
+    #   reach: 20

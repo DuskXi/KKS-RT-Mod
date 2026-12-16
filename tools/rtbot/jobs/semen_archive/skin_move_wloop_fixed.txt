@@ -1,0 +1,20 @@
+# 皮肤线复现（2026-11-03）：身体在动时液体挂不挂得住。实机测试里她在动时精液一点没留在皮肤上，机器人静止复现时挂住了。
+# 正常位（pose=sonyu/0），抽送循环 WLoop（速度 0.6），射精口挂在不动的 cf_j_root 上（她的腹部上方约 25 cm），她的身体在下面动；竖直向下射 semen 2 mL（4 mL/s x 0.5 s，1 m/s）。皮肤调试视图 15 液体高亮。
+name=skin_move_wloop_fixed
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+timezone=1
+shots=bodyonly
+settle=6
+pershot=1
+holdeye=1
+pose=sonyu/0
+hmotion=WLoop@0.6
+set=Liquid|Test emitter|false ; Liquid|Test emitter bone|cf_j_root ; Liquid|Test emitter space|WorldAxes ; Liquid|Test emitter offset|0 0.40 0.10 ; Liquid|Test emitter direction|0 -1 0 ; Liquid|Test emitter rate (litres per second)|0.004 ; Liquid|Test emitter speed (m per s)|1 ; Liquid|Test emitter spread (degrees)|0 ; Liquid|Test emitter liquid|semen ; Liquid|Test emitter duration (s)|0.5 ; Liquid|Statistics every (s)|0.5 ; Skin|Debug view|15
+sweepburst=1
+burstonly=1
+burstsize=1920x1080
+bursttimes=0-1/0.1,1.5-4/0.5,6,10
+bodyviews=cf_j_spine01@0.9@90@15|cf_j_spine01@0.7@0@75
+sweep=Liquid|Test emitter|true

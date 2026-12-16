@@ -1,0 +1,13 @@
+# 正午日式房间：发光面（纸门）不照亮周围（Glow lights the room 0），混合对参考，同一曝光。两边若对上，差距全在发光面那条路
+name=rf_noon_noglow
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=30
+holdeye=1
+outfit=1
+timezone=1
+map=18
+set=Unified lighting|Glow lights the room|0
+sweep=Debug|Reference path tracing|true

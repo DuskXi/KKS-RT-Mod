@@ -1,0 +1,12 @@
+# 0.10.57 人物身上第 4 盏以后的灯 / 发光面的滤波半径 6 / 4 / 3 对参考：正午日式房间泳装，四块纯皮肤小窗的斑块
+name=mf_char_noon18
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+shots=default
+settle=10
+pershot=25
+holdeye=1
+outfit=1
+timezone=1
+map=18
+sweep=Indirect light|Lights beyond four: filter radius (characters)|4|3 ; Debug|Reference path tracing|true

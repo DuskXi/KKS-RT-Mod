@@ -1,0 +1,9 @@
+# 诊断：自由H 安洁莉娜头发发白（不受场景光），正面加全套调试视图
+name=dx_angelina_hair
+mode=freeh
+heroine=%CARDS%\2026-10新增\Koikatu_F_20260222124051149_安洁莉娜.png
+outfit=4
+shots=ring
+debugshot=default
+settle=10
+pershot=3

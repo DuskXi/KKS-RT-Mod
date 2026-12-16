@@ -1,0 +1,12 @@
+# 0.10.34b（逐点判断灯罩）灯罩只发光：混合 / 参考（同规则）/ 旧做法（灯罩照样参与反弹）
+name=g34b_bedroom
+mode=freeh
+heroine=%CARDS%\2026-10新增\Vulpisfoglia.png
+outfit=4
+map=7218
+timezone=1
+shots=default
+settle=10
+pershot=40
+set=Eye adaptation|Eye adaptation (as in games)|false ; Air|Light in the air (ray traced)|false
+sweep=Debug|Reference path tracing|true ; Indirect light|Lamp glass: glow only|false

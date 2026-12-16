@@ -1,0 +1,31 @@
+# 四种改法各一条：替换、新增、垫底、拿掉。
+
+kksrt: rules/1
+
+groups:
+  - id: map-optics
+    rules:
+      # 1. 替换：和默认规则同 id，就地替换它（位置不变）。榻榻米再哑一点。
+      - id: map.tatami
+        label: "tatami (woven rush)"
+        when: { names: [tatami] }
+        set: { roughness: 0.82, metallic: 0 }
+
+      # 2. 新增：不写 before / after，就排在默认规则前面（后来的包优先）。
+      #    桧木浴缸：刨得很光、常年湿润。
+      - id: my.hinoki-bath
+        label: "hinoki bathtub (planed, damp)"
+        when: { names: [hinoki, yubune] }
+        set: { roughness: 0.35, metallic: 0 }
+
+      # 3. 垫底：排在默认的最后一条 map.raw-wood 后面。
+      #    只有前面所有规则都不认识的 m_my_ 材质才会走到这里。
+      - id: my.fallback-plaster
+        label: "my map: anything else is plaster"
+        when: { material: { startsWith: m_my_ } }
+        set: { roughness: 0.85, metallic: 0 }
+        after: map.raw-wood
+
+      # 4. 拿掉：冲浪板不要亮光涂层。拿掉以后它会落到后面能认它的规则上（名字里有 board → 刷漆的招牌）。
+      - id: map.surfboard
+        disabled: true

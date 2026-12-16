@@ -1,0 +1,17 @@
+# 皮肤线（2026-11-04，阴毛贴图做成有体积的立体毛发）：所有阴毛类型（游戏自带 + mod）逐个换上，外阴特写各一张；
+# 每种类型的贴图（_overtex2）和身体网格的阴毛区域（顶点色蓝 > 0）存在渲染目录里，立体阴毛从这些数据生成。全裸，平躺，夜里屋内灯。
+
+name=skin_underhair_types
+mode=freeh
+heroine=%USERCARDS%\2026-10新增\Vulpisfoglia.png
+outfit=1
+nude=1
+timezone=3
+shots=bodyonly
+settle=8
+pershot=1
+holdeye=1
+pose=aibu/1/kha_f_01
+set=Skin|Debug view|0
+bodyviews=cf_j_kokan@0.3@-40@45
+sweep=Chara|Underhair type|all
