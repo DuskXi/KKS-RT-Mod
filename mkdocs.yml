@@ -48,12 +48,175 @@ theme:
 
 extra_css:
   - stylesheets/extra.css
+extra_javascript:
+  - javascripts/lang.js
 
 plugins:
   - search:
       lang:
         - zh
         - en
+  # 中英双语：英文页是同目录的 页面.en.md；没译的页在英文站里显示中文原文。浏览器语言不是中文时自动跳英文（javascripts/lang.js）
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: zh
+          default: true
+          name: 简体中文
+          build: true
+        - locale: en
+          name: English
+          build: true
+          site_description: "A mod that adds hardware ray tracing (DXR, through a D3D12 device beside the game's D3D11) to Koikatsu Sunshine: player guide and design docs"
+          nav_translations:
+            首页: Home
+            玩家指南: Player guide
+            我的电脑能用吗: Can my PC run it
+            安装、更新、卸载: Install, update, uninstall
+            第一次进游戏: First time in the game
+            会自动接管哪些着色器: Which shaders are taken over
+            让画面更流畅: Smoother frame rate
+            让画面更好看: Better-looking picture
+            常见问题与排查: FAQ and troubleshooting
+            已知不足、待办和性能优化: Known shortcomings, to-do and performance work
+            名词表: Glossary
+            多语言 i18n: i18n
+            上手: Getting started
+            超分的运行库: Upscaling runtimes
+            本机路径配置: Machine path configuration
+            协作方式: How we work
+            架构与约定: Architecture and conventions
+            参考文献: References
+            领域指南: Area guides
+            "H 场景 API": "H scene API"
+            "HDR 与超分": "HDR and upscaling"
+            "HDR 使用说明": "Using HDR"
+            "HDR10 方案": "HDR10 design"
+            "Mod 体验优化路线": "Mod experience roadmap"
+            "Rust 宿主": "Rust host"
+            "bot 与测试": "Bot and testing"
+            "bot 与测试工具": "Bot and test tools"
+            "一局实机的显存": "Video memory in one live session"
+            "主线": "Main line"
+            "代码导览": "Code tour"
+            "体毛几何": "Body hair geometry"
+            "体液": "Body fluids"
+            "体液物性": "Body fluid properties"
+            "使用手册": "Manual"
+            "光照与光追核心": "Lighting and RT core"
+            "光照与渲染": "Lighting and rendering"
+            "光追与 Unity 并行": "RT in parallel with Unity"
+            "光追读湿度": "RT reads wetness"
+            "写实风格": "Realistic style"
+            "写实风格 v1 参数": "Realistic style v1 parameters"
+            "写规则包": "Writing rule packs"
+            "分发、版本与兼容": "Distribution, versions and compatibility"
+            "创作者工具": "Creator tools"
+            "加载与并行": "Loading and parallelism"
+            "卡死检测": "Hang detection"
+            "卡片和衣服作者": "Card and clothing authors"
+            "原生插件 C / C++": "Native plugins C / C++"
+            "原生桥 native": "Native bridge native"
+            "参数表": "Parameter table"
+            "参考": "Reference"
+            "双实例与负载申报": "Two instances and load declaration"
+            "发布准备": "Release preparation"
+            "发布前性能优化方案": "Pre-release performance plan"
+            "发布计划": "Release plan"
+            "只放大一次": "Upscale once"
+            "各线历程": "History of each line"
+            "地图作者": "Map authors"
+            "基线结果": "Baseline results"
+            "孤儿合成贴图修法": "Fix for orphaned composite textures"
+            "完善需求": "Requirements to complete"
+            "实例与调度 tools/standalone": "Instances and scheduling tools/standalone"
+            "室内光照与噪点": "Indoor lighting and noise"
+            "对比壁纸视频": "Comparison with wallpaper videos"
+            "工作记录": "Work log"
+            "工具 tools": "Tools tools"
+            "开发任务书": "Development brief"
+            "快速上手": "Quick start"
+            "性能与显存": "Performance and video memory"
+            "性能转储与调试转储": "Performance and debug dumps"
+            "托管插件 C#": "Managed plugins C#"
+            "拟真风格": "Photoreal style"
+            "按角色合并 BLAS": "Per-character merged BLAS"
+            "按风格分开的皮肤参数": "Skin parameters per style"
+            "控制反转规划": "Inversion of control plan"
+            "控制面板 webui": "Control panel webui"
+            "提示词": "Prompts"
+            "提速与修复总表": "Speed-ups and fixes"
+            "插件 managed": "Plugin managed"
+            "插件开发": "Plugin development"
+            "插件系统": "Plugin system"
+            "无噪点渲染模式": "Noise-free render mode"
+            "时间线": "Timeline"
+            "显存与性能方案": "Video memory and performance plan"
+            "显存预算与实例名额": "VRAM budget and instance slots"
+            "材质": "Materials"
+            "材质与插件": "Materials and plugins"
+            "材质系统入门": "Material system primer"
+            "材质规范": "Material specification"
+            "概念与架构": "Concepts and architecture"
+            "泄漏持有者": "Leak holders"
+            "泛化审计": "Generality audit"
+            "测光：矩阵与适应曲线": "Metering: matrix and adaptation curve"
+            "测试程序 test": "Test program test"
+            "测量计划": "Measurement plan"
+            "液体": "Liquids"
+            "液体发射实验": "Liquid emission experiments"
+            "液体宿主 native/rust": "Liquid host native/rust"
+            "液体测试套件": "Liquid test suite"
+            "液体物理方案": "Liquid physics design"
+            "渲染 bot tools/rtbot": "Render bot tools/rtbot"
+            "渲染管线": "Render pipeline"
+            "物体标记设计": "Object tagging design"
+            "独立渲染器": "Standalone renderer"
+            "独立渲染器 standalone": "Standalone renderer standalone"
+            "玩家": "Players"
+            "界面与设置": "UI and settings"
+            "皮肤": "Skin"
+            "皮肤系统设计提案": "Skin system design proposal"
+            "皮肤线的显存": "The skin line's video memory"
+            "皮肤观感": "Skin look"
+            "皮肤设置普查": "Skin settings census"
+            "着色器与风格": "Shaders and styles"
+            "着色器协议": "Shader protocol"
+            "着色器参数手册": "Shader parameter manual"
+            "着色器自定义": "Shader customisation"
+            "离线资产增强调研": "Offline asset enhancement study"
+            "系统设计": "System design"
+            "给其它线的接口": "Interfaces for other lines"
+            "统一着色器 unity": "Unified shaders unity"
+            "缓存与预装配": "Caches and pre-assembly"
+            "自发光面亮度": "Emissive surface brightness"
+            "自定义着色器": "Custom shaders"
+            "表面微起伏": "Surface micro-relief"
+            "观感基准集": "Look benchmark set"
+            "规则包": "Rule packs"
+            "规则包 rules": "Rule packs rules"
+            "设置分层": "Setting layers"
+            "设计": "Design"
+            "设计文档": "Design docs"
+            "调研与方案": "Studies and plans"
+            "调研：KKS 渲染管线（IL）": "Study: KKS render pipeline (IL)"
+            "调研：mod 接管边界": "Study: mod takeover boundary"
+            "调研：加载链路与并行": "Study: loading chain and parallelism"
+            "调研：插件普查": "Study: plugin census"
+            "调研：真实时间普查": "Study: real-time census"
+            "调试与验证": "Debugging and verification"
+            "超分接入设计": "Upscaling integration design"
+            "超分模式": "Upscaling modes"
+            "软组织与黏膜": "Soft tissue and mucosa"
+            "通用性代码审查": "Generality code review"
+            "通用性审查（皮肤线）": "Generality review (skin line)"
+            "限制与路线": "Limits and roadmap"
+            "风格": "Styles"
+            "验证记录": "Verification records"
+            "黏膜与唇部": "Mucosa and lips"
 
 markdown_extensions:
   - admonition

@@ -1,5 +1,7 @@
 # KKS RT Bridge
 
+**简体中文** | [English](README.en.md)
+
 给恋活 Sunshine（Koikatsu Sunshine，Unity 2019.4、D3D11）加上硬件光线追踪的 BepInEx mod，以及建在它上面的一整套渲染改造。
 
 游戏本身跑在 D3D11 上，没有光追接口。这个插件在游戏的 D3D11 设备旁边、同一张显卡上另开一个 D3D12 设备做 DXR 光追，
