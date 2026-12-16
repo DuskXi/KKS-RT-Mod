@@ -162,6 +162,10 @@ $rustLibs = ' "' + "$root\obj\rust\release\kks_liquid.lib" + '" kernel32.lib ntd
 "== native"
 # 0.9.78: DirectX-Headers 1.619 (opacity micromaps, DXR 1.2) ahead of the Windows SDK's d3d12.h (third_party, MIT; not shipped)
 $dxHeaders = "$root\third_party\DirectX-Headers\include\directx"
+if (-not (Test-Path "$dxHeaders\d3d12.h")) {
+    throw ("Missing $dxHeaders\d3d12.h: download DirectX-Headers 1.619.1 (https://github.com/microsoft/DirectX-Headers/releases, MIT) and " +
+        "extract it so that this file exists (the Windows SDK's own d3d12.h is older and lacks the opacity micromaps)")
+}
 $defines = $(if ($Release) { ' /DKKSRT_NO_LIQUID' } else { '' })
 # 2026-11-13 (a render event's access violation logged as dll+offset could not be named): the DLL's symbols
 # in obj\KKS_RTBridgeNative.pdb (/Zi /DEBUG, the release linker's /OPT:REF /OPT:ICF /INCREMENTAL:NO kept), never shipped. The
@@ -173,7 +177,8 @@ $clArgs = '/nologo /std:c++17 /O2 /Zi /MT /EHsc /W4 /WX /permissive- /DUNICODE /
     ' /IMPLIB:"' + "$obj\KKS_RTBridgeNative.lib" + '"' + $rustLibs
 $cmd = "$obj\build_native.cmd"
 # vcvars prints a harmless "'vswhere.exe' is not recognized" to stderr on some installs: keep it out of PowerShell
-$lines = @("@echo off", "call `"$vcvars`" >nul 2>&1")
+# from the checkout's root: /d1trimfile cuts the /Fd path too, and cl then looks for it from the current folder
+$lines = @("@echo off", "call `"$vcvars`" >nul 2>&1", "cd /d `"$root`"")
 # relinked when RTBridge.cpp (with its includes) or the Rust host's library changed (the skip, 5183e0c; the Rust
 # library is linked into the DLL, so it counts as a source)
 $nativeInputs = @(Sources "$root\native\RTBridge.cpp")
@@ -271,11 +276,13 @@ if ($LASTEXITCODE -ne 0) { throw "managed build failed ($LASTEXITCODE)" }
 # without pnpm the last dist\ ships.
 $webSrc = "$root\webui"
 $webDist = "$webSrc\dist"
-$webInputs = @(Get-ChildItem "$webSrc\src" -Recurse -File) +
+$webInputs = @(Get-ChildItem "$webSrc\src", "$webSrc\public" -Recurse -File) +
     @(Get-Item "$webSrc\index.html", "$webSrc\vite.config.js", "$webSrc\package.json", "$root\docs\release\settings_layers.json" -ErrorAction SilentlyContinue)
 $distStamp = if (Test-Path "$webDist\index.html") { (Get-Item "$webDist\index.html").LastWriteTimeUtc } else { [DateTime]::MinValue }
 if ($Force -or ($webInputs | Where-Object { $_.LastWriteTimeUtc -gt $distStamp })) {
-    if (Get-Command pnpm -ErrorAction SilentlyContinue) {
+    if (-not (Test-Path "$webSrc\node_modules")) {
+        "!! webui\node_modules is not there (in webui\: pnpm install): the web controller's page is not built"
+    } elseif (Get-Command pnpm -ErrorAction SilentlyContinue) {
         "== web page (pnpm build)"
         Push-Location $webSrc
         # through cmd: Windows PowerShell turns a native program's stderr lines into errors, and "Stop" would end the build

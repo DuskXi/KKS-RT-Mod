@@ -7,9 +7,15 @@
 - Windows 10 / 11，支持 DXR 的显卡（只在 RTX 4090 上开发和测试过）。
 - Visual Studio 2022：「使用 C++ 的桌面开发」和 Roslyn（C# 编译器）。脚本用 `vswhere` 找它，装在哪都行。
 - Windows SDK，要带 `dxc.exe` 和 `dxil.dll`（D3D12 不接受没签名的着色器库）。
+- DirectX-Headers 1.619.1（微软，MIT）：从 <https://github.com/microsoft/DirectX-Headers/releases> 下载，解压到 `third_party\DirectX-Headers\`，
+  解压后应该有 `third_party\DirectX-Headers\include\directx\d3d12.h`。Windows SDK 自带的版本太旧，编不过。
+- 网页控制器的页面需要 Node.js 和 pnpm：在 `webui\` 里跑一次 `pnpm install`。没有也能编译，只是不带这个页面。
+- 编译发行版（`-Release`）还要 FidelityFX SDK 2.3.0 和 Streamline SDK 2.14.16，解压到和仓库文件夹并排的
+  `sdk_downloads\fidelityfx_v2.3.0\extracted\` 和 `sdk_downloads\streamline_v2.14.16\extracted\`。
 - Rust 1.97 以上（液体宿主）。依赖按 `--offline --locked` 构建，新机器先在 `native\rust` 里跑一次 `cargo fetch`。
 - 一份恋活 Sunshine，带 BepInEx。编译 C# 插件要引用游戏的程序集。**建议专门复制一份做测试副本**，不要直接用自己玩的那份。
-- 只有改了 `unity\` 下的着色器才需要：Unity 2019.4.9f1。
+- Unity 2019.4.9f1：用来打着色器包 `kks_unified.unity3d`（它是编译产物，不在仓库里）。不改 `unity\` 下的着色器时可以不装 Unity，
+  从同版本的发行包里把这个文件拷到 `bin\KKS_RTBridge\`。
 - 跑 bot 脚本和调度工具：Python 3.11。
 
 ## 第一步：配置本机路径
@@ -35,7 +41,7 @@ python tools\kks_paths.py
 
 ```
 .\build.ps1                      # DXR 着色器 + 原生 DLL + C# 插件 + 测试程序，产物在 bin\KKS_RTBridge
-.\build_shaders.ps1              # 只在改了 unity\ 下的着色器之后：重新打着色器包
+.\build_shaders.ps1              # 第一次编译、以及改了 unity\ 下的着色器之后：打着色器包 kks_unified.unity3d
 .\tools\rtbot\build_bot.ps1      # 测试用的 bot 插件
 ```
 

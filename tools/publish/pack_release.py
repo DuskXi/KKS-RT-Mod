@@ -18,7 +18,10 @@ SOURCE = os.path.join(ROOT, 'bin', 'release', 'KKS_RTBridge')
 EXPECTED = {'KKS_RTBridge.dll', 'KKS_RTBridgeNative.dll', 'KKSRT.Sdk.dll', 'KKSRT.Sdk.xml', 'YamlDotNet.dll', 'kks_unified.unity3d',
             'amd_fidelityfx_loader_dx12.dll', 'amd_fidelityfx_upscaler_dx12.dll', 'sl.interposer.dll', 'sl.common.dll', 'sl.dlss.dll',
             'YamlDotNet.LICENSE.txt', 'license_fidelityfx_sdk_v2.3.0.md', 'license_streamline.txt'}
-LICENCES = ('LICENSE', 'THIRD_PARTY.md')  # of the repository, into the plugin's folder
+# of the repository, into the plugin's folder: {path: name}
+LICENCES = {'LICENSE': 'LICENSE.txt', 'THIRD_PARTY.md': 'THIRD_PARTY.md',
+            'unity/KKSUnified/Assets/KKSUnified/LICENSE_KKShadersPlus.txt': 'LICENSE_KKShadersPlus.txt'}
+WEB = ('webui/index.html', 'webui/THIRD_PARTY_LICENSES.txt')  # the page, and the licences of what is bundled into it
 INSIDE = 'BepInEx/plugins/KKS_RTBridge/'
 
 
@@ -44,12 +47,11 @@ def main():
                 wrong.append('not on the list: ' + rel)
     have = {rel for _, rel in files}
     wrong += ['missing: ' + n for n in sorted(EXPECTED - have)]
-    if not any(r.startswith('webui/') for r in have):
-        wrong.append('missing: webui')
-    for name in LICENCES:
+    wrong += ['missing: ' + n for n in WEB if n not in have]
+    for name, inside in LICENCES.items():
         path = os.path.join(ROOT, name)
         if os.path.isfile(path):
-            files.append((path, name if name.endswith('.md') else name + '.txt'))
+            files.append((path, inside))
         else:
             wrong.append('missing in the repository: ' + name)
     words = private_words()

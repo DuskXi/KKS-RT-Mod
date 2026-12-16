@@ -121,7 +121,7 @@ DirectX-Headers 1.619.1（解压到 `third_party\DirectX-Headers\`，见 [`THIRD
 
 ```
 .\build.ps1                       # DXR 着色器 + 原生 DLL + C# 插件 + 测试程序，产物在 bin\KKS_RTBridge
-.\build_shaders.ps1                # 改了 unity\ 下的着色器之后：重新打着色器包
+.\build_shaders.ps1                # 第一次编译、以及改了 unity\ 下的着色器之后：打着色器包 kks_unified.unity3d
 .\tools\rtbot\build_bot.ps1        # 测试用的 bot 插件
 ```
 
