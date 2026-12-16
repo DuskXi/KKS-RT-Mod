@@ -17,7 +17,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SOURCE = os.path.join(ROOT, 'bin', 'release', 'KKS_RTBridge')
 EXPECTED = {'KKS_RTBridge.dll', 'KKS_RTBridgeNative.dll', 'KKSRT.Sdk.dll', 'KKSRT.Sdk.xml', 'YamlDotNet.dll', 'kks_unified.unity3d',
             'amd_fidelityfx_loader_dx12.dll', 'amd_fidelityfx_upscaler_dx12.dll', 'sl.interposer.dll', 'sl.common.dll', 'sl.dlss.dll',
-            'YamlDotNet.LICENSE.txt', 'license_fidelityfx_sdk_v2.3.0.md', 'license_streamline.txt'}
+            'YamlDotNet.LICENSE.txt', 'license_fidelityfx_sdk_v2.3.0.md', 'license_streamline.txt',
+            'THIRD_PARTY_NOTICES.txt'}  # 2026-12-16: the Rust code linked into the native DLL with the liquid simulation
 # of the repository, into the plugin's folder: {path: name}
 LICENCES = {'LICENSE': 'LICENSE.txt', 'THIRD_PARTY.md': 'THIRD_PARTY.md',
             'unity/KKSUnified/Assets/KKSUnified/LICENSE_KKShadersPlus.txt': 'LICENSE_KKShadersPlus.txt'}

@@ -13,7 +13,7 @@ export const LEDGER_LABELS = {
   skinning: '蒙皮', texcopies: '贴图副本', 'kept-views': '保留视图', garbage: '待释放', liquid: '液体', system: '系统内存',
 }
 export const CATEGORY_LABELS = {
-  lighting: '光照', sky: '天空与云', exposure: '曝光与镜头', skin: '皮肤', hair: '头发', clothes: '衣服', eyes: '眼睛',
+  lighting: '光照', sky: '天空与云', air: '空气', water: '水面', exposure: '曝光与镜头', skin: '皮肤', hair: '头发', clothes: '衣服', eyes: '眼睛',
   'characters-general': '人物', materials: '材质', performance: '性能', ui: '界面', liquid: '液体', other: '其他',
   shading: '着色器', style: '画面', diagnostics: '诊断', // 2026-11-12
 }

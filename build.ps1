@@ -6,9 +6,10 @@
 #   .\build.ps1 -Force           -> every step again (0.10.81: the shaders, the native DLL and BridgeTest are skipped when
 #                                   what they are built from is older than what they made; build.ps1 itself counts)
 #   .\build.ps1 -Release         -> the release build (docs/release/发布计划.md) into bin\release\KKS_RTBridge\, its own
-#                                   objects in obj\release: without the liquid simulation (C# and native KKSRT_NO_LIQUID: the Rust
-#                                   host neither built nor linked; managed\Liquid, HLiquids, BodyFluids, SceneExport left out),
-#                                   no BridgeTest. Its shader bundle: build_shaders.ps1 -Release
+#                                   objects in obj\release, no BridgeTest. Its shader bundle: build_shaders.ps1 -Release.
+#                                   2026-12-16: the liquid simulation is in the release too
+#   .\build.ps1 -NoLiquid        -> without the liquid simulation (C# and native KKSRT_NO_LIQUID: the Rust host neither built
+#                                   nor linked; managed\Liquid, HLiquids, BodyFluids, SceneExport left out)
 # The experiments run on the test copy <test copy>; D:\Koikatsu Party is the user's stable install.
 param(
     [string]$Game = "",
@@ -16,6 +17,7 @@ param(
     [switch]$Install,
     [switch]$Force,
     [switch]$Release,
+    [switch]$NoLiquid,
     # 2026-11-13: the one integration build that closes a hold (see BUILD_HOLD.md below)
     [switch]$IgnoreHold,
     # 0.10.81: below the game the user may be playing (the compilers inherit it)
@@ -51,13 +53,13 @@ if ($Install -and -not $IgnoreHold -and (Test-Path $holdFile)) {
 }
 $out = "$root\bin\KKS_RTBridge"
 $obj = "$root\obj"
-# the managed sources the release leaves out: the liquid simulation, semen and the H scene's liquids on it, the scene export
+# the managed sources -NoLiquid leaves out: the liquid simulation, semen and the H scene's liquids on it, the scene export
 # for the liquid line's offline simulation (SkinEffects' painted liquids and Obi fluids' lighting stay: rendering for other mods)
 $releaseLeftOut = '\\managed\\(Liquid\\|HLiquids\.cs$|BodyFluids\.cs$|SceneExport\.cs$)'
 if ($Release) {
     $out = "$root\bin\release\KKS_RTBridge"
     $obj = "$root\obj\release"
-    "== release build (no liquid simulation) -> $out"
+    "== release build -> $out"
 }
 New-Item -ItemType Directory -Force $out, $obj, "$root\obj", "$root\native\gen" | Out-Null
 (Get-Process -Id $PID).PriorityClass = $Priority
@@ -138,7 +140,7 @@ foreach ($stage in @(@{ Profile = "vs_5_0"; Entry = "VSMain"; Name = "g_Composit
 # (native\rust\.cargo\config.toml); products in obj\rust; no network (the windows crate comes from the local cache, Cargo.lock)
 "== rust"
 $rustLibs = ''
-if ($Release) { "  not in the release build (no liquid simulation: native\kks_liquid_stub.h answers its calls)" }
+if ($NoLiquid) { "  not in this build (-NoLiquid: native\kks_liquid_stub.h answers its calls)" }
 else {
 # no Rust: stop here (a DLL built without the liquid would be hard to tell apart)
 $cargo = Get-Command cargo -ErrorAction SilentlyContinue
@@ -150,7 +152,12 @@ if ($cargoVersion -notmatch 'cargo (\d+)\.(\d+)' -or [int]$Matches[1] -lt 1 -or 
 # the same dxc as the shaders above (its dxil.dll signs the DXIL): build.rs takes it from KKS_DXC
 $env:KKS_DXC = $dxc
 Push-Location "$root\native\rust"
-& cmd /c "cargo build --release --offline --locked 2>&1"
+# 2026-12-16: no path of the build machine in the DLL (the standard library's and the crates' sources, named in panic
+# locations, sit under the user's folder): remapped. Passed with --config so they join the target's rustflags of
+# .cargo\config.toml (RUSTFLAGS would replace those); the last matching prefix wins
+$remap = @(("--remap-path-prefix=" + $env:USERPROFILE + "=~"), ("--remap-path-prefix=" + $root + "=kks_bridge")) | ForEach-Object { "'" + $_ + "'" }
+$rustConfig = 'target.x86_64-pc-windows-msvc.rustflags=[' + ($remap -join ',') + ']'
+& cmd /c "cargo build --release --offline --locked --config `"$rustConfig`" 2>&1"
 $cargoExit = $LASTEXITCODE
 Pop-Location
 if ($cargoExit -ne 0) { throw "cargo build failed ($cargoExit)" }
@@ -166,7 +173,7 @@ if (-not (Test-Path "$dxHeaders\d3d12.h")) {
     throw ("Missing $dxHeaders\d3d12.h: download DirectX-Headers 1.619.1 (https://github.com/microsoft/DirectX-Headers/releases, MIT) and " +
         "extract it so that this file exists (the Windows SDK's own d3d12.h is older and lacks the opacity micromaps)")
 }
-$defines = $(if ($Release) { ' /DKKSRT_NO_LIQUID' } else { '' })
+$defines = $(if ($NoLiquid) { ' /DKKSRT_NO_LIQUID' } else { '' })
 # 2026-11-13 (a render event's access violation logged as dll+offset could not be named): the DLL's symbols
 # in obj\KKS_RTBridgeNative.pdb (/Zi /DEBUG, the release linker's /OPT:REF /OPT:ICF /INCREMENTAL:NO kept), never shipped. The
 # DLL names its PDB by file name only (/PDBALTPATH:%_PDB%, %% for the .cmd it runs in): no local path inside a shipped DLL
@@ -182,7 +189,7 @@ $lines = @("@echo off", "call `"$vcvars`" >nul 2>&1", "cd /d `"$root`"")
 # relinked when RTBridge.cpp (with its includes) or the Rust host's library changed (the skip, 5183e0c; the Rust
 # library is linked into the DLL, so it counts as a source)
 $nativeInputs = @(Sources "$root\native\RTBridge.cpp")
-if (-not $Release) { $nativeInputs += "$root\obj\rust\release\kks_liquid.lib" }
+if (-not $NoLiquid) { $nativeInputs += "$root\obj\rust\release\kks_liquid.lib" }
 if (UpToDate @("$out\KKS_RTBridgeNative.dll") $nativeInputs) { "  RTBridge.cpp and the Rust library unchanged" }
 else { $lines += @("cl $clArgs 2>&1", "if errorlevel 1 exit /b 1") }
 # the DLL's exports, checked below (only RTB_*: nothing of the Rust code may leak out)
@@ -208,9 +215,9 @@ $exports = @(Get-Content "$obj\exports.txt" | ForEach-Object { if ($_ -match '^\
 $foreign = @($exports | Where-Object { $_ -notlike 'RTB_*' })
 if ($exports.Count -eq 0 -or $foreign.Count -gt 0) { throw "KKS_RTBridgeNative.dll exports something besides RTB_*: $($foreign -join ', ')" }
 "   $($exports.Count) exports, all RTB_*"
-# the third-party code linked into the DLL (the Rust standard library, windows-rs): its notices ship next to it (the release
+# the third-party code linked into the DLL (the Rust standard library, windows-rs): its notices ship next to it (-NoLiquid
 # links none of it)
-if (-not $Release) { Copy-Item "$root\native\rust\THIRD_PARTY_NOTICES.txt" "$out\THIRD_PARTY_NOTICES.txt" -Force }
+if (-not $NoLiquid) { Copy-Item "$root\native\rust\THIRD_PARTY_NOTICES.txt" "$out\THIRD_PARTY_NOTICES.txt" -Force }
 
 # ---- 3. managed BepInEx plugin
 "== managed"
@@ -244,7 +251,8 @@ Get-ChildItem "$root\sdk\csharp\KKSRT.Sdk" -Recurse -Filter *.cs | ForEach-Objec
 if ($LASTEXITCODE -ne 0) { throw "SDK build failed ($LASTEXITCODE)" }
 $rsp = New-Object System.Collections.Generic.List[string]
 $rsp.Add("/nologo /preferreduilang:en-US /nostdlib+ /target:library /langversion:latest /optimize+ /deterministic /warn:4 /codepage:65001")
-if ($Release) { $rsp.Add("/define:KKSRT_NO_LIQUID;KKSRT_RELEASE") }
+$csDefines = @(); if ($NoLiquid) { $csDefines += 'KKSRT_NO_LIQUID' }; if ($Release) { $csDefines += 'KKSRT_RELEASE' }
+if ($csDefines.Count -gt 0) { $rsp.Add("/define:" + ($csDefines -join ';')) }
 $rsp.Add("`"/out:$out\KKS_RTBridge.dll`"")
 Get-ChildItem "$managed\*.dll" | ForEach-Object { $rsp.Add("`"/reference:$($_.FullName)`"") }
 $rsp.Add("`"/reference:$Game\BepInEx\core\BepInEx.dll`"")
@@ -258,7 +266,7 @@ foreach ($dll in @("$Game\BepInEx\plugins\KKSAPI.dll", "$Game\BepInEx\plugins\KK
 }
 $rsp.Add("`"/reference:$out\KKSRT.Sdk.dll`"")
 # 0.11: managed\Materials too; the default rule pack (rules\kksrt-default) compiled in as resources (the built-in rules)
-Get-ChildItem "$root\managed" -Recurse -Filter *.cs | Where-Object { -not $Release -or $_.FullName -notmatch $releaseLeftOut } |
+Get-ChildItem "$root\managed" -Recurse -Filter *.cs | Where-Object { -not $NoLiquid -or $_.FullName -notmatch $releaseLeftOut } |
     ForEach-Object { $rsp.Add("`"$($_.FullName)`"") }
 # release prep: every config entry's layer, category and Chinese name (managed\SettingLayers.cs; docs/release/设置分层.md)
 $rsp.Add("`"/resource:$root\docs\release\settings_layers.json,KKSRT.SettingLayers.json`"")

@@ -24,7 +24,7 @@ namespace KKSRTBridge.Ui
         private const float Width = 760f, Height = 680f, TabsWidth = 136f, HeaderHeight = 62f, SearchHeight = 40f, FooterHeight = 48f;
 
         private static readonly string[] CategoryOrder =
-            { "lighting", "shading", "sky", "exposure", "style", "characters-general", "skin", "hair", "clothes", "eyes", "materials", "liquid",
+            { "lighting", "shading", "sky", "air", "water", "exposure", "style", "characters-general", "skin", "hair", "clothes", "eyes", "materials", "liquid",
               "performance", "ui", "other", "diagnostics" };
 
         private static readonly Dictionary<string, string> CategoryNames = new Dictionary<string, string>
@@ -34,6 +34,7 @@ namespace KKSRTBridge.Ui
             { "ui", "界面" }, { "other", "其他" }, { "liquid", "液体" },
             // 2026-11-12 (a category of its own for switching shaders; "style" and "diagnostics" showed in English)
             { "shading", "着色器" }, { "style", "画面" }, { "diagnostics", "诊断" },
+            { "air", "空气" }, { "water", "水面" },
         };
 
         // what a category's features need on to show at all (SkinScattering.Frame: the bridge's lighting, unified shading and the
@@ -206,6 +207,9 @@ namespace KKSRTBridge.Ui
                 _tab = _categories[0].Id;
         }
 
+        // 2026-12-16: a category of debug entries only was an empty page with them switched off (the release's default): not listed
+        private bool Listed(Category cat) => cat.Features.Count > 0 || (_advanced.Value && cat.Debug.Any(InStyle));
+
         // a label's own note of the style it is for goes: only the chosen style's are listed
         private static string PlainLabel(SettingLayers.Row row)
         {
@@ -303,10 +307,13 @@ namespace KKSRTBridge.Ui
             // the categories on the left; 2026-11-13 (the last ones ran under the footer's buttons): their rows squeezed
             // to fit between the header and the footer
             float y = HeaderHeight + 4f;
-            int rows = _categories.Count + (CardSection != null ? 1 : 0);
+            List<Category> listed = _categories.Where(Listed).ToList();
+            if (_tab != CardsTab && listed.Count > 0 && listed.All(c => c.Id != _tab))
+                _tab = listed[0].Id;
+            int rows = listed.Count + (CardSection != null ? 1 : 0);
             float step = Mathf.Clamp((h - FooterHeight - 8f - y - (CardSection != null ? 8f : 0f)) / Mathf.Max(rows, 1), 22f, 36f);
             float tabHeight = step - 4f;
-            foreach (Category cat in _categories)
+            foreach (Category cat in listed)
             {
                 bool on = cat.Id == _tab && string.IsNullOrEmpty(_search);
                 if (GUI.Button(new Rect(10f, y, TabsWidth - 14f, tabHeight), cat.Name, on ? Styles.TabOn : Styles.Tab))

@@ -5,9 +5,10 @@
 #   .\build_shaders.ps1 -Install -> also copy the bundle into the test copy's plugin folder; allowed while the game runs
 #                                  (0.4.2+ reads it into memory, Ctrl+Shift+Home in game loads the new one)
 #   .\build_shaders.ps1 -Workers 1 -> one Unity only, as before 0.10.81
-#   .\build_shaders.ps1 -Release   -> the release bundle (docs/release/发布计划.md): without the liquid simulation's shaders
-#                                    (Shaders\Liquid\; SkinLiquidOverlay stays: SkinEffects' painted liquids on the skin)
-#                                    -> bin\release\KKS_RTBridge\kks_unified.unity3d
+#   .\build_shaders.ps1 -Release   -> the release bundle (docs/release/发布计划.md) -> bin\release\KKS_RTBridge\kks_unified.unity3d
+#                                    (2026-12-16: with the liquid simulation's shaders, as the release has the liquid)
+#   .\build_shaders.ps1 -NoLiquid  -> without the liquid simulation's shaders (Shaders\Liquid\; SkinLiquidOverlay stays:
+#                                    SkinEffects' painted liquids on the skin), for build.ps1 -NoLiquid
 #
 # 0.10.81, the compile in parallel: Unity compiles one shader after another (each shader's programs at once), so a change
 # to a header every shader includes took 6 - 9 minutes on 32 cores. Now copies of this project (obj\unity_workers\w1..wN,
@@ -23,6 +24,7 @@ param(
     [switch]$IgnoreHold,
     [int]$Workers = 4,
     [switch]$Release,
+    [switch]$NoLiquid,
     [ValidateSet("Idle", "BelowNormal", "Normal")] [string]$Priority = "BelowNormal"
 )
 
@@ -40,20 +42,22 @@ $project = "$root\unity\KKSUnified"
 $out = "$root\bin\KKS_RTBridge"
 $log = "$root\obj\unity_build.log"
 $stage = "$root\obj\unity_bundle"
-# the release bundle: its own output and stage; the liquid simulation's shaders left out (they draw nothing without it)
+# the release bundle: its own output and stage. -NoLiquid: the liquid simulation's shaders left out (they draw nothing without it)
 $releaseLeftOut = '^Assets/KKSUnified/Shaders/Liquid/'
 $releaseList = $null
 if ($Release) {
     $out = "$root\bin\release\KKS_RTBridge"
     $log = "$root\obj\unity_build_release.log"
     $stage = "$root\obj\unity_bundle_release"
+}
+if ($NoLiquid) {
     $shaderRootAll = "$project\Assets\KKSUnified\Shaders"
     $releaseList = "$root\obj\release_shaders.txt"
     New-Item -ItemType Directory -Force "$root\obj" | Out-Null
     $kept = @(Get-ChildItem -LiteralPath $shaderRootAll -Recurse -Filter *.shader | ForEach-Object {
         "Assets/KKSUnified/Shaders/" + $_.FullName.Substring($shaderRootAll.Length + 1).Replace('\', '/') } | Where-Object { $_ -notmatch $releaseLeftOut })
     [IO.File]::WriteAllLines($releaseList, [string[]]$kept)
-    "== release bundle: $($kept.Count) shaders (the liquid's left out)"
+    "== bundle without the liquid: $($kept.Count) shaders"
 }
 New-Item -ItemType Directory -Force $out, $stage, "$root\obj" | Out-Null
 if (-not (Test-Path $Unity)) { throw "Unity not found: $Unity" }
@@ -110,7 +114,7 @@ if ($Workers -gt 1) {
         [pscustomobject]@{ Path = "Assets/KKSUnified/Shaders/" + $_.FullName.Substring($shaderRoot.Length + 1).Replace('\', '/');
                            Name = $(if ($first) { $first.Matches[0].Groups[1].Value } else { $_.BaseName }) }
     })
-    if ($Release) { $shaders = @($shaders | Where-Object { $_.Path -notmatch $releaseLeftOut }) }
+    if ($NoLiquid) { $shaders = @($shaders | Where-Object { $_.Path -notmatch $releaseLeftOut }) }
     # how long each took to compile when it last did (unknown: 20 s)
     $costFile = "$root\obj\unity_shader_costs.txt"
     $cost = @{}

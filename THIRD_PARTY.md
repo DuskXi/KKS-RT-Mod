@@ -11,6 +11,17 @@
 | NVIDIA Streamline SDK 2.14.16 的头文件 | `native/third_party/streamline/include/` | MIT，见上一级的 `license_streamline.txt` | 只有接口头文件，用来调用 Streamline / DLSS 运行库；同目录的 `nvngx_dlss.license.txt` 是 DLSS 运行库的许可文本（运行库本身不在仓库里） |
 | AMD FidelityFX SDK 2.3.0 的 API 头文件 | `native/third_party/ffx/` | MIT，见 `license_fidelityfx_sdk_v2.3.0.md` | 只有接口头文件，用来调用 FSR 运行库 |
 
+## 编译进原生 DLL 的
+
+液体模拟的宿主（`native/rust/kks_liquid`，本项目自己的代码）静态链接进 `KKS_RTBridgeNative.dll`，随它带进了 Rust 标准库、
+hashbrown、rustc-demangle 和 windows-rs（均为 MIT OR Apache-2.0，这里按 MIT 使用）。清单和许可证全文见
+`native/rust/THIRD_PARTY_NOTICES.txt`，发行包里放在 DLL 旁边。
+
+液体的神经网络求解器 RTMPM 是另一个项目（同为 MIT）。它在完成第一阶段训练之前没有自己的公开仓库，代码和权重以
+`KKS_RTMPM_*.zip` 的形式随本仓库的 Release 单独发布，不在主发行包里。它作为单独的进程在同一块显卡上运行，
+插件只在启动游戏前设了环境变量 `LIQUID_AMPM_NEURAL` 时才连接它（本机地址），见 `docs/open/液体.md`；
+面板里一键安装的设计见 `docs/release/RTMPM一键安装.md`。
+
 ## 不在仓库里的
 
 | 内容 | 用途 | 说明 |

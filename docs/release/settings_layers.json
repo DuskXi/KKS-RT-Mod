@@ -2415,7 +2415,7 @@
   "section": "Eye adaptation",
   "key": "Meter the characters first",
   "type": "bool",
-  "default": false,
+  "default": true,
   "range": null,
   "layer": "feature",
   "category": "exposure",
@@ -2425,8 +2425,8 @@
   ],
   "feature_id": "subject_metering",
   "label_zh": "按人物测光",
-  "tooltip_zh": "打开后，测光时人物的脸和躯干约占背景的 25 倍权重（人物占画面越大越明显）：人在阳光下、背景在阴影里时，按人物曝光，背景可以暗下去，像相机的人脸优先测光。关闭（默认）：按整个画面的平均亮度，像人眼看整个场景。",
-  "note": "2026-11-11: subject priority metering, off by default (user)",
+  "tooltip_zh": "打开后，测光时人物的脸和躯干约占背景的 25 倍权重（人物占画面越大越明显）：人在阳光下、背景在阴影里时，按人物曝光，背景可以暗下去，像相机的人脸优先测光。关闭：按整个画面的平均亮度，像人眼看整个场景。默认打开；“矩阵测光”开着时人物权重由矩阵测光给，“按场景测光”开着时亮度按人物所在位置的光量定，这时本项不起作用。",
+  "note": "2026-11-11: subject priority metering, on by default since 2026-12-16",
   "description": "Subject priority metering, as a camera's face detection: the characters' faces and bodies count 24 times as much as the rest of the picture in the eye's average"
  },
  {
@@ -4105,14 +4105,14 @@
   "section": "General",
   "key": "Keep ray tracing across map changes",
   "type": "bool",
-  "default": false,
+  "default": true,
   "range": null,
-  "layer": "debug",
+  "layer": "feature",
   "category": "performance",
   "feature_id": "keep_rt_map_changes",
   "label_zh": "换地图时保留光追",
-  "tooltip_zh": "主游戏里从一张地图走到另一张时，光追不重新启动（每次少约 3 秒），只重新积累光照；进 H、回标题和 Studio 换场景仍会重启",
-  "note": "2026-11-13: a second H scene with the restart off hung the GPU (0.9.3's bug); map changes kept: 1 hang in about 21 (a teardown while meshes were read from the GPU) - off and debug until that is fixed",
+  "tooltip_zh": "主游戏里从一张地图走到另一张时，光追不重新启动（每次少约 3 秒），只重新积累光照（默认打开）；进 H、回标题和 Studio 换场景仍会重启。换地图后如果显卡出错，可以关掉它",
+  "note": "2026-12-16: on by default. The GPU hang of 2026-11-13 (about 1 map change in 21) came from frames without a mesh tracing a stale geometry record: fixed 2026-12-12 (Empty scene frames; 10 rounds each: 18 hangs before, 0 after)",
   "description": "A map loaded into the kept scene keeps the bridge running; single-mode loads and the studio still restart it."
  },
  {

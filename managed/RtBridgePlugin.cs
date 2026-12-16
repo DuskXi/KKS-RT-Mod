@@ -1095,7 +1095,7 @@ namespace KKSRTBridge
                 "while the place's strongest light is weaker than this (lamps, the night), fades out over the next ten times as " +
                 "much and is off above (daylight: a beach at noon went 0.8 stop dark for a pale skin, a dusk at midday). 0: the " +
                 "limit everywhere.", new AcceptableValueRange<float>(0f, 100000f)));
-            _eyeSubject = Config.Bind("Eye adaptation", "Meter the characters first", false,
+            _eyeSubject = Config.Bind("Eye adaptation", "Meter the characters first", true,
                 "Subject priority metering, as a camera's face detection: the characters' faces and bodies count " + (SubjectWeight + 1f) +
                 " times as much as the rest of the picture in the eye's average (more the more of the picture they fill). A character in " +
                 "the sun before a shaded background is exposed for, the background goes dark. Off: the whole picture's average, as an eye " +
@@ -1338,11 +1338,12 @@ namespace KKSRTBridge
             _restartNow = Config.Bind("Performance", "Restart the bridge now", false,
                 "2026-11-14 (VRAM line): turning this on restarts the native bridge the way a scene change does (shut down, start " +
                 "afresh), without loading a scene or characters; it turns itself off. For test runs.");
-            _keepForMaps = Config.Bind("General", "Keep ray tracing across map changes", false,
+            _keepForMaps = Config.Bind("General", "Keep ray tracing across map changes", true,
                 "2026-11-13: a map loaded into the kept scene (the main game's walk from map to map: the maps load additively, the " +
                 "characters stay) keeps the ray tracing running - no new start of the bridge, about 3 s less each change; only the " +
                 "light's history starts again. Single-mode scene loads (H, the title) and the studio's scene changes still start it afresh. " +
-                "Off by default: one map change in about 21 hung the GPU (a teardown while the map's meshes were still being read).");
+                "On by default since 2026-12-16: the GPU hang it was off for (one map change in about 21) came from the frames before the new " +
+                "map's meshes tracing a stale geometry record, fixed 2026-12-12 (Debug / Empty scene frames).");
             _emptyScene = Config.Bind("Debug", "Empty scene frames", 2, new ConfigDescription(
                 "2026-12-12 (the keep-path GPU hang): what the rays meet in a frame whose camera is there and whose meshes are not yet " +
                 "(the first frames after a map change). 2: nothing. 0: the old test triangle with a stale geometry record: HANGS THE GPU " +
