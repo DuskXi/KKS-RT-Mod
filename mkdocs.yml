@@ -4,6 +4,7 @@
 #   mkdocs build          生成静态站点到 obj/docs_site
 site_name: KKS RT Bridge
 site_description: 给恋活 Sunshine 旁挂 D3D12 / DXR 光追渲染器的 mod：设计文档与接手指南
+site_url: https://kksrt.kaltsit.dev/
 repo_url: https://github.com/DuskXi/KKS-RT-Mod
 repo_name: DuskXi/KKS-RT-Mod
 edit_uri: ""
