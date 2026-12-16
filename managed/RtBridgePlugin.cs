@@ -3160,6 +3160,7 @@ namespace KKSRTBridge
             internal bool Rejected;
             // for the alignment log: the renderer, the mesh-space bounds of what was sent, the transform sent
             internal Renderer Renderer;
+            internal ChaControl Character; // 2026-12-16: the character it belongs to (null: the map, a prop)
             internal Bounds LocalBounds;
             internal Matrix4x4 Matrix;
             // 0.3.3: the material id each submesh was last sent with, and when to look at the materials again
@@ -3513,7 +3514,10 @@ namespace KKSRTBridge
         private readonly Dictionary<int, Tracked> _tracked = new Dictionary<int, Tracked>();
 
         // 2026-11-12: how many of the meshes the rays hold were destroyed since they were sent (Unity's null: the object gone);
-        // a teardown when at least 20 and three in ten (an outfit change or one character replaced stays below)
+        // a teardown when at least 20 and three in ten (one character replaced stays below)
+        // 2026-12-16 (an outfit change restarted the ray tracing: 30 of 64 meshes in a small room, the clothes): the meshes of a
+        // character that is still there are left out - an outfit or an accessory changed, not the scene. A character that is
+        // gone (it left, the scene changed) counts with all its meshes as before
         private bool MassTeardown(out int destroyed, out int held)
         {
             destroyed = 0;
@@ -3522,6 +3526,9 @@ namespace KKSRTBridge
             {
                 Renderer r = e.Value.Renderer;
                 if (ReferenceEquals(r, null))
+                    continue;
+                ChaControl owner = e.Value.Character;
+                if (!ReferenceEquals(owner, null) && owner != null)
                     continue;
                 held++;
                 if (r == null)
@@ -4749,6 +4756,7 @@ namespace KKSRTBridge
             if (!_tracked.TryGetValue(id, out Tracked tracked))
                 _tracked[id] = tracked = new Tracked();
             tracked.Renderer = renderer; // 0.10.79: every path (GPU-skinned characters logged as "#id" in the see-through card list)
+            tracked.Character = character;
             if (tracked.Rejected && tracked.MeshId == source.GetInstanceID())
             {
                 _seen.Add(id); // keep the entry, do not retry a mesh the bridge refused
